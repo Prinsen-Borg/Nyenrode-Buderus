@@ -43,6 +43,16 @@ Note: B1 is a secondary review. Before quoting McKinsey or Deloitte directly in 
 
 Several of these are vendor or secondary sources: use them as ranges, and cite original reports in the paper. Codes inside the workbook (P1, B3, W1, ...) map to this table on tab 2 §I.
 
+## Architecture deck v1 (vendor lifecycle pages)
+
+| # | Source | What we take from it | Used in |
+|---|---|---|---|
+| A1 | Microsoft. *SQL Server 2016 lifecycle*. [learn.microsoft.com](https://learn.microsoft.com/en-us/lifecycle/products/sql-server-2016) | Extended support ended 14 July 2026 | Architecture deck v1, slide 4 |
+| A2 | Microsoft. *Windows XP* and *Windows 7 lifecycle*. [XP](https://learn.microsoft.com/en-us/lifecycle/products/windows-xp), [Windows 7](https://learn.microsoft.com/en-us/lifecycle/products/windows-7) | Support ended 2014 (XP) and 2020 (Windows 7): no security patches | Architecture deck v1, slide 4 |
+| A3 | SAP. (2020, February 4). *SAP S/4HANA maintenance commitment 2040*. [news.sap.com](https://news.sap.com/2020/02/sap-s4hana-maintenance-2040-clarity-choice-sap-business-suite-7/) | Mainstream maintenance for SAP ECC 6.0 (Business Suite 7) until end of 2027 | Architecture deck v1, slide 4 |
+
+A1–A3 were added from general knowledge; the links could not be opened from the build environment (1 December 2026). Check them before citing in the paper.
+
 ## Frameworks and trends
 
 | # | Source | What we take from it | Used in |

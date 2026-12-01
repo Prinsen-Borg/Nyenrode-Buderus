@@ -1,0 +1,386 @@
+<!doctype html><html lang='nl'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>Architectuur Digitale Fabriek</title><style>
+@page { size: 1280px 720px; margin: 0; }
+:root {
+  --ink:#18242f; --body:#3d4b57; --muted:#6b7a86; --line:#dde3e8; --canvas:#f4f6f8; --surface:#ffffff;
+  --navy:#1f3a5f; --navy-2:#2d5487; --tint:#e9eff6; --flag:#b8741a; --flag-bg:#fbf1e3; --ok:#2f7a4f; --ok-bg:#e6f3eb;
+  --bad:#a63d32; --bad-bg:#f8e9e7;
+  --font:"Segoe UI", Inter, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing:border-box; }
+html,body { margin:0; padding:0; background:#c9d1d9; font-family:var(--font); color:var(--body); -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+.slide { width:1280px; height:720px; background:var(--surface); position:relative; overflow:hidden; padding:40px 56px 0;
+         page-break-after:always; margin:0 auto 24px; }
+@media print { html,body { background:#fff; } .slide { margin:0; } }
+.slide:last-child { page-break-after:auto; }
+.eyebrow { font-size:13px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--navy-2); }
+h1 { font-size:30px; font-weight:650; color:var(--navy); margin:6px 0 6px; line-height:1.18; max-width:1080px; }
+.lead { font-size:15.5px; line-height:1.5; margin:0 0 18px; max-width:1060px; }
+h3 { font-size:15px; font-weight:650; color:var(--ink); margin:0 0 6px; }
+.card { background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:12px 14px; }
+.soft { background:var(--canvas); border-radius:10px; padding:12px 14px; }
+.key { background:var(--tint); border-left:4px solid var(--navy); border-radius:0 10px 10px 0; padding:12px 16px; color:var(--ink); }
+.flagbox { background:var(--flag-bg); border-left:4px solid var(--flag); border-radius:0 10px 10px 0; padding:10px 14px; color:var(--ink); }
+.open { color:var(--flag); font-weight:650; }
+.foot { position:absolute; left:56px; right:56px; bottom:16px; display:flex; justify-content:space-between; font-size:11.5px; color:var(--muted);
+        border-top:1px solid var(--line); padding-top:7px; }
+.tag { display:inline-block; font-size:10.5px; font-weight:600; letter-spacing:.03em; padding:1px 7px; border-radius:9px; vertical-align:1px; white-space:nowrap; }
+.t-case { background:var(--tint); color:var(--navy); }
+.t-wd { background:#eef0f2; color:var(--body); border:1px solid var(--line); }
+.t-bron { background:var(--ok-bg); color:var(--ok); }
+.t-aan { background:var(--flag-bg); color:var(--flag); }
+.t-bc { background:var(--navy); color:#fff; }
+table { width:100%; border-collapse:collapse; font-size:13.5px; }
+th { background:var(--navy); color:#fff; text-align:left; font-weight:600; padding:7px 10px; font-size:13px; }
+td { padding:6px 10px; border-bottom:1px solid var(--line); vertical-align:top; line-height:1.38; }
+td.c, th.c { text-align:center; } td.n, th.n { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.grid2 { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+.grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+.grid4 { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+.kpi { background:var(--canvas); border-radius:10px; padding:12px 16px; border-top:3px solid var(--navy); }
+.kpi .v { font-size:28px; font-weight:650; color:var(--navy); line-height:1.1; }
+.kpi .l { font-size:13px; color:var(--muted); margin-top:3px; }
+ul.b { margin:0; padding-left:18px; font-size:14px; line-height:1.45; } ul.b li { margin-bottom:4px; }
+.small { font-size:12px; color:var(--muted); line-height:1.4; }
+.num { display:inline-flex; width:24px; height:24px; border-radius:50%; background:var(--navy); color:#fff; font-size:13px; font-weight:650;
+       align-items:center; justify-content:center; margin-right:8px; flex:none; }
+/* diagram blocks */
+.lvl { font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--navy-2); }
+.sys { background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:6px 9px; font-size:12.5px; line-height:1.3; }
+.sys b { display:block; color:var(--ink); font-size:12.5px; }
+.sys.miss { border:1.5px dashed var(--bad); background:var(--bad-bg); color:var(--bad); }
+.sys.miss b { color:var(--bad); }
+.gapband { border:1.5px dashed var(--bad); background:var(--bad-bg); color:var(--bad); border-radius:8px; padding:7px 12px; font-size:13px; font-weight:600; }
+.dots { letter-spacing:2px; color:var(--navy); font-size:13px; white-space:nowrap; }
+.dots .e { color:#c3ccd4; }
+.tight td { padding:3px 8px; line-height:1.25; } .tight th { padding:5px 8px; }
+.title-slide { background:var(--navy); color:#fff; padding:0; }
+</style></head><body>
+<section class="slide title-slide">
+  <div style="position:absolute;inset:0;padding:72px 80px;">
+    <div style="font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:#bcd0e8;font-weight:600">Point of View CIO · onderbouwing bij besluit 1: architectuur</div>
+    <div style="font-size:52px;font-weight:650;line-height:1.1;margin-top:26px;max-width:980px">Architectuur Digitale Fabriek</div>
+    <div style="font-size:23px;line-height:1.4;margin-top:18px;max-width:980px;color:#dbe6f2">Van gefragmenteerde silo's naar één digitaal fundament: as-is, benodigde capabilities, architecture runway en doelarchitectuur 2029</div>
+    <div style="display:flex;gap:14px;margin-top:46px">
+      <div style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:14px 18px;width:250px"><div style="font-size:13px;color:#bcd0e8;font-weight:600;letter-spacing:.06em">A · AS-IS</div><div style="font-size:17px;margin-top:4px">Centraal IT en fabrieken vandaag</div></div><div style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:14px 18px;width:250px"><div style="font-size:13px;color:#bcd0e8;font-weight:600;letter-spacing:.06em">B · CAPABILITIES</div><div style="font-size:17px;margin-top:4px">Wat de business case vraagt</div></div><div style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:14px 18px;width:250px"><div style="font-size:13px;color:#bcd0e8;font-weight:600;letter-spacing:.06em">C · RUNWAY</div><div style="font-size:17px;margin-top:4px">Het fundament vóór de toepassingen</div></div><div style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:14px 18px;width:250px"><div style="font-size:13px;color:#bcd0e8;font-weight:600;letter-spacing:.06em">D · DOELARCHITECTUUR</div><div style="font-size:17px;margin-top:4px">Hybride en federatief, 2029</div></div>
+    </div>
+    <div style="position:absolute;left:80px;bottom:78px;font-size:15px;color:#c9d7e7">Louw Fokker, CIO · Raad van Bestuur 16 december 2026 · werkt business case v5 (€ 37 mln, vier toepassingen) technisch uit</div>
+    <div style="position:absolute;left:80px;bottom:52px;font-size:12px;color:#8fa6c2">Fictieve casus · Groep 3 · Nyenrode Business University</div>
+  </div>
+</section>
+<section class="slide">
+  <div class="eyebrow">Samenvatting</div>
+  <h1>Besturing blijft lokaal, intelligentie wordt centraal, met een harde grens ertussen</h1>
+  
+  
+<div class="grid4" style="margin-bottom:18px">
+  <div class="kpi"><div class="v">10 / 120</div><div class="l">fabrieken / lijnen, waarvan 18 legacy <span class="tag t-bc">BC v5</span></div></div>
+  <div class="kpi"><div class="v">0</div><div class="l">fabrieken met een standaard OT-DMZ vandaag <span class="tag t-wd">werkdeck</span></div></div>
+  <div class="kpi"><div class="v">€ 37,9 mln</div><div class="l">baten per jaar vanaf 2029, vier toepassingen <span class="tag t-bc">BC v5</span></div></div>
+  <div class="kpi"><div class="v">€ 34 mln</div><div class="l">van de € 37 mln investering is technologie <span class="tag t-bc">BC v5</span></div></div>
+</div>
+<div class="grid3">
+  <div class="soft"><h3>A · Waar staan we</h3><ul class="b">
+    <li>Centraal IT en de fabrieken zijn twee werelden, gekoppeld via nachtelijke batches en CSV-bestanden.</li>
+    <li>Geen OT-DMZ; leveranciers loggen in via eigen tunnels.</li>
+    <li>De pilot werkt, maar als losse sandbox die niet opschaalt.</li></ul></div>
+  <div class="soft"><h3>B · Wat is nodig</h3><ul class="b">
+    <li>De vier toepassingen vragen 12 capabilities in vier domeinen.</li>
+    <li>6 daarvan delen ze alle vier: dat is het fundament.</li>
+    <li>De grootste gaten zitten in beveiligen en data, niet in de AI zelf.</li></ul></div>
+  <div class="soft" style="background:var(--tint)"><h3>C/D · Waar gaan we heen</h3><ul class="b">
+    <li>Hybride en federatief: één groepsplatform, lokale besturing en edge.</li>
+    <li>Per fabriek een IDMZ als enige brug tussen IT en OT.</li>
+    <li>De runway loopt één golf voor op de toepassingen; legacy als laatste.</li></ul></div>
+</div>
+<div class="key" style="margin-top:18px;font-size:15.5px"><b>Besluit 1.</b> Eén centraal data- en AI-platform voor de groep; besturing van machines (PLC/SCADA) blijft lokaal in elke fabriek. <span class="tag t-bc">BC v5</span></div>
+
+  <div class="foot"><span>Buderus · Architectuur Digitale Fabriek · Groep 3 · fictieve casus, Advanced IT Program no. 15</span><span><span class="tag t-case">case</span> <span class="tag t-wd">werkdeck</span> <span class="tag t-bc">BC v5</span> <span class="tag t-bron">bron</span> <span class="tag t-aan">aanname</span>&nbsp;&nbsp;&nbsp;2</span></div>
+</section>
+<section class="slide">
+  <div class="eyebrow">A · As-is · centraal IT en fabrieken (ISA-95 / Purdue)</div>
+  <h1>Vandaag: drie werelden en geen veilige brug tussen IT en OT</h1>
+  
+  
+<div style="display:grid;grid-template-columns:92px 1fr;gap:10px">
+  <div style="display:flex;flex-direction:column;gap:10px;font-size:12px;color:var(--muted);font-weight:600">
+    <div style="height:118px;display:flex;align-items:center">Level 4<br>Enterprise</div>
+    <div style="height:38px;display:flex;align-items:center;color:var(--bad)">Level 3.5<br>ontbreekt</div>
+    <div style="height:64px;display:flex;align-items:center">Level 3<br>Operations</div>
+    <div style="height:64px;display:flex;align-items:center">Level 2<br>Supervisie</div>
+    <div style="height:64px;display:flex;align-items:center">Level 0–1<br>Besturing</div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <div style="border:2px solid var(--navy);background:var(--tint);border-radius:10px;padding:9px 12px;height:118px">
+      <div style="display:flex;justify-content:space-between"><span class="lvl">Centraal Group IT (enterprise en data)</span><span class="lvl" style="color:var(--muted)">alleen nachtelijke batch-sync</span></div>
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-top:8px">
+        <div class="sys"><b>SAP ECC 6.0 (ERP)</b>Finance en orders in batches</div>
+        <div class="sys"><b>Siemens Teamcenter</b>Centraal PLM en CAD-specs</div>
+        <div class="sys"><b>SQL Server 2016 DWH</b>Financiële BI-kubus, silo</div>
+        <div class="sys"><b>Power BI + Excel OEE</b>Handmatige CSV-imports per fabriek</div>
+        <div class="sys miss"><b>Centraal AI / MLOps</b>Ontbreekt</div>
+      </div>
+    </div>
+    <div class="gapband" style="height:38px;display:flex;justify-content:space-between;align-items:center"><span>IT/OT-gat: geen standaard OT-DMZ · directe OEM-tunnels (TeamViewer/VPN) · handmatige CSV/SFTP-overdracht</span><span>geen edge-buffering</span></div>
+    <div style="display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:10px">
+      <div style="border:2px solid #2f7a4f;background:#f3faf6;border-radius:10px;padding:9px 10px;display:flex;flex-direction:column;gap:7px"><div class="lvl" style="color:#2f7a4f">Pilotfabriek · 1 lijn</div><div class="sys" style="border-color:#2f7a4f33"><span class="lvl" style="color:#2f7a4f">L3 MES en historian</span><b style="font-weight:600">Hydra MES + InfluxDB (PoC)</b></div><div class="sys" style="border-color:#2f7a4f33"><span class="lvl" style="color:#2f7a4f">L2 Edge en cloud-sandbox</span><b style="font-weight:600">Node-RED-gateway → Azure ML</b></div><div class="sys" style="border-color:#2f7a4f33"><span class="lvl" style="color:#2f7a4f">L0–L1 Besturing en IoT</span><b style="font-weight:600">Siemens S7-1500 + OPC UA</b></div></div>
+      <div style="border:2px solid #1f3a5f;background:#f7f9fb;border-radius:10px;padding:9px 10px;display:flex;flex-direction:column;gap:7px"><div class="lvl" style="color:#1f3a5f">Standaardlijnen · 102</div><div class="sys" style="border-color:#1f3a5f33"><span class="lvl" style="color:#1f3a5f">L3 Lokale operations</span><b style="font-weight:600">Wonderware MES + IBM Maximo</b></div><div class="sys" style="border-color:#1f3a5f33"><span class="lvl" style="color:#1f3a5f">L2 Lokale SCADA</span><b style="font-weight:600">Siemens WinCC en Ignition HMI</b></div><div class="sys" style="border-color:#1f3a5f33"><span class="lvl" style="color:#1f3a5f">L0–L1 Realtime besturing</span><b style="font-weight:600">S7-1500 en ControlLogix PLC's</b></div></div>
+      <div style="border:2px solid #b8741a;background:#fdf8f0;border-radius:10px;padding:9px 10px;display:flex;flex-direction:column;gap:7px"><div class="lvl" style="color:#b8741a">Legacy-lijnen · 18 (≈ € 300 mln omzet)</div><div class="sys" style="border-color:#b8741a33"><span class="lvl" style="color:#b8741a">L3 Registratie vloer</span><b style="font-weight:600">Papieren logs en Access-databases</b></div><div class="sys" style="border-color:#b8741a33"><span class="lvl" style="color:#b8741a">L2 Operatorpanelen</span><b style="font-weight:600">WinCC v6.0 op Windows XP/7</b></div><div class="sys" style="border-color:#b8741a33"><span class="lvl" style="color:#b8741a">L0–L1 Eigen veldbussen</span><b style="font-weight:600">Siemens S7-300 (Profibus/RS-485)</b></div></div>
+    </div>
+  </div>
+</div>
+<p class="small" style="margin-top:10px">Bron: groepswerkdeck v1, dia 3 (Albert + Daniel) <span class="tag t-wd">werkdeck</span>. Systeemnamen zijn een groepsaanname binnen de fictieve casus; de casus noemt alleen "legacy, industriële systemen, sensoren en lokale OT-oplossingen" <span class="tag t-case">case</span>. Aantal lijnen: zie dia 6.</p>
+
+  <div class="foot"><span>Buderus · Architectuur Digitale Fabriek · Groep 3 · fictieve casus, Advanced IT Program no. 15</span><span><span class="tag t-case">case</span> <span class="tag t-wd">werkdeck</span> <span class="tag t-bc">BC v5</span> <span class="tag t-bron">bron</span> <span class="tag t-aan">aanname</span>&nbsp;&nbsp;&nbsp;3</span></div>
+</section>
+<section class="slide">
+  <div class="eyebrow">A · As-is · per domein</div>
+  <h1>Centraal IT en de fabrieken werken langs elkaar heen; niemand is eigenaar van de grens</h1>
+  
+  
+<table>
+  <tr><th style="width:13%">Domein</th><th style="width:23%">Centraal Group IT</th><th style="width:23%">Fabrieken: pilot en standaardlijnen</th><th style="width:16%">Legacy-lijnen (18)</th><th>Gevolg voor de business case</th></tr>
+  <tr><td><b style="color:var(--ink)">Applicaties</b></td><td>SAP ECC 6.0, Teamcenter; standaardonderhoud ECC loopt eind 2027 af <span class="tag t-bron">bron</span></td><td>Wonderware MES + Maximo, per fabriek eigen configuratie; pilot op Hydra MES</td><td>Papieren logs, Access</td><td style="color:var(--ink)">Geen gedeeld procesmodel; tweede MES-product door de pilot</td></tr><tr><td><b style="color:var(--ink)">Data en analytics</b></td><td>SQL Server 2016 DWH: financiële kubus; extended support eindigde juli 2026 <span class="tag t-bron">bron</span></td><td>Lokale historians, eigen OEE-definities</td><td>Geen digitale data</td><td style="color:var(--ink)">Geen groepsbrede OEE; geen trainingsdata voor AI</td></tr><tr><td><b style="color:var(--ink)">Integratie</b></td><td>Nachtelijke batch-sync met de fabrieken</td><td>Punt-tot-punt; CSV/SFTP met de hand</td><td>Geen</td><td style="color:var(--ink)">Data is ≥ 24 uur oud; geen live sturing</td></tr><tr><td><b style="color:var(--ink)">Netwerk en security</b></td><td>Kantoornetwerk met eigen firewall</td><td>Vlakke fabrieksnetwerken; OEM-tunnels (TeamViewer/VPN)</td><td>Windows XP/7 zonder patches <span class="tag t-bron">bron</span></td><td style="color:var(--ink)">Ransomware kan van kantoor naar lijn; geen zicht op leveranciers</td></tr><tr><td><b style="color:var(--ink)">AI</b></td><td>Geen centraal AI-team of MLOps</td><td>Azure ML-sandbox alleen in de pilot</td><td>Geen</td><td style="color:var(--ink)">Pilotmodel is niet herhaalbaar naar andere lijnen</td></tr><tr><td><b style="color:var(--ink)">Organisatie</b></td><td>Group IT beheert alleen IT</td><td>OT bij lokale engineering; geen OT-security-eigenaar <span class="tag t-aan">aanname</span></td><td>Kennis bij enkele monteurs <span class="tag t-aan">aanname</span></td><td style="color:var(--ink)">Niemand is eigenaar van de IT/OT-grens</td></tr>
+</table>
+<p class="small" style="margin-top:10px">Systemen: werkdeck v1 <span class="tag t-wd">werkdeck</span>. Ondersteuningsdata: openbare lifecycle-pagina's van SAP en Microsoft <span class="tag t-bron">bron</span>, zie context/sources.md. Rij "Organisatie": onze inschatting <span class="tag t-aan">aanname</span>, te toetsen met de plantmanagers.</p>
+
+  <div class="foot"><span>Buderus · Architectuur Digitale Fabriek · Groep 3 · fictieve casus, Advanced IT Program no. 15</span><span><span class="tag t-case">case</span> <span class="tag t-wd">werkdeck</span> <span class="tag t-bc">BC v5</span> <span class="tag t-bron">bron</span> <span class="tag t-aan">aanname</span>&nbsp;&nbsp;&nbsp;4</span></div>
+</section>
+<section class="slide">
+  <div class="eyebrow">A · As-is · knelpunten</div>
+  <h1>Zeven knelpunten blokkeren samen € 37,9 mln aan jaarlijkse baten</h1>
+  
+  
+<table>
+  <tr><th style="width:4%">#</th><th style="width:28%">Knelpunt vandaag</th><th style="width:31%">Wat het blokkeert</th><th style="width:24%">Toepassing en waarde per jaar <span class="tag t-bc">BC v5</span></th><th>Opgelost door</th></tr>
+  <tr><td><span class="num">1</span></td><td><b style="color:var(--ink)">Geen OT-DMZ, vlakke netwerken</b></td><td>Geen enkele lijn mag veilig gekoppeld worden</td><td>Alle vier: € 37,9 mln</td><td>C5, C6</td></tr><tr><td><span class="num">2</span></td><td><b style="color:var(--ink)">Handmatige CSV, nachtelijke batch</b></td><td>Geen live OEE; verliezen pas de volgende dag zichtbaar</td><td>Live OEE: € 10,6 mln</td><td>C2, C7, C8, C12</td></tr><tr><td><span class="num">3</span></td><td><b style="color:var(--ink)">Pilot als losse sandbox, geen MLOps</b></td><td>Het model is niet over te zetten naar 120 lijnen</td><td>Voorspellend onderhoud: € 16,9 mln</td><td>C7, C9, C11</td></tr><tr><td><span class="num">4</span></td><td><b style="color:var(--ink)">Geen rekenkracht en buffer aan de lijn</b></td><td>Geen AI-controle per station; data weg bij uitval</td><td>AI-kwaliteit: € 8,0 mln</td><td>C2, C4</td></tr><tr><td><span class="num">5</span></td><td><b style="color:var(--ink)">Geen meting van energie per lijn</b></td><td>Geen basis om verbruik te sturen</td><td>AI-energie: € 2,4 mln</td><td>C3</td></tr><tr><td><span class="num">6</span></td><td><b style="color:var(--ink)">Legacy: XP/7 en Profibus op 18 lijnen</b></td><td>Alleen via gateway te ontsluiten; hoog cyberrisico</td><td>Golf 3; ≈ € 300 mln omzet in het geding <span class="tag t-wd">werkdeck</span></td><td>C1, C5</td></tr><tr><td><span class="num">7</span></td><td><b style="color:var(--ink)">OEM-tunnels zonder toezicht</b></td><td>Leveranciersafhankelijkheid, geen logging</td><td>Risico, geen baat (R7)</td><td>C6</td></tr>
+</table>
+<div class="key" style="margin-top:14px">De bottleneck is niet het AI-model maar de IT/OT-grens: segmentatie, integratie en eigenaarschap. Zonder knelpunt 1 is er geen business case, hoe goed de pilot ook werkt.</div>
+
+  <div class="foot"><span>Buderus · Architectuur Digitale Fabriek · Groep 3 · fictieve casus, Advanced IT Program no. 15</span><span><span class="tag t-case">case</span> <span class="tag t-wd">werkdeck</span> <span class="tag t-bc">BC v5</span> <span class="tag t-bron">bron</span> <span class="tag t-aan">aanname</span>&nbsp;&nbsp;&nbsp;5</span></div>
+</section>
+<section class="slide">
+  <div class="eyebrow">A · As-is · kalibratie</div>
+  <h1>We hebben het werkdeck getoetst aan de casus en de business case, zoals bij de business case zelf</h1>
+  
+  
+<table>
+  <tr><th style="width:12%">Onderwerp</th><th style="width:27%">Werkdeck / concept <span class="tag t-wd">werkdeck</span></th><th style="width:31%">Gekalibreerd uitgangspunt</th><th>Waarom</th></tr>
+  <tr><td><b style="color:var(--ink)">Aantal lijnen</b></td><td>102 standaardlijnen (72 batterij / 48 assemblage) + 18 legacy</td><td style="color:var(--ink)">120 lijnen: 102 standaard + 18 legacy. Verdeling per type is open.</td><td>72 + 48 = 120, niet 102. BC v5 rekent met 120 (18 legacy).</td></tr><tr><td><b style="color:var(--ink)">Productmix</b></td><td>Batterijproductie en assemblage</td><td style="color:var(--ink)">Assemblage plus componenten: warmtewisselaars, lektest, end-of-line test</td><td>Buderus maakt ketels, warmtepompen en boilers (bedrijfsreferentie).</td></tr><tr><td><b style="color:var(--ink)">MES</b></td><td>Centraal MES in Amsterdam (concept-docx)</td><td style="color:var(--ink)">Groepssjabloon; lokale MES-instantie per fabriek</td><td>De fabriek moet doordraaien als de verbinding wegvalt.</td></tr><tr><td><b style="color:var(--ink)">Pilotstack</b></td><td>Hydra MES + InfluxDB + Node-RED → Azure ML</td><td style="color:var(--ink)">Leerbron, geen standaard; herbouwen op het groepsplatform</td><td>Een PoC heeft geen beveiliging, beheer of MLOps.</td></tr><tr><td><b style="color:var(--ink)">Cloudplatform</b></td><td>Azure ML (uit de pilot)</td><td style="color:var(--ink)">Platformkeuze na eisen- en leveranciersreview</td><td>Lock-in vermijden; open punt 11.</td></tr><tr><td><b style="color:var(--ink)">Remote access</b></td><td>OEM's via TeamViewer/VPN direct op de lijn</td><td style="color:var(--ink)">Alleen via jump-host in de IDMZ, met MFA en sessie-opname</td><td>IEC 62443 conduit; verplichte groepsstandaard.</td></tr>
+</table>
+<div class="flagbox" style="margin-top:14px"><span class="open">Open:</span> de groep bevestigt het aantal lijnen per type en kiest welk MES-product het groepssjabloon wordt (Wonderware of Hydra). Beide veranderen de architectuur niet, wel de kosten per lijn.</div>
+
+  <div class="foot"><span>Buderus · Architectuur Digitale Fabriek · Groep 3 · fictieve casus, Advanced IT Program no. 15</span><span><span class="tag t-case">case</span> <span class="tag t-wd">werkdeck</span> <span class="tag t-bc">BC v5</span> <span class="tag t-bron">bron</span> <span class="tag t-aan">aanname</span>&nbsp;&nbsp;&nbsp;6</span></div>
+</section>
+<section class="slide">
+  <div class="eyebrow">B · Capabilities · afgeleid uit de business case</div>
+  <h1>Vier toepassingen vragen 12 capabilities; 6 daarvan delen ze alle vier</h1>
+  
+  
+<table class="tight" style="font-size:12.5px">
+  <tr><th style="width:5%">Code</th><th style="width:50%">Capability</th>
+  <th class="c" style="width:8%">Voorspellend onderhoud<br><span style="font-weight:400;font-size:11px">€ 16,9 mln/jr</span></th><th class="c" style="width:8%">Live OEE per lijn<br><span style="font-weight:400;font-size:11px">€ 10,6 mln/jr</span></th><th class="c" style="width:8%">AI-kwaliteitscontrole<br><span style="font-weight:400;font-size:11px">€ 8,0 mln/jr</span></th><th class="c" style="width:8%">AI-energiesturing<br><span style="font-weight:400;font-size:11px">€ 2,4 mln/jr</span></th>
+  <th>Investeringspost <span class="tag t-bc">BC v5</span></th></tr>
+  <tr><td colspan="7" style="background:var(--canvas);font-weight:650;color:var(--navy-2);font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px">Verbinden</td></tr><tr><td style="white-space:nowrap"><b style="color:var(--ink)">C1</b></td><td><b style="color:var(--ink)">Machine- en sensorkoppeling</b> <span class="small">· OPC UA/MQTT; retrofit-sensoren; gateway voor Profibus</span></td><td class="c"><span style="display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--navy);vertical-align:-1px"></span></td><td class="c"><span style="display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--navy);vertical-align:-1px"></span></td><td class="c"><span style="display:inline-block;width:13px;height:13px;border-radius:50%;border:2px solid var(--navy);background:linear-gradient(90deg,var(--navy) 50%,transparent 50%);vertical-align:-1px"></span></td><td class="c"><span style="display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--navy);vertical-align:-1px"></span></td><td class="small" style="white-space:nowrap">Sensoren · € 12 mln</td></tr><tr style="background:#f7fafd"><td style="white-space:nowrap"><b style="color:var(--ink)">C2</b></td><td><b style="color:var(--ink)">Edge-gateway met buffering</b> <span class="small">· Verzamelen, bufferen bij uitval, lokaal rekenen</span></td><td class="c"><span style="display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--navy);vertical-align:-1px"></span></td><td class="c"><span style="display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--navy);vertical-align:-1px"></span></td><td class="c"><span style="display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--navy);vertical-align:-1px"></span></td><td class="c"><span style="display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--navy);vertical-align:-1px"></span></td><td class="small" style="white-space:nowrap">OT en edge · € 7 mln</td></tr><tr><td style="white-space:nowrap"><b style="color:var(--ink)">C3</b></td><td><b style="color:var(--ink)">Energiesubmetering</b> <span class="small">· Meters per lijn en per grote verbruiker</span></td><td class="c"><span style="color:#c3ccd4">·</span></td><td class="c"><span style="color:#c3ccd4">·</span></td><td class="c"><span style="color:#c3ccd4">·</span></td><td class="c"><span style="display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--navy);vertical-align:-1px"></span></td><td class="small" style="white-space:nowrap">Energie · € 2 mln</td></tr><tr><td style="white-space:nowrap"><b style="color:var(--ink)">C4</b></td><td><b style="color:var(--ink)">Vision-stations met edge-AI</b> <span class="small">· Camera + rekenkracht aan de lijn, reactie < 1 s (aanname)</span></td><td class="c"><span style="color:#c3ccd4">·</span></td><td class="c"><span style="color:#c3ccd4">·</span></td><td class="c"><span style="display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--navy);vertical-align:-1px"></span></td><td class="c"><span style="color:#c3ccd4">·</span></td><td class="small" style="white-space:nowrap">Camera's · € 5 mln</td></tr><tr><td colspan="7" style="background:var(--canvas);font-weight:650;color:var(--navy-2);font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px">Beveiligen</td></tr><tr style="background:#f7fafd"><td style="white-space:nowrap"><b style="color:var(--ink)">C5</b></td><td><b style="color:var(--ink)">OT-segmentatie en IDMZ</b> <span class="small">· IEC 62443 zones en conduits; geen direct IT↔OT-verkeer</span></td><td class="c"><span style="display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--navy);vertical-align:-1px"></span></td><td class="c"><span style="display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--navy);vertical-align:-1px"></span></td><td class="c"><span style="display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--navy);vertical-align:-1px"></span></td><td class="c"><span style="display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--navy);vertical-align:-1px"></span></td><td class="small" style="white-space:nowrap">OT en edge · € 7 mln</td></tr><tr style="background:#f7fafd"><td style="white-space:nowrap"><b style="color:var(--ink)">C6</b></td><td><b style="color:var(--ink)">Beheerde remote access en OT-monitoring</b> <span class="small">· Jump-host, MFA, sessie-opname; assetinventaris; SOC</span></td><td class="c"><span style="display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--navy);vertical-align:-1px"></span></td><td class="c"><span style="display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--navy);vertical-align:-1px"></span></td><td class="c"><span style="display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--navy);vertical-align:-1px"></span></td><td class="c"><span style="display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--navy);vertical-align:-1px"></span></td><td class="small" style="white-space:nowrap">OT en edge · € 7 mln</td></tr><tr><td colspan="7" style="background:var(--canvas);font-weight:650;color:var(--navy-2);font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px">Data & AI</td></tr><tr style="background:#f7fafd"><td style="white-space:nowrap"><b style="color:var(--ink)">C7</b></td><td><b style="color:var(--ink)">Industrieel dataplatform</b> <span class="small">· Event-streaming, tijdreeksen, lakehouse; één groepsplatform</span></td><td class="c"><span style="display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--navy);vertical-align:-1px"></span></td><td class="c"><span style="display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--navy);vertical-align:-1px"></span></td><td class="c"><span style="display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--navy);vertical-align:-1px"></span></td><td class="c"><span style="display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--navy);vertical-align:-1px"></span></td><td class="small" style="white-space:nowrap">Platform · € 8 mln</td></tr><tr style="background:#f7fafd"><td style="white-space:nowrap"><b style="color:var(--ink)">C8</b></td><td><b style="color:var(--ink)">Gemeenschappelijk datamodel en datakwaliteit</b> <span class="small">· ISA-95 assetmodel, één OEE-definitie, catalogus, lineage</span></td><td class="c"><span style="display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--navy);vertical-align:-1px"></span></td><td class="c"><span style="display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--navy);vertical-align:-1px"></span></td><td class="c"><span style="display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--navy);vertical-align:-1px"></span></td><td class="c"><span style="display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--navy);vertical-align:-1px"></span></td><td class="small" style="white-space:nowrap">Platform · € 8 mln</td></tr><tr><td style="white-space:nowrap"><b style="color:var(--ink)">C9</b></td><td><b style="color:var(--ink)">MLOps</b> <span class="small">· Trainen, modelregister, monitoren, uitrol naar edge</span></td><td class="c"><span style="display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--navy);vertical-align:-1px"></span></td><td class="c"><span style="display:inline-block;width:13px;height:13px;border-radius:50%;border:2px solid var(--navy);background:linear-gradient(90deg,var(--navy) 50%,transparent 50%);vertical-align:-1px"></span></td><td class="c"><span style="display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--navy);vertical-align:-1px"></span></td><td class="c"><span style="display:inline-block;width:13px;height:13px;border-radius:50%;border:2px solid var(--navy);background:linear-gradient(90deg,var(--navy) 50%,transparent 50%);vertical-align:-1px"></span></td><td class="small" style="white-space:nowrap">Platform · € 8 mln</td></tr><tr><td colspan="7" style="background:var(--canvas);font-weight:650;color:var(--navy-2);font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px">Toepassen</td></tr><tr><td style="white-space:nowrap"><b style="color:var(--ink)">C10</b></td><td><b style="color:var(--ink)">MES-groepssjabloon</b> <span class="small">· Eén sjabloon, lokale MES-instanties per fabriek</span></td><td class="c"><span style="display:inline-block;width:13px;height:13px;border-radius:50%;border:2px solid var(--navy);background:linear-gradient(90deg,var(--navy) 50%,transparent 50%);vertical-align:-1px"></span></td><td class="c"><span style="display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--navy);vertical-align:-1px"></span></td><td class="c"><span style="display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--navy);vertical-align:-1px"></span></td><td class="c"><span style="color:#c3ccd4">·</span></td><td class="small" style="white-space:nowrap">Platform · € 8 mln</td></tr><tr><td style="white-space:nowrap"><b style="color:var(--ink)">C11</b></td><td><b style="color:var(--ink)">IT/OT-integratie ERP ↔ MES ↔ Maximo</b> <span class="small">· Orders heen, gereedmeldingen terug; advies wordt werkorder</span></td><td class="c"><span style="display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--navy);vertical-align:-1px"></span></td><td class="c"><span style="display:inline-block;width:13px;height:13px;border-radius:50%;border:2px solid var(--navy);background:linear-gradient(90deg,var(--navy) 50%,transparent 50%);vertical-align:-1px"></span></td><td class="c"><span style="display:inline-block;width:13px;height:13px;border-radius:50%;border:2px solid var(--navy);background:linear-gradient(90deg,var(--navy) 50%,transparent 50%);vertical-align:-1px"></span></td><td class="c"><span style="color:#c3ccd4">·</span></td><td class="small" style="white-space:nowrap">Platform · € 8 mln</td></tr><tr style="background:#f7fafd"><td style="white-space:nowrap"><b style="color:var(--ink)">C12</b></td><td><b style="color:var(--ink)">Advies en dashboards op de vloer</b> <span class="small">· Eén OEE-cockpit; meldingen aan operator en monteur</span></td><td class="c"><span style="display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--navy);vertical-align:-1px"></span></td><td class="c"><span style="display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--navy);vertical-align:-1px"></span></td><td class="c"><span style="display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--navy);vertical-align:-1px"></span></td><td class="c"><span style="display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--navy);vertical-align:-1px"></span></td><td class="small" style="white-space:nowrap">Platform · € 8 mln</td></tr>
+</table>
+<p class="small" style="margin-top:6px">● noodzakelijk &nbsp; ◐ gedeeltelijk &nbsp; · niet nodig. Lichtblauwe rijen: gedeeld door alle vier (C2, C5, C6, C7, C8, C12). Toewijzing aan toepassingen: onze analyse <span class="tag t-aan">aanname</span>; bedragen uit business case v5 <span class="tag t-bc">BC v5</span>. Verandering en training (€ 3 mln) staat los van deze tabel.</p>
+
+  <div class="foot"><span>Buderus · Architectuur Digitale Fabriek · Groep 3 · fictieve casus, Advanced IT Program no. 15</span><span><span class="tag t-case">case</span> <span class="tag t-wd">werkdeck</span> <span class="tag t-bc">BC v5</span> <span class="tag t-bron">bron</span> <span class="tag t-aan">aanname</span>&nbsp;&nbsp;&nbsp;7</span></div>
+</section>
+<section class="slide">
+  <div class="eyebrow">B · Capabilities · gap</div>
+  <h1>De grootste gaten zitten in beveiligen en data, niet in de AI zelf</h1>
+  
+  
+<div style="display:grid;grid-template-columns:1fr 300px;gap:20px">
+<table style="font-size:12.8px">
+  <tr><th>Code</th><th>Capability</th><th>Domein</th><th class="c">Vandaag</th><th class="c">Doel 2029</th><th class="c">Gat</th><th>Eigenaar</th><th class="c">Vanaf</th></tr>
+  <tr><td><b style="color:var(--ink)">C1</b></td><td><b style="color:var(--ink)">Machine- en sensorkoppeling</b></td><td>Verbinden</td><td class="c"><span class="dots">●<span class="e">●●</span></span></td><td class="c"><span class="dots">●●●<span class="e"></span></span></td><td class="c"><b style="color:var(--flag)">2</b></td><td>Fabriek OT</td><td class="c">2027</td></tr><tr><td><b style="color:var(--ink)">C2</b></td><td><b style="color:var(--ink)">Edge-gateway met buffering</b></td><td>Verbinden</td><td class="c"><span class="dots">●<span class="e">●●</span></span></td><td class="c"><span class="dots">●●●<span class="e"></span></span></td><td class="c"><b style="color:var(--flag)">2</b></td><td>Groep std., fabriek beheert</td><td class="c">2027</td></tr><tr><td><b style="color:var(--ink)">C3</b></td><td><b style="color:var(--ink)">Energiesubmetering</b></td><td>Verbinden</td><td class="c"><span class="dots"><span class="e">●●●</span></span></td><td class="c"><span class="dots">●●<span class="e">●</span></span></td><td class="c"><b style="color:var(--flag)">2</b></td><td>Fabriek</td><td class="c">2028</td></tr><tr><td><b style="color:var(--ink)">C4</b></td><td><b style="color:var(--ink)">Vision-stations met edge-AI</b></td><td>Verbinden</td><td class="c"><span class="dots"><span class="e">●●●</span></span></td><td class="c"><span class="dots">●●●<span class="e"></span></span></td><td class="c"><b style="color:var(--bad)">3</b></td><td>Fabriek OT</td><td class="c">2028</td></tr><tr><td><b style="color:var(--ink)">C5</b></td><td><b style="color:var(--ink)">OT-segmentatie en IDMZ</b></td><td>Beveiligen</td><td class="c"><span class="dots"><span class="e">●●●</span></span></td><td class="c"><span class="dots">●●●<span class="e"></span></span></td><td class="c"><b style="color:var(--bad)">3</b></td><td>Groep std. (CISO)</td><td class="c">2027</td></tr><tr><td><b style="color:var(--ink)">C6</b></td><td><b style="color:var(--ink)">Beheerde remote access en OT-monitoring</b></td><td>Beveiligen</td><td class="c"><span class="dots"><span class="e">●●●</span></span></td><td class="c"><span class="dots">●●●<span class="e"></span></span></td><td class="c"><b style="color:var(--bad)">3</b></td><td>Groep (CISO)</td><td class="c">2027</td></tr><tr><td><b style="color:var(--ink)">C7</b></td><td><b style="color:var(--ink)">Industrieel dataplatform</b></td><td>Data & AI</td><td class="c"><span class="dots">●<span class="e">●●</span></span></td><td class="c"><span class="dots">●●●<span class="e"></span></span></td><td class="c"><b style="color:var(--flag)">2</b></td><td>Group IT</td><td class="c">2027</td></tr><tr><td><b style="color:var(--ink)">C8</b></td><td><b style="color:var(--ink)">Gemeenschappelijk datamodel en datakwaliteit</b></td><td>Data & AI</td><td class="c"><span class="dots"><span class="e">●●●</span></span></td><td class="c"><span class="dots">●●●<span class="e"></span></span></td><td class="c"><b style="color:var(--bad)">3</b></td><td>Group IT + Operations</td><td class="c">2027</td></tr><tr><td><b style="color:var(--ink)">C9</b></td><td><b style="color:var(--ink)">MLOps</b></td><td>Data & AI</td><td class="c"><span class="dots">●<span class="e">●●</span></span></td><td class="c"><span class="dots">●●●<span class="e"></span></span></td><td class="c"><b style="color:var(--flag)">2</b></td><td>Group IT (data/AI-team)</td><td class="c">2027</td></tr><tr><td><b style="color:var(--ink)">C10</b></td><td><b style="color:var(--ink)">MES-groepssjabloon</b></td><td>Toepassen</td><td class="c"><span class="dots">●<span class="e">●●</span></span></td><td class="c"><span class="dots">●●●<span class="e"></span></span></td><td class="c"><b style="color:var(--flag)">2</b></td><td>Group IT sjabloon, fabriek instantie</td><td class="c">2028</td></tr><tr><td><b style="color:var(--ink)">C11</b></td><td><b style="color:var(--ink)">IT/OT-integratie ERP ↔ MES ↔ Maximo</b></td><td>Toepassen</td><td class="c"><span class="dots">●<span class="e">●●</span></span></td><td class="c"><span class="dots">●●●<span class="e"></span></span></td><td class="c"><b style="color:var(--flag)">2</b></td><td>Group IT</td><td class="c">2027</td></tr><tr><td><b style="color:var(--ink)">C12</b></td><td><b style="color:var(--ink)">Advies en dashboards op de vloer</b></td><td>Toepassen</td><td class="c"><span class="dots">●<span class="e">●●</span></span></td><td class="c"><span class="dots">●●●<span class="e"></span></span></td><td class="c"><b style="color:var(--flag)">2</b></td><td>Operations</td><td class="c">2027</td></tr>
+</table>
+<div style="display:flex;flex-direction:column;gap:12px">
+  <div class="key"><b>Gat van 3 niveaus:</b> C4, C5, C6, C8. Het gaat om segmentatie, remote access en een gemeenschappelijk datamodel: precies het deel dat de pilot oversloeg.</div>
+  <div class="soft"><h3>Schaal</h3><p class="small" style="margin:0;color:var(--body);font-size:13px">0 = afwezig · 1 = lokaal of als PoC · 2 = gestandaardiseerd in een deel van de fabrieken · 3 = groepsstandaard, beheerd en gemeten.</p></div>
+  <div class="flagbox" style="font-size:13px"><span class="open">Open:</span> scores zijn een eerste inschatting <span class="tag t-aan">aanname</span> op basis van het werkdeck. Toetsen in een assessment per fabriek in golf 1.</div>
+</div>
+</div>
+
+  <div class="foot"><span>Buderus · Architectuur Digitale Fabriek · Groep 3 · fictieve casus, Advanced IT Program no. 15</span><span><span class="tag t-case">case</span> <span class="tag t-wd">werkdeck</span> <span class="tag t-bc">BC v5</span> <span class="tag t-bron">bron</span> <span class="tag t-aan">aanname</span>&nbsp;&nbsp;&nbsp;8</span></div>
+</section>
+<section class="slide">
+  <div class="eyebrow">D · Doelarchitectuur 2029</div>
+  <h1>Doel 2029: één groepsplatform, een IDMZ per fabriek, lokale besturing</h1>
+  
+  
+<div style="display:grid;grid-template-columns:92px 1fr 150px;gap:10px">
+  <div style="display:flex;flex-direction:column;gap:8px;font-size:12px;color:var(--muted);font-weight:600">
+    <div style="height:44px;display:flex;align-items:center">Level 5<br>Extern</div>
+    <div style="height:172px;display:flex;align-items:center">Level 4<br>Groep</div>
+    <div style="height:62px;display:flex;align-items:center;color:var(--flag)">Level 3.5<br>IDMZ</div>
+    <div style="height:62px;display:flex;align-items:center">Level 3<br>Fabriek</div>
+    <div style="height:76px;display:flex;align-items:center">Level 0–2<br>Lijn</div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:8px">
+    <div style="height:44px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
+      <div class="sys" style="padding:4px 9px"><b>OEM's en servicepartners</b>alleen via jump-host, tijdelijk</div><div class="sys" style="padding:4px 9px"><b>Cloud-diensten</b>rekenkracht en opslag platform</div><div class="sys" style="padding:4px 9px;color:var(--muted)"><b>Klant- en productdata</b>buiten scope (CRA apart)</div>
+    </div>
+    <div style="height:172px;border:2px solid var(--navy);background:var(--tint);border-radius:10px;padding:8px 10px">
+      <div class="lvl">Groepsplatform · data en AI (centraal, cloud of hybride)</div>
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:6px">
+        <div class="sys" style=""><b>Ingest en streaming</b>MQTT/Kafka vanuit alle edges · C7</div><div class="sys" style=""><b>Lakehouse en tijdreeksen</b>één opslag, vervangt DWH 2016 · C7</div><div class="sys" style=""><b>Datamodel en catalogus</b>ISA-95, één OEE-definitie · C8</div><div class="sys" style=""><b>MLOps</b>trainen, register, monitoren, uitrol · C9</div><div class="sys" style=""><b>OEE-cockpit en advies</b>groep en fabriek · C12</div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:6px">
+        <div class="sys" style=""><b>ERP</b>SAP; S/4 apart besluit</div><div class="sys" style=""><b>PLM</b>Teamcenter</div><div class="sys" style=""><b>Maximo (groep)</b>werkorders · C11</div><div class="sys" style=""><b>Identity en SOC</b>IT + OT · C6</div><div class="sys" style=""><b>MES-sjabloon</b>standaard · C10</div>
+      </div>
+    </div>
+    <div style="height:62px;border:2px solid var(--flag);background:var(--flag-bg);border-radius:10px;padding:6px 10px">
+      <div class="lvl" style="color:var(--flag)">Industrial DMZ per fabriek · groepsstandaard (IEC 62443) · C5, C6</div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:4px;font-size:12px">
+        <div>Firewallpaar, alleen toegestane conduits</div><div>Broker en historian-replica</div><div>Jump-host + MFA + sessie-opname</div><div>Patch- en antivirusserver</div>
+      </div>
+    </div>
+    <div style="height:62px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px">
+      <div class="sys" style=""><b>Lokale MES-instantie</b>uit groepssjabloon; draait door bij uitval · C10</div><div class="sys" style=""><b>Edge-cluster</b>verzamelen, bufferen, lokaal AI · C2</div><div class="sys" style=""><b>Lokale historian</b>bron voor replica in IDMZ</div><div class="sys" style=""><b>Energiemeters</b>per lijn en grootverbruiker · C3</div>
+    </div>
+    <div style="height:76px;display:grid;grid-template-columns:repeat(5,1fr);gap:8px">
+      <div class="sys" style=""><b>Zone A · assemblage</b>PLC's, robots; sensoren · C1</div><div class="sys" style=""><b>Zone B · lektest en vullen</b>OPC UA naar edge</div><div class="sys" style=""><b>Zone C · end-of-line test</b>hoogspanning; vision · C4</div><div class="sys" style=""><b>Zone D · firmware</b>provisioning, geïsoleerd</div>
+      <div class="sys" style="border:1.5px solid var(--bad);background:var(--bad-bg)"><b>Safety (SIS)</b>gasdetectie R290; volledig gescheiden</div>
+    </div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:8px;font-size:12px">
+    <div style="height:44px"></div>
+    <div style="height:172px" class="soft"><b style="color:var(--navy)">Group IT</b><br>bouwt en beheert het platform en de standaarden</div>
+    <div style="height:62px" class="soft"><b style="color:var(--flag)">Groepsstandaard</b><br>CISO keurt elke conduit</div>
+    <div style="height:62px" class="soft"><b style="color:var(--navy)">Fabriek</b><br>beheert binnen de standaard</div>
+    <div style="height:76px" class="soft"><b style="color:var(--navy)">Fabriek / OT</b><br>besturing blijft lokaal en autonoom</div>
+  </div>
+</div>
+<p class="small" style="margin-top:8px">↑ Data stroomt omhoog via de IDMZ. ↓ Modellen gaan naar de edge, advies naar MES en Maximo. <b>Nooit</b> automatisch terugschrijven naar PLC of SIS zonder apart besluit <span class="tag t-bc">besluit 4</span>. Zones: groepsdocument zones-en-conduits <span class="tag t-wd">werkdeck</span>. Productnamen boven L3 zijn voorbeelden; de keuze volgt na een leveranciersreview.</p>
+
+  <div class="foot"><span>Buderus · Architectuur Digitale Fabriek · Groep 3 · fictieve casus, Advanced IT Program no. 15</span><span><span class="tag t-case">case</span> <span class="tag t-wd">werkdeck</span> <span class="tag t-bc">BC v5</span> <span class="tag t-bron">bron</span> <span class="tag t-aan">aanname</span>&nbsp;&nbsp;&nbsp;9</span></div>
+</section>
+<section class="slide">
+  <div class="eyebrow">D · Architectuurkeuze edge / cloud / hybride (eis R4)</div>
+  <h1>Alleen hybride en federatief levert continuïteit én schaal</h1>
+  
+  
+<div style="display:grid;grid-template-columns:1fr 330px;gap:22px">
+<table>
+  <tr><th style="width:40%">Criterium</th><th class="c">Cloud-centraal</th><th class="c">Edge-lokaal per fabriek</th><th class="c">Hybride federatief</th></tr>
+  <tr><td>Fabriek draait door bij uitval verbinding</td><td class="c"><span class="dots"><span class="e">●●●</span></span></td><td class="c"><span class="dots">●●●<span class="e"></span></span></td><td class="c" style=background:var(--tint)><span class="dots">●●●<span class="e"></span></span></td></tr><tr><td>Snelle reactie AI-camera's aan de lijn</td><td class="c"><span class="dots"><span class="e">●●●</span></span></td><td class="c"><span class="dots">●●●<span class="e"></span></span></td><td class="c" style=background:var(--tint)><span class="dots">●●●<span class="e"></span></span></td></tr><tr><td>Eén model herbruikbaar over 120 lijnen</td><td class="c"><span class="dots">●●●<span class="e"></span></span></td><td class="c"><span class="dots"><span class="e">●●●</span></span></td><td class="c" style=background:var(--tint)><span class="dots">●●●<span class="e"></span></span></td></tr><tr><td>Eén OEE-definitie en groepsrapportage</td><td class="c"><span class="dots">●●●<span class="e"></span></span></td><td class="c"><span class="dots">●<span class="e">●●</span></span></td><td class="c" style=background:var(--tint)><span class="dots">●●●<span class="e"></span></span></td></tr><tr><td>Klein aanvalsoppervlak OT</td><td class="c"><span class="dots">●<span class="e">●●</span></span></td><td class="c"><span class="dots">●●<span class="e">●</span></span></td><td class="c" style=background:var(--tint)><span class="dots">●●●<span class="e"></span></span></td></tr><tr><td>Beheerlast en kosten</td><td class="c"><span class="dots">●●<span class="e">●</span></span></td><td class="c"><span class="dots"><span class="e">●●●</span></span></td><td class="c" style=background:var(--tint)><span class="dots">●●<span class="e">●</span></span></td></tr><tr><td>Leveranciersafhankelijkheid beperkt</td><td class="c"><span class="dots">●<span class="e">●●</span></span></td><td class="c"><span class="dots">●<span class="e">●●</span></span></td><td class="c" style=background:var(--tint)><span class="dots">●●<span class="e">●</span></span></td></tr>
+  <tr><td><b style="color:var(--ink)">Totaal (max. 21)</b></td><td class="c"><b style="color:var(--navy);font-size:16px">10</b></td><td class="c"><b style="color:var(--navy);font-size:16px">10</b></td><td class="c" style=background:var(--tint)><b style="color:var(--navy);font-size:16px">19</b></td></tr>
+</table>
+<div style="display:flex;flex-direction:column;gap:12px">
+  <div class="key"><b>Keuze: hybride federatief.</b> Centraal wat gedeeld kan worden (data, modellen, standaarden), lokaal wat moet blijven draaien (besturing, MES, edge).</div>
+  <div class="soft" style="font-size:13.5px"><b style="color:var(--ink)">Cloud-centraal</b> faalt op continuïteit: een storing in de verbinding raakt dan de productie.</div>
+  <div class="soft" style="font-size:13.5px"><b style="color:var(--ink)">Edge-lokaal</b> faalt op schaal: tien keer bouwen, tien OEE-definities, geen gedeelde modellen. Zo werkt de pilot nu.</div>
+  <p class="small" style="margin:0">Scores 0–3 zijn een kwalitatieve afweging van de groep <span class="tag t-aan">aanname</span>, geen meting.</p>
+</div>
+</div>
+
+  <div class="foot"><span>Buderus · Architectuur Digitale Fabriek · Groep 3 · fictieve casus, Advanced IT Program no. 15</span><span><span class="tag t-case">case</span> <span class="tag t-wd">werkdeck</span> <span class="tag t-bc">BC v5</span> <span class="tag t-bron">bron</span> <span class="tag t-aan">aanname</span>&nbsp;&nbsp;&nbsp;10</span></div>
+</section>
+<section class="slide">
+  <div class="eyebrow">D · Doelarchitectuur · spelregels</div>
+  <h1>Strak waar het moet, vrij waar het kan</h1>
+  
+  
+<div class="grid2">
+  <div>
+    <div class="grid2" style="gap:12px">
+      <div class="card" style="border-top:3px solid var(--navy)"><h3>Groepsstandaard (verplicht)</h3><ul class="b" style="font-size:13.5px">
+        <li>Eén data- en AI-platform en datamodel</li><li>IDMZ-patroon en conduits (IEC 62443)</li><li>Edge-referentiestack</li>
+        <li>OPC UA en MQTT als protocollen</li><li>MES-groepssjabloon</li><li>Remote access via jump-host</li><li>MLOps en modelregister</li></ul></div>
+      <div class="card" style="border-top:3px solid var(--ok)"><h3>Fabriek kiest (binnen de standaard)</h3><ul class="b" style="font-size:13.5px">
+        <li>PLC- en SCADA-merk</li><li>Welke sensoren per lijn</li><li>Onderhoudsvensters voor uitrol</li><li>Lokale MES-configuratie</li>
+        <li>Go/no-go bij risico voor veiligheid of continuïteit</li><li>Volgorde van lijnen binnen de golf</li></ul></div>
+    </div>
+    <div class="soft" style="margin-top:12px"><h3>Ontwerpprincipes</h3><ul class="b" style="font-size:13.5px">
+      <li><b>Doordraaien:</b> de fabriek werkt door als platform of verbinding uitvalt; de edge buffert.</li>
+      <li><b>AI adviseert, mensen beslissen:</b> geen automatische terugkoppeling naar besturing.</li>
+      <li><b>Exit by design:</b> open protocollen en datamodel, zodat het platform vervangbaar blijft.</li></ul></div>
+  </div>
+  <div>
+    <h3>Drie datastromen door de doelarchitectuur</h3>
+    <div class="soft" style="margin-bottom:10px"><b style="color:var(--ink)">Voorspellend onderhoud</b><div style="display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:5px"><span style="background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:2px 7px;font-size:12.5px">Sensor</span> <span style="color:var(--muted)">→</span> <span style="background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:2px 7px;font-size:12.5px">Edge</span> <span style="color:var(--muted)">→</span> <span style="background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:2px 7px;font-size:12.5px">IDMZ</span> <span style="color:var(--muted)">→</span> <span style="background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:2px 7px;font-size:12.5px">Model</span> <span style="color:var(--muted)">→</span> <span style="background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:2px 7px;font-size:12.5px">Advies</span> <span style="color:var(--muted)">→</span> <span style="background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:2px 7px;font-size:12.5px">Werkorder</span></div></div><div class="soft" style="margin-bottom:10px"><b style="color:var(--ink)">Live OEE</b><div style="display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:5px"><span style="background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:2px 7px;font-size:12.5px">PLC</span> <span style="color:var(--muted)">→</span> <span style="background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:2px 7px;font-size:12.5px">Edge</span> <span style="color:var(--muted)">→</span> <span style="background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:2px 7px;font-size:12.5px">MES</span> <span style="color:var(--muted)">→</span> <span style="background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:2px 7px;font-size:12.5px">IDMZ</span> <span style="color:var(--muted)">→</span> <span style="background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:2px 7px;font-size:12.5px">Platform</span> <span style="color:var(--muted)">→</span> <span style="background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:2px 7px;font-size:12.5px">Cockpit</span></div></div><div class="soft" style="margin-bottom:10px"><b style="color:var(--ink)">AI-kwaliteit</b><div style="display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:5px"><span style="background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:2px 7px;font-size:12.5px">Camera</span> <span style="color:var(--muted)">→</span> <span style="background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:2px 7px;font-size:12.5px">Edge-AI</span> <span style="color:var(--muted)">→</span> <span style="background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:2px 7px;font-size:12.5px">Afkeur</span> <span style="color:var(--muted)">→</span> <span style="background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:2px 7px;font-size:12.5px">MES</span> <span style="color:var(--muted)">→</span> <span style="background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:2px 7px;font-size:12.5px">Hertrainen</span></div></div>
+    <div class="key" style="font-size:13.5px">Uitzonderingen op de standaard gaan langs de Architecture &amp; Security Board, met eigenaar, einddatum en compenserende maatregel. De indiener beslist niet mee. <span class="tag t-wd">governance-voorstel</span></div>
+  </div>
+</div>
+
+  <div class="foot"><span>Buderus · Architectuur Digitale Fabriek · Groep 3 · fictieve casus, Advanced IT Program no. 15</span><span><span class="tag t-case">case</span> <span class="tag t-wd">werkdeck</span> <span class="tag t-bc">BC v5</span> <span class="tag t-bron">bron</span> <span class="tag t-aan">aanname</span>&nbsp;&nbsp;&nbsp;11</span></div>
+</section>
+<section class="slide">
+  <div class="eyebrow">C · Architecture runway (SAFe)</div>
+  <h1>Eerst het fundament: de runway loopt steeds één golf voor op de toepassingen</h1>
+  
+  
+<div class="grid3">
+  <div class="card" style="border-top:3px solid var(--navy);padding:12px 14px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline"><span class="lvl">2027 · golf 1</span><span style="font-weight:650;color:var(--navy);font-size:18px">€ 20 mln</span></div>
+    <div style="font-size:15px;font-weight:650;color:var(--ink);margin:2px 0 8px">Pilotfabriek + 2 fabrieken</div>
+    <div class="small" style="font-weight:600;color:var(--navy-2)">RUNWAY (ENABLERS)</div>
+    <ul class="b" style="font-size:13px;margin:3px 0 8px"><li>IDMZ-standaard en eerste 3 IDMZ's (C5)</li><li>Jump-host, OEM-tunnels dicht (C6)</li><li>Groepsplatform en datamodel v1 (C7, C8)</li><li>MLOps; pilotmodel herbouwd (C9)</li><li>Edge-referentiestack (C2)</li></ul>
+    <div class="small" style="font-weight:600;color:var(--navy-2)">TOEPASSINGEN (FEATURES)</div>
+    <div style="display:flex;flex-wrap:wrap;gap:5px;margin:4px 0 8px"><span class="tag t-case" style="font-size:11.5px">Voorspellend onderhoud</span><span class="tag t-case" style="font-size:11.5px">Live OEE</span></div>
+    <div class="small" style="font-weight:600;color:var(--flag)">POORT NAAR VOLGENDE GOLF</div>
+    <div style="font-size:12.5px;margin-top:2px">OEE gemeten met één definitie; juistheid AI-meldingen; nul OT-incidenten door het programma</div></div><div class="card" style="border-top:3px solid var(--navy);padding:12px 14px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline"><span class="lvl">2028 · golf 2</span><span style="font-weight:650;color:var(--navy);font-size:18px">€ 12 mln</span></div>
+    <div style="font-size:15px;font-weight:650;color:var(--ink);margin:2px 0 8px">Standaardlijnen in alle fabrieken</div>
+    <div class="small" style="font-weight:600;color:var(--navy-2)">RUNWAY (ENABLERS)</div>
+    <ul class="b" style="font-size:13px;margin:3px 0 8px"><li>IDMZ in alle 10 fabrieken</li><li>MES-groepssjabloon uitgerold (C10)</li><li>Maximo-koppeling: advies → werkorder (C11)</li><li>Vision-edge en submetering (C3, C4)</li></ul>
+    <div class="small" style="font-weight:600;color:var(--navy-2)">TOEPASSINGEN (FEATURES)</div>
+    <div style="display:flex;flex-wrap:wrap;gap:5px;margin:4px 0 8px"><span class="tag t-case" style="font-size:11.5px">AI-kwaliteitscontrole</span><span class="tag t-case" style="font-size:11.5px">AI-energiesturing</span><span class="tag t-case" style="font-size:11.5px">PdM + OEE op 102 lijnen</span></div>
+    <div class="small" style="font-weight:600;color:var(--flag)">POORT NAAR VOLGENDE GOLF</div>
+    <div style="font-size:12.5px;margin-top:2px">Golf 1 haalt waarde-, veiligheids- en continuïteitscriteria; Finance valideert baten</div></div><div class="card" style="border-top:3px solid var(--navy);padding:12px 14px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline"><span class="lvl">2029 · golf 3</span><span style="font-weight:650;color:var(--navy);font-size:18px">€ 5 mln</span></div>
+    <div style="font-size:15px;font-weight:650;color:var(--ink);margin:2px 0 8px">Legacy-lijnen en laatste toepassingen</div>
+    <div class="small" style="font-weight:600;color:var(--navy-2)">RUNWAY (ENABLERS)</div>
+    <ul class="b" style="font-size:13px;margin:3px 0 8px"><li>Legacy isoleren in eigen zone</li><li>Read-only gateway Profibus → OPC UA (C1)</li><li>Vervangen bij einde levensduur, niet eerder</li></ul>
+    <div class="small" style="font-weight:600;color:var(--navy-2)">TOEPASSINGEN (FEATURES)</div>
+    <div style="display:flex;flex-wrap:wrap;gap:5px;margin:4px 0 8px"><span class="tag t-case" style="font-size:11.5px">Alle vier op 120 lijnen</span><span class="tag t-case" style="font-size:11.5px">Baten op 100%</span></div>
+    <div class="small" style="font-weight:600;color:var(--flag)">POORT NAAR VOLGENDE GOLF</div>
+    <div style="font-size:12.5px;margin-top:2px">Plantmanager geeft go/no-go per legacy-lijn</div></div>
+</div>
+<div class="grid2" style="margin-top:14px;grid-template-columns:1.3fr 1fr">
+  <div class="key" style="font-size:13.5px">In SAFe is de <b>architecture runway</b> het technische fundament dat klaar moet staan vóór de features erop gebouwd worden. Het platformteam in de ART "Digital Operations" levert de enablers minstens één PI eerder dan de productteams ze nodig hebben.</div>
+  <div class="soft" style="font-size:13px">Investering per golf 20 / 12 / 5 mln en poorten volgen business case v5 <span class="tag t-bc">BC v5</span>. Geen poort leidt automatisch tot uitrol naar alle fabrieken.</div>
+</div>
+
+  <div class="foot"><span>Buderus · Architectuur Digitale Fabriek · Groep 3 · fictieve casus, Advanced IT Program no. 15</span><span><span class="tag t-case">case</span> <span class="tag t-wd">werkdeck</span> <span class="tag t-bc">BC v5</span> <span class="tag t-bron">bron</span> <span class="tag t-aan">aanname</span>&nbsp;&nbsp;&nbsp;12</span></div>
+</section>
+<section class="slide">
+  <div class="eyebrow">D · Risico's en beheersing (eis R7)</div>
+  <h1>Elk OT-risico uit de casus heeft een architectuurmaatregel en een COBIT-eigenaar</h1>
+  
+  
+<table>
+  <tr><th style="width:18%">Risico uit de casus <span class="tag t-case">case</span></th><th style="width:25%">Zonder maatregel</th><th style="width:31%">Maatregel in de doelarchitectuur</th><th>COBIT 2019-doelstelling</th></tr>
+  <tr><td><b style="color:var(--ink)">Netwerksegmentatie</b></td><td>Vlakke netwerken; malware van kantoor naar lijn</td><td style="color:var(--ink)">IDMZ per fabriek, zones en conduits (C5)</td><td>DSS05 Managed security services</td></tr><tr><td><b style="color:var(--ink)">Remote access</b></td><td>OEM-tunnels zonder toezicht</td><td style="color:var(--ink)">Jump-host, MFA, sessie-opname, tijdelijk (C6)</td><td>DSS05 · APO10 Managed vendors</td></tr><tr><td><b style="color:var(--ink)">Machine- en sensorkoppeling</b></td><td>Koppeling verstoort besturing</td><td style="color:var(--ink)">Alleen-lezen via edge; test per zone (C1, C2)</td><td>BAI03 Managed solutions build</td></tr><tr><td><b style="color:var(--ink)">Patch- en changebeheer</b></td><td>XP/7 en PLC's zonder patches</td><td style="color:var(--ink)">Patchserver in IDMZ; changes in onderhoudsvensters</td><td>BAI06 Managed IT changes</td></tr><tr><td><b style="color:var(--ink)">Leveranciersafhankelijkheid</b></td><td>Lock-in op één cloud of OEM</td><td style="color:var(--ink)">Open protocollen, eigen datamodel, exitplan</td><td>APO10 Managed vendors</td></tr><tr><td><b style="color:var(--ink)">Data-integriteit</b></td><td>Verkeerde data → verkeerd advies</td><td style="color:var(--ink)">Datamodel, kwaliteitsregels, lineage (C8)</td><td>APO14 Managed data</td></tr><tr><td><b style="color:var(--ink)">Productiecontinuïteit</b></td><td>Uitval platform raakt productie</td><td style="color:var(--ink)">Lokale MES en edge-buffer; geen write-back</td><td>DSS04 Managed continuity</td></tr><tr><td><b style="color:var(--ink)">Architectuursamenhang</b></td><td>Tien fabrieken, tien oplossingen</td><td style="color:var(--ink)">Groepsstandaarden; Architecture & Security Board</td><td>APO03 Managed enterprise architecture</td></tr>
+</table>
+<p class="small" style="margin-top:8px">COBIT-koppeling volgt context/frameworks.md (F1). Het volledige risicoregister staat in het groepsdocument risicoanalyse-it-ot-governance.md <span class="tag t-wd">werkdeck</span>.</p>
+
+  <div class="foot"><span>Buderus · Architectuur Digitale Fabriek · Groep 3 · fictieve casus, Advanced IT Program no. 15</span><span><span class="tag t-case">case</span> <span class="tag t-wd">werkdeck</span> <span class="tag t-bc">BC v5</span> <span class="tag t-bron">bron</span> <span class="tag t-aan">aanname</span>&nbsp;&nbsp;&nbsp;13</span></div>
+</section>
+<section class="slide">
+  <div class="eyebrow">Besluit en vervolg</div>
+  <h1>Wat we vragen: één platform, lokale besturing, en de runway eerst</h1>
+  
+  
+<div class="grid2" style="grid-template-columns:1.15fr 1fr">
+  <div>
+    <div class="key" style="font-size:16px;padding:16px 18px"><b>Besluit 1 · Architectuur.</b> Eén centraal data- en AI-platform voor de groep; besturing van machines (PLC/SCADA) blijft lokaal in elke fabriek. <span class="tag t-bc">BC v5</span></div>
+    <h3 style="margin-top:18px">Wat het bestuur daarmee vastlegt</h3>
+    <ul class="b">
+      <li>Hybride en federatief: centraal wat gedeeld kan worden, lokaal wat moet blijven draaien.</li>
+      <li>Een IDMZ per fabriek als enige brug tussen IT en OT; OEM-tunnels gaan dicht.</li>
+      <li>De runway (€ 20 mln in 2027) gaat vóór opschaling; legacy als laatste.</li>
+      <li>AI adviseert, mensen beslissen: terugschrijven naar besturing vraagt een apart besluit.</li>
+    </ul>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <h3 style="margin:0">Open punten voor de groep</h3>
+    <div class="flagbox" style="font-size:13.5px"><span class="open">Open:</span> Platformkeuze: openhouden tot een eisen- en leveranciersreview, of een voorkeur noemen (open punt 11).</div><div class="flagbox" style="font-size:13.5px"><span class="open">Open:</span> MES-groepssjabloon: Wonderware (standaardlijnen) of Hydra (pilot).</div><div class="flagbox" style="font-size:13.5px"><span class="open">Open:</span> Aantal lijnen per type bevestigen (102 standaard, 18 legacy; werkdeck telt 72 + 48).</div><div class="flagbox" style="font-size:13.5px"><span class="open">Open:</span> Wie wordt eigenaar van OT-security: CISO centraal of een OT-securityrol per fabriek?</div><div class="flagbox" style="font-size:13.5px"><span class="open">Open:</span> Volwassenheidsscores (dia 8) toetsen met de plantmanagers.</div>
+  </div>
+</div>
+
+  <div class="foot"><span>Buderus · Architectuur Digitale Fabriek · Groep 3 · fictieve casus, Advanced IT Program no. 15</span><span><span class="tag t-case">case</span> <span class="tag t-wd">werkdeck</span> <span class="tag t-bc">BC v5</span> <span class="tag t-bron">bron</span> <span class="tag t-aan">aanname</span>&nbsp;&nbsp;&nbsp;14</span></div>
+</section></body></html>
