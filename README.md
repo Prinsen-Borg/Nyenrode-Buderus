@@ -32,6 +32,7 @@ To push changes yourself you need collaborator access; ask Eric. Without it, any
 | Frameworks (BAM, COBIT, SAFe, Gartner, ...) | [`context/frameworks.md`](context/frameworks.md) |
 | Which real company the case is likely based on | [`context/company-reference.md`](context/company-reference.md) |
 | All sources behind our figures | [`context/sources.md`](context/sources.md) |
+| What a term means (OT-DMZ, COBIT codes, SAFe, ...) | [`context/glossary.md`](context/glossary.md) |
 | Programme, deadlines and paper structure | [`context/programme.md`](context/programme.md) |
 | The live working deck | [Google Slides](https://docs.google.com/presentation/d/1kC8puREHKKjRJ-3MsSN5h03dvNwbiGbqCRT9cOtdZKU/edit) |
 

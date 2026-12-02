@@ -30,7 +30,7 @@ deliverables/                    ← what we hand in, with earlier and latest ve
   presentation/                  ← v1 = working deck export, v2 = latest board deck
   business-case/                 ← v1 = group concept, v2 = latest (md + Excel model)
   paper/                         ← the PoV paper (6–8 pages)
-context/                         ← programme, frameworks, company reference, sources, open points
+context/                         ← programme, frameworks, company reference, sources, glossary, open points
 literature/                      ← module 1 readings
 materials/                       ← source files: case description, group drafts, writing guides
 design/tokens.css                ← colours and fonts, used by the workpage
