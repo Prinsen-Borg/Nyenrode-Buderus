@@ -15,7 +15,7 @@ Begrippen uit de risico-slide en de toelichting daarbij (2 december 2026). In he
 | **Windows XP** | Windows-versie uit 2001 zonder beveiligingsupdates meer. Niet meer veilig te houden, alleen af te schermen. |
 | **S7-300 / S7-1500** | PLC-families van Siemens: S7-300 is de oude generatie (legacy), S7-1500 de moderne. |
 | **Profibus** | Oud industrieel communicatieprotocol tussen machines en PLC's; lastig te koppelen aan moderne data- en cloudsystemen. |
-| **Legacy-lijn** | Productielijn met verouderde apparatuur en systemen; in de case 18 van de 120 lijnen. |
+| **Legacy-lijn** | Productielijn met verouderde apparatuur en systemen. In ons model 18 van de 120 lijnen: een **aanname van de groep** (15%, uit het concept van de business case en werkdeck-slide 4), niet uit de casetekst. Welke lijnen en in welke fabrieken is niet vastgelegd. |
 | **Retrofit** | Bestaande apparatuur achteraf uitrusten met nieuwe techniek (sensoren, moderne aansluiting) zonder de machine te vervangen. |
 | **Patch / patchen** | Software-update die fouten of beveiligingslekken dicht. In OT lastig, omdat een update een machine kan verstoren. |
 | **Vlak netwerk** | Netwerk zonder interne scheidingen: wie binnen is, kan overal bij. Een aanval verspreidt zich makkelijk. |
