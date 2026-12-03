@@ -1,9 +1,11 @@
-.DS_Store
-Thumbs.db
-~$*
 *.log
+*.pyc
+.DS_Store
 .env
 .env.*
-node_modules/
 .idea
+Thumbs.db
+__pycache__/
 deliverables/presentation/.build-architectuur/
+node_modules/
+~$*
