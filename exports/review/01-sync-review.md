@@ -111,5 +111,6 @@ Severity: **blocks** = must be settled before 16 December; **should fix** = weak
 | OI-19 | Older files still show superseded values: V5 (history), deck v2 (€ 24 mln, four phases), architecture deck v1 (energie 2028, 20/12/5), risk slide v2 ("golven"), workpage (four phases), glossary ("golf", 2,5 jaar), architecture/OEE deck (central MES, Solution Train) | Eric, Albert, group | New versions where these are still used | should fix |
 | OI-20 | Export style (Carbon, Plex) differs from DESIGN.md | Group | Keep for the jury, or switch to a Nyenrode template | cosmetic |
 | OI-21 | Session branch instead of `main` / `case-export/<date>` | Repo owner | Merge the branch to `main` | should fix |
+| OI-22 | PoV body is thematic (§2–§8), not three named arguments, and has no separate conclusion (pov-check, `01b-pov-check.md`) | Group | Restructure into three arguments + conclusion, or accept the thematic form | should fix |
 
 Reviewer findings from phase 3 are in `02-agent-review.md` and `03-case-objectives.md`; they are not folded into this list.
