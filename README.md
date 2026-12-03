@@ -22,7 +22,7 @@ To push changes yourself you need collaborator access; ask Eric. Without it, any
 
 | I am looking for… | Go to |
 |---|---|
-| **The latest presentation** | [`deliverables/presentation/v2-board-presentation.pptx`](deliverables/presentation/v2-board-presentation.pptx) |
+| **The latest presentation** | [`deliverables/presentation/v3-board-presentation.pptx`](deliverables/presentation/v3-board-presentation.pptx) |
 | **The latest business case** | [`deliverables/business-case/v2-business-case.md`](deliverables/business-case/v2-business-case.md) and the Excel model [`v2-business-case-model.xlsx`](deliverables/business-case/v2-business-case-model.xlsx) |
 | The paper | [`deliverables/paper/`](deliverables/paper/README.md) (outline; not started) |
 | Our earlier versions | [`deliverables/README.md`](deliverables/README.md): every version with date and what changed |
@@ -42,7 +42,7 @@ We keep every version so everyone recognises their earlier work, and we work tog
 
 | Deliverable | Earlier version (unchanged) | Latest version (work here) |
 |---|---|---|
-| Presentation | v1: export of the Google Slides working deck (5 Nov) | **v2**: 9-slide board deck with speaker notes |
+| Presentation | v1: export of the Google Slides working deck (5 Nov) · v2: 9-slide board deck with speaker notes (5 Nov) | **v3**: v2 aligned with the governance proposal (3 Dec) |
 | Business case | v1: the group's concept (Word, revenue scenarios) | **v2**: markdown + Excel model with value, costs, payback and NPV |
 | Paper | – | not started |
 

@@ -1,6 +1,6 @@
 # Wijzigingen voor deck v3: governance
 
-**Status:** voorstel, 3 december 2026
+**Status:** doorgevoerd in [`v3-board-presentation.pptx`](v3-board-presentation.pptx) op 3 december 2026, met [`build-v3.py`](build-v3.py). Voor A, B en C uit [Eerst beslissen](#eerst-beslissen) is het advies gevolgd; die punten blijven open voor de groep.
 **Basis:** [`v2-board-presentation.pptx`](v2-board-presentation.pptx) (laatste boarddeck)
 **Bron:** [`materials/group-drafts/governance-voorstel-uitrol.md`](../../materials/group-drafts/governance-voorstel-uitrol.md) (groepsconcept, 29 november 2026)
 
