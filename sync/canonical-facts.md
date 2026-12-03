@@ -39,12 +39,17 @@ The single list of agreed values. Every deliverable takes its values from here. 
 |---|---|---|
 | Bodies | Raad van Bestuur · Digital Operations Steering Group · Architecture & Security Board · ART "Digital Operations" | gov |
 | Steering Group members | Operations, Finance, CIO/Group IT, OT/Engineering, CISO/privacy, business owners, fabrieken | gov |
-| Steering Group chair | Voorstel: COO / Operations-directeur, CIO vice-voorzitter — **open** | gov (open point 10) |
+| Steering Group chair | Voorstel: COO, CIO vicevoorzitter (zoals boarddeck v3); definitief bij instelling in januari | gov + deck v3 (open point 10) |
 | Steering Group role at a gate | Adviseert; de Raad besluit over de tranche | gov |
 | Plant manager | Eigen go/no-go vóór elke test of livegang met productie-impact; kan direct pauzeren; geen centraal besluit heft dit op | gov |
 | CISO | Kan een uitrol blokkeren boven de risicobereidheid | gov |
 | Use-case gates | G0 selectie · G1 ontwerp en investering · G2 plant gereed en test · G3 waardebewijs en opschaling (binnen elke batch) | gov |
-| Cadence | Steering Group maandelijks; PI-planning per kwartaal met de fabrieken | gov |
+| Cadence | Steering Group maandelijks; PI-planning per kwartaal met de fabrieken; PI-planning neemt geen investerings- of risicobesluiten | gov + deck v3 |
+| Exceptions | Architecture & Security Board beslist over tijdgebonden uitzonderingen, na bevestiging door de CISO dat het restrisico binnen de risicobereidheid blijft; aanvrager beslist niet mee | gov + deck v3 |
+| Benefits ownership | Business owner eigenaar van uitkomst, adoptie en gerealiseerde baten; Finance valideert business case, meetmethode en baten vóór elke poort | gov + deck v3 |
+| Register | Eén centraal register voor besluiten, risico-eigenaren en uitzonderingen | gov + deck v3 |
+| Escalation | Risico in fabriek → plantmanager pauzeert, OT onderzoekt · afwijking standaard → geen uitrol tot A&SB beslist · security boven bereidheid → CISO blokkeert → SG → Raad · baten/budget → SG, buiten mandaat → Raad · incident meer fabrieken → COO, CIO, CISO; SG coördineert herstel | gov + deck v3 |
+| Gate fail | Toepassing wordt aangepast, beperkt, uitgesteld of gestopt; geen automatische groepsbrede uitrol | gov + deck v3 |
 | Write-back to control | Alleen met aparte safety- (OT/Engineering), change- en securitygoedkeuring (CISO) plus go/no-go plantmanager | gov |
 | Risks | 7 prioritised (P1 cyber OT/IT-grens … P7 leveranciersafhankelijkheid) + privacy as release condition | gov (risk slide v2) |
 | COBIT 2019 objectives used | EDM02, EDM03, APO05, APO07, APO10, APO12, APO13, APO14, BAI02, BAI03, BAI05, BAI06, BAI10, DSS01, DSS04, DSS05, DSS06, MEA02, MEA03 | gov + bron F1 |

@@ -38,6 +38,7 @@ All fixes are in new files (V6, sync, exports); no older version was edited.
 | `deliverables/presentation/v2-risico-slide.pptx` | "golven", "poort G1, G3" | batches, poort 1/2 (G0–G3 inside) | Eric (v3 of the slide) |
 | `tools/pov-workpage/index.html` | four phases, BC v2 logic | roadmap and V6 | group |
 | `context/glossary.md` | "Golf / golven"; payback 2,5 jaar | batch, 3,4 jaar | Eric |
+| `deliverables/presentation/v3-board-presentation.pptx` (added after the export) | € 24 mln, ≈ 4,5 jr (BC v2); four phases; English | V6 figures and three batches; governance already aligned (see 01-sync-review §7) | v3 deck owner (OI-23) |
 | `deliverables/presentation/v2-buderus-architectuur-oee-predictive-maintenance.pptx` | central MES in Amsterdam; Solution Train with 4 ARTs | local MES; one ART | Albert |
 
 These are listed as open items in `exports/review/01-sync-review.md`.

@@ -110,7 +110,40 @@ Severity: **blocks** = must be settled before 16 December; **should fix** = weak
 | OI-18 | APA details missing for some sources (A1–A3, F1–F3 in `context/sources.md`) | Eric / group | Complete the references | should fix |
 | OI-19 | Older files still show superseded values: V5 (history), deck v2 (€ 24 mln, four phases), architecture deck v1 (energie 2028, 20/12/5), risk slide v2 ("golven"), workpage (four phases), glossary ("golf", 2,5 jaar), architecture/OEE deck (central MES, Solution Train) | Eric, Albert, group | New versions where these are still used | should fix |
 | OI-20 | Export style (Carbon, Plex) differs from DESIGN.md | Group | Keep for the jury, or switch to a Nyenrode template | cosmetic |
-| OI-21 | Session branch instead of `main` / `case-export/<date>` | Repo owner | Merge the branch to `main` | should fix |
+| OI-21 | Session branch instead of `main` / `case-export/<date>` | Repo owner | **Done 3 Dec 2026**: merged to `main` | – |
 | OI-22 | PoV body is thematic (§2–§8), not three named arguments, and has no separate conclusion (pov-check, `01b-pov-check.md`) | Group | Restructure into three arguments + conclusion, or accept the thematic form | should fix |
 
 Reviewer findings from phase 3 are in `02-agent-review.md` and `03-case-objectives.md`; they are not folded into this list.
+
+## 7. Consistency with board deck v3 (added 3 December 2026)
+
+`deliverables/presentation/v3-board-presentation.pptx` reached `main` after the export was built. It applies the group's governance proposal to deck v2. The exports and sync files now match v3 on governance.
+
+| v3 governance point | Before | Now (PoV §3, App. E, deck slide 5, sync 02, canonical facts) |
+|---|---|---|
+| Steering Group chair shown as *proposed* (COO) | PoV: "Open voor de groep: … COO of Operations-directeur" | "Voorgesteld: COO voorzitter, CIO vicevoorzitter" (CIO vice-chair from the governance proposal) |
+| Architecture & Security Board rules on time-bound exceptions, after the CISO confirms residual risk is within appetite | Exceptions, without the CISO step | Added |
+| Business owner accountable for outcome, adoption and realised benefits; Finance validates before each gate | RACI: Finance A for benefits, plant A for adoption | RACI gains a business-owner column; business owner A for benefits and adoption, Finance A for validating the case and measurement method |
+| OT/Engineering can pause a test | Not stated | Added |
+| One central register for decisions, risk owners and exceptions | Not stated | Added |
+| Five escalation lines in v3 wording | Slide 5 had four lines; PoV routed plant risk to Operations and the CIO | Five lines, identical in the PoV and slide 5 |
+| PI planning takes no investment or risk decisions | Not stated | Added |
+| A use case that misses its criteria is adjusted, limited, postponed or stopped | Not stated | Added |
+| Decision 4: "safety and continuity lead" | Missing | Decision 4 now opens with "Veiligheid en continuïteit gaan voor." (`sync/besluiten.json`; identical in the PoV, slides 1 and 10, and V6, checked by script) |
+
+**Kept different from v3, by the hierarchy** (roadmap > governance > architecture > business case):
+
+| Point | v3 | Exports | Why |
+|---|---|---|---|
+| Business case | € 24 m, ≈ 4,5 years (BC v2) | € 48 m, 3,4 years (BC v6) | V6 follows the leading roadmap |
+| Roadmap | Four phases, gate per phase | Three batches, two gates; G0–G3 inside each batch | The roadmap is the leading source |
+| Decision 3 gate criteria | Financial, technical and safety criteria | Waarde, risico en gereedheid | Roadmap wording; same intent |
+| Language | English | Dutch | Prompt: board-facing output in Dutch |
+
+New open item:
+
+| # | Item | Owner (suggested) | Decision needed | Severity |
+|---|---|---|---|---|
+| OI-23 | Two board decks exist: v3 (English, BC v2, four phases) and the export (Dutch, V6, three batches). Their governance is now the same | Group / v3 deck owner | Choose one line as presentation v4 | **blocks** |
+
+The agent review (`02`, `03`) was done on the version before this alignment. The governance changes above partly address reviewer remarks (the chair shown as a proposal, security disputes routed through the Steering Group to the board). Gate thresholds and the bounded veto are still open.

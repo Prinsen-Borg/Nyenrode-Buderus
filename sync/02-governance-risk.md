@@ -7,7 +7,7 @@ Sources: `materials/group-drafts/governance-voorstel-uitrol.md` (governance prop
 | Body / role | Mandate | Cannot |
 |---|---|---|
 | **Raad van Bestuur** (board) | Sets goals, risk appetite and investment frame; **releases each funding tranche** and decides on group-wide scaling at the batch gates | Delegate or overrule local safety and continuity decisions |
-| **Digital Operations Steering Group** (Operations, Finance, CIO/Group IT, OT/Engineering, CISO/privacy, business owners, plant representatives; proposed chair COO / Operations director, CIO vice-chair: **open**) | Prioritises use cases within the frame; tracks value, risk, capacity, dependencies; **assesses gate evidence and advises the board**; monthly | Override a plant stop or a security block |
+| **Digital Operations Steering Group** (Operations, Finance, CIO/Group IT, OT/Engineering, CISO/privacy, business owners, plant representatives; proposed chair COO, CIO vice-chair (as in board deck v3; final at set-up in January)) | Prioritises use cases within the frame; tracks value, risk, capacity, dependencies; **assesses gate evidence and advises the board**; monthly | Override a plant stop or a security block |
 | **Architecture & Security Board** | Owns group standards (platform, integration, OT segmentation, remote access); rules on time-bound exceptions | Approve an exception requested by one of its own members alone; approve residual risk above appetite |
 | **Business / use-case owner** (Operations) | Accountable for outcome, process change, adoption, realised benefits | Accept residual risk on behalf of plant or board |
 | **CFO / Finance** | Validates business case, measurement method and realised benefits before each gate | – |
@@ -64,23 +64,23 @@ Resolution logged in the sync review: the deck v2 four-phase model and the BC v5
 
 R = responsible, A = accountable, C = consulted, I = informed. One A per row.
 
-| Activity | Board | Steering Group | Arch. & Sec. Board | Group IT (CIO) | Plant mgmt | OT/Engineering | Agile teams (ART) | CISO / security | Finance |
-|---|---|---|---|---|---|---|---|---|---|
-| Release tranche at a batch gate | **A** | R | C | C | C | C | I | C | C |
-| Prioritise use cases (G0) | I | **A** | I | C | C | C | R | C | C |
-| Business case and benefit measurement | I | C | – | C | C | – | C | – | **A/R** |
-| Group architecture, platform, standards | I | C | R | **A** | C | C | R | C | – |
-| Exception to a standard | – | I | **A** | C | C | C | I | R (residual risk) | – |
-| OT segmentation and IDMZ per plant | – | I | C | R | C | **A** | R | C | – |
-| Remote access (jump-host, OEM access) | – | I | C | R | I | R | – | **A** | – |
-| Machine and sensor integration, OT change | – | I | C | C | C | **A/R** | R | C | – |
-| Go/no-go for test or go-live in a plant | I | I | – | C | **A/R** | C | I | C | – |
-| Build and run use cases | – | I | – | C | C | C | **A/R** (product owner) | C | – |
-| Security and privacy requirements, block | I | I | C | C | I | C | I | **A/R** | – |
-| Adoption and process change | – | C | – | – | **A** | C | R | – | – |
-| Skills programme and champions | I | C | – | R | **A** (per plant) | R | C | C | – |
+| Activity | Board | Steering Group | Arch. & Sec. Board | Group IT (CIO) | Business owner | Plant mgmt | OT/Engineering | Agile teams (ART) | CISO / security | Finance |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Release tranche at a batch gate | **A** | R | C | C | C | C | C | I | C | C |
+| Prioritise use cases (G0) | I | **A** | I | C | C | C | C | R | C | C |
+| Business case and measurement method (validate before each gate) | I | C | – | C | C | – | C | C | – | **A/R** |
+| Realise benefits, adoption, process change | – | C | – | – | **A** | R | C | R | – | C |
+| Group architecture, platform, standards | I | C | R | **A** | – | C | C | R | C | – |
+| Exception to a standard | – | I | **A** | C | C | C | C | I | R (residual risk) | – |
+| OT segmentation and IDMZ per plant | – | I | C | R | – | C | **A** | R | C | – |
+| Remote access (jump-host, OEM access) | – | I | C | R | – | I | R | – | **A** | – |
+| Machine and sensor integration, OT change, test (can pause) | – | I | C | C | – | C | **A/R** | R | C | – |
+| Go/no-go for test or go-live in a plant | I | I | – | C | C | **A/R** | C | I | C | – |
+| Build and run use cases | – | I | – | C | C | C | C | **A/R** | C | – |
+| Security and privacy requirements, block | I | I | C | C | – | I | C | I | **A/R** | – |
+| Skills programme and champions | I | C | – | R | C | **A (per plant)** | R | C | C | – |
 
-Gap closed: OT security ownership (open point in the architecture deck) — **A for segmentation is OT/Engineering per plant, A for remote access and the standard is the CISO**; Group IT builds. Overlap removed: "Operations / business owner" (deck v2) and "plant manager" are separate roles.
+Gap closed: OT security ownership (open point in the architecture deck) — **A for segmentation is OT/Engineering per plant, A for remote access and the standard is the CISO**; Group IT builds. Overlap removed: "Operations / business owner" (deck v2) and "plant manager" are separate roles. Aligned with board deck v3 on 3 December 2026: the business owner is accountable for realised benefits and adoption (was the plant), Finance validates; one central register holds decisions, risk owners and exceptions; the chair is shown as proposed.
 
 ## 2.5 Risks and measures, mapped to track, phase and COBIT 2019
 

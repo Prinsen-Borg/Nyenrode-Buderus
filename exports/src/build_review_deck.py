@@ -48,7 +48,7 @@ slide(1, "Verdict", "Ready for the board after three fixes: re-sequence 2027, ma
       """<div class="grid3" style="margin-bottom:22px">
  <div class="card"><div class="big">6,0–6,5</div><p>out of 10 from all three reviewers after two rounds. Verdict: "ready after fixes".</p></div>
  <div class="card"><div class="big">7 / 16</div><p>case objectives fully met; 9 partly met; none missing (R1–R15 + central question).</p></div>
- <div class="card"><div class="big">2 blocks</div><p>open items that block 16 December: decision 3 at € 48 mln (OI-03) and the unverified Gartner list (OI-11).</p></div>
+ <div class="card"><div class="big">3 blocks</div><p>open items that block 16 December: decision 3 at € 48 mln (OI-03), the unverified Gartner list (OI-11) and two board decks (OI-23).</p></div>
 </div>
 <div class="key"><b>Strong:</b> clear position, one cut for the core tension, sound hybrid architecture with an IDMZ, honest CFO case that reconciles.<br>
 <b>Weak:</b> the 2027 plan uses things before they exist, gates have no numbers, and facts not in the case read as case facts.</div>""")
@@ -117,19 +117,19 @@ slide(7, "Improvements", "Do the three high-effect, low-effort fixes first; re-s
 </div>""")
 
 oi = [("OI-03", "Decision 3 at € 48 mln, not € 37 mln", "Group + CFO role", "blocks"),
+      ("OI-23", "Two board decks: v3 (BC v2, 4 phases) vs export (V6); governance now aligned", "Group / v3 owner", "blocks"),
       ("OI-11", "Verify Gartner 2026 list at the source", "Anyone with browser", "blocks"),
       ("Review", "Re-sequence 2027 and update the business case", "Group (BC owner)", "should"),
       ("Review", "Gate thresholds, OEE definition, bounded veto", "Group", "should"),
       ("Review", "Label non-case facts; remove draft text", "Group", "should"),
       ("OI-04", "RvC-approved amount unknown", "Group", "should"),
-      ("OI-05/07", "Steering Group chair; escalation threshold", "Group", "should"),
+      ("OI-07", "Escalation threshold (chair now shown as proposed: COO)", "Group", "should"),
       ("OI-18", "APA details for some sources", "Eric / group", "should"),
-      ("OI-19", "Older files still show old values", "Eric, Albert, group", "should"),
-      ("OI-21", "Merge the session branch to main", "Repo owner", "should")]
-slide(8, "Open items", "Two items block 16 December; the rest weaken the PoV if left",
+      ("OI-19", "Older files still show old values", "Eric, Albert, group", "should")]
+slide(8, "Open items", "Three items block 16 December; the rest weaken the PoV if left",
       '<table><tr><th>#</th><th>Item</th><th>Owner</th><th>Severity</th></tr>' + "".join(
           f'<tr><td><b>{a}</b></td><td>{b}</td><td>{c}</td><td><span class="pill {d}">{ {"blocks":"blocks","should":"should fix"}[d] }</span></td></tr>' for a, b, c, d in oi) +
-      '</table><p class="src" style="margin-top:8px">Full list of 22 items with decisions needed: exports/review/01-sync-review.md §6. Cosmetic items not shown.</p>')
+      '</table><p class="src" style="margin-top:8px">Full list of 23 items with decisions needed: exports/review/01-sync-review.md §6–7. Cosmetic items not shown.</p>')
 
 html = f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Buderus export review</title><style>{CSS}</style></head><body>{"".join(SL)}</body></html>'
 p = os.path.join(OUT, "04-review-presentation.html")

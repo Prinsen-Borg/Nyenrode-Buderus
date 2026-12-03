@@ -127,16 +127,24 @@ SL.append(slide(4, "03 · Business case & kansen", "Vier toepassingen op één p
 
 # 5 -------------------------------------------------------------------------
 c5 = f"""
-<div style="font-size:24px">{gate_diagram()}</div>
-<div class="grid2" style="margin-top:18px;gap:28px">
- <div class="b"><b>Mandaten.</b> Architecture &amp; Security Board beheert de standaarden en beslist over uitzonderingen; de aanvrager beslist niet mee. Binnen elke batch doorloopt een toepassing G0–G3 onder de Steering Group.</div>
- <div class="b"><b>Escalatie.</b> Plantrisico → plantmanager pauzeert. Security boven risicobereidheid → CISO blokkeert. Afwijking baten of budget → Finance, Steering Group, Raad. Incident in meer fabrieken → COO, CIO, CISO.</div>
+<div style="font-size:19px">{gate_diagram()}</div>
+<div class="grid2" style="margin-top:12px;gap:24px;grid-template-columns:1fr 1.2fr">
+ <div class="b" style="font-size:21.5px;line-height:1.36"><b>Mandaten.</b> Architecture &amp; Security Board beheert de standaarden en beslist over tijdgebonden uitzonderingen, na akkoord van de CISO op het restrisico. Business owner is eigenaar van de baten; Finance valideert. OT kan een test pauzeren. Eén register voor besluiten, risico's en uitzonderingen.</div>
+ <table style="font-size:21.5px;line-height:1.2"><tr><th style="padding:4px 8px">Escalatie</th><th style="padding:4px 8px">Route</th></tr>
+  <tr><td>Risico in fabriek</td><td>plantmanager pauzeert, OT onderzoekt</td></tr>
+  <tr><td>Afwijking standaard</td><td>geen uitrol tot A&amp;SB beslist</td></tr>
+  <tr><td>Security &gt; bereidheid</td><td>CISO blokkeert → SG → Raad</td></tr>
+  <tr><td>Baten of budget</td><td>SG; buiten mandaat → Raad</td></tr>
+  <tr><td>Incident meer fabrieken</td><td>COO, CIO, CISO; SG herstel</td></tr></table>
 </div>"""
-SL.append(slide(5, "04 · IT governance, risk & compliance", "De Steering Group adviseert, de Raad geeft de tranche vrij, de fabriek houdt een veto", c5,
-                "Governance tussen Operations, Business, Finance, IT en OT. Rollen zijn bewust gescheiden: de Steering Group beoordeelt en adviseert, de Raad "
-                "geeft financiering per tranche vrij, de plantmanager beslist over lokale operationele vrijgave. Geen centraal besluit heft een lokale stop op. "
-                "Steering Group maandelijks, PI-planning per kwartaal met de fabrieken. Voorstel voorzitter: COO of Operations-directeur, CIO vicevoorzitter "
-                "(nog open in de groep). COBIT 2019 is het kader achter de rollen; de RACI staat in bijlage E van de PoV."))
+SL.append(slide(5, "04 · IT governance, risk & compliance", "De Steering Group adviseert, de Raad geeft vrij, de fabriek houdt een veto", c5, h1cls="one", notes=
+                "Governance tussen Operations, Business, Finance, IT en OT, in lijn met boarddeck v3 en het governancevoorstel van de groep. Rollen zijn bewust "
+                "gescheiden: de Steering Group beoordeelt en adviseert, de Raad geeft financiering per tranche vrij, de plantmanager beslist over lokale "
+                "operationele vrijgave. Geen centraal besluit heft een lokale stop om veiligheid of continuïteit op. Een security-uitzondering vraagt eerst "
+                "bevestiging van de CISO dat het restrisico binnen de risicobereidheid blijft; wie de uitzondering vraagt, keurt hem niet goed. "
+                "Steering Group maandelijks, voorgesteld voorgezeten door de COO met de CIO als vicevoorzitter. PI-planning per kwartaal met de fabrieken; "
+                "die neemt geen investerings- of risicobesluiten. Haalt een toepassing de criteria niet, dan wordt ze aangepast, beperkt, uitgesteld of "
+                "gestopt. COBIT 2019 is het kader achter de rollen; de RACI staat in bijlage E van de PoV."))
 
 # 6 -------------------------------------------------------------------------
 rk = [("Netwerksegmentatie", "OT-DMZ per fabriek; zones en conduits (IEC 62443)", "APO13, DSS05, BAI10"),
