@@ -1,0 +1,25 @@
+{
+  "_note": "De vijf besluiten, woord voor woord. Bron voor de PoV, slide 1, slide 10 en business case V6. Wijzig alleen hier en bouw daarna opnieuw.",
+  "besluiten": [
+    {
+      "titel": "Architectuur",
+      "tekst": "Eén centraal data- en AI-platform voor de groep, met edge en een OT-DMZ in elke fabriek; besturing van machines (PLC/SCADA) en MES blijven lokaal in elke fabriek."
+    },
+    {
+      "titel": "Governance",
+      "tekst": "Een Digital Operations Steering Group (Operations, Finance, IT, OT, Security, fabrieken) die bij elke poort adviseert; de Raad geeft de financiering vrij. De plantmanager houdt een go/no-go die geen centraal besluit opheft."
+    },
+    {
+      "titel": "Financiering",
+      "tekst": "€ 48 mln in drie tranches (€ 15 / 23 / 10 mln), één per uitrolbatch. Elke tranche wordt pas vrijgegeven als de vorige batch de poort op waarde, risico en gereedheid haalt."
+    },
+    {
+      "titel": "Risicogrenzen",
+      "tekst": "Vaste spelregels voor OT-koppelingen, remote access, wijzigingen, data-integriteit en AI-advies, ingericht volgens COBIT 2019. AI adviseert, mensen beslissen; terugschrijven naar besturing vraagt aparte safety-, change- en securitygoedkeuring."
+    },
+    {
+      "titel": "Mensen",
+      "tekst": "Capaciteit en opleiding voor IT/OT-, data- en AI-vaardigheden: een centraal team plus een digital champion per fabriek, met operators die meeontwerpen en testen."
+    }
+  ]
+}

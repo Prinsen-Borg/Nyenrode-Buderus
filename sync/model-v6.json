@@ -1,0 +1,424 @@
+{
+ "years": [
+  2027,
+  2028,
+  2029,
+  2030,
+  2031
+ ],
+ "levers_full": {
+  "output": 23.5,
+  "onderhoud": 4.0,
+  "kwaliteit": 8.0,
+  "energie": 2.4
+ },
+ "full_runrate": 37.9,
+ "usecase_runrate": {
+  "Voorspellend onderhoud": 16.9,
+  "Live OEE": 10.6,
+  "AI-kwaliteitscontrole": 8.0,
+  "AI-energieoptimalisatie": 2.4
+ },
+ "coverage": {
+  "output": [
+   0.128,
+   0.552,
+   0.925,
+   1.0,
+   1.0
+  ],
+  "onderhoud": [
+   0.128,
+   0.552,
+   0.925,
+   1.0,
+   1.0
+  ],
+  "kwaliteit": [
+   0.0,
+   0.425,
+   0.925,
+   1.0,
+   1.0
+  ],
+  "energie": [
+   0.0,
+   0.0,
+   0.5,
+   1.0,
+   1.0
+  ]
+ },
+ "lever_years": {
+  "output": [
+   3.0,
+   12.98,
+   21.74,
+   23.5,
+   23.5
+  ],
+  "onderhoud": [
+   0.51,
+   2.21,
+   3.7,
+   4.0,
+   4.0
+  ],
+  "kwaliteit": [
+   0.0,
+   3.4,
+   7.4,
+   8.0,
+   8.0
+  ],
+  "energie": [
+   0.0,
+   0.0,
+   1.2,
+   2.4,
+   2.4
+  ]
+ },
+ "invest_lines": [
+  {
+   "line": "Centraal data- en AI-platform: startplatform, bouwstenen, optimalisatie",
+   "v5": 8.0,
+   "years": [
+    5.0,
+    2.0,
+    1.0
+   ],
+   "total": 8.0,
+   "label": "aanname",
+   "origin": "V5"
+  },
+  {
+   "line": "OT-DMZ, segmentatie, remote access en edge per fabriek",
+   "v5": 7.0,
+   "years": [
+    3.0,
+    3.5,
+    0.5
+   ],
+   "total": 7.0,
+   "label": "aanname",
+   "origin": "V5"
+  },
+  {
+   "line": "Sensoren en lijnkoppeling (30 / 72 / 18 lijnen, ≈ € 0,1 mln per lijn)",
+   "v5": 12.0,
+   "years": [
+    3.0,
+    7.2,
+    1.8
+   ],
+   "total": 12.0,
+   "label": "bron/aanname",
+   "origin": "V5"
+  },
+  {
+   "line": "AI-camera's kwaliteit (≈ 60 stations)",
+   "v5": 5.0,
+   "years": [
+    0.0,
+    4.0,
+    1.0
+   ],
+   "total": 5.0,
+   "label": "aanname",
+   "origin": "V5"
+  },
+  {
+   "line": "Energiemetering, 10 fabrieken",
+   "v5": 2.0,
+   "years": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "total": 2.0,
+   "label": "aanname",
+   "origin": "V5"
+  },
+  {
+   "line": "Mensen en verandering: training, ambassadeurs, programma",
+   "v5": 3.0,
+   "years": [
+    2.0,
+    2.5,
+    1.5
+   ],
+   "total": 6.0,
+   "label": "aanname",
+   "origin": "V5 + stap 5"
+  },
+  {
+   "line": "OT-nulmeting en assetinventaris, 10 fabrieken",
+   "v5": 0.0,
+   "years": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "total": 1.0,
+   "label": "aanname",
+   "origin": "nieuw, stap 2/3"
+  },
+  {
+   "line": "Nulmeting OEE en batenmeting (Finance)",
+   "v5": 0.0,
+   "years": [
+    0.5,
+    0.0,
+    0.0
+   ],
+   "total": 0.5,
+   "label": "aanname",
+   "origin": "nieuw, stap 2"
+  },
+  {
+   "line": "MES-groepssjabloon en data-integratie",
+   "v5": 0.0,
+   "years": [
+    0.0,
+    2.0,
+    0.0
+   ],
+   "total": 2.0,
+   "label": "aanname",
+   "origin": "nieuw, stap 3"
+  },
+  {
+   "line": "Legacy-integratie: isoleren, read-only gateways (18 lijnen × € 0,15 mln)",
+   "v5": 0.0,
+   "years": [
+    0.0,
+    0.0,
+    2.7
+   ],
+   "total": 2.7,
+   "label": "aanname",
+   "origin": "nieuw, stap 3"
+  },
+  {
+   "line": "Security- en continuïteitstests per batch, privacytoets",
+   "v5": 0.0,
+   "years": [
+    0.5,
+    0.8,
+    0.5
+   ],
+   "total": 1.8,
+   "label": "aanname",
+   "origin": "nieuw, stap 2"
+  }
+ ],
+ "invest_year": [
+  15.0,
+  23.0,
+  10.0
+ ],
+ "invest_total": 48.0,
+ "run_lines": [
+  {
+   "line": "Platform, cloud en licenties",
+   "years": [
+    2.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0
+   ],
+   "origin": "V5"
+  },
+  {
+   "line": "Data- en AI-team, OT-securitymonitoring (SOC)",
+   "years": [
+    1.5,
+    2.0,
+    2.5,
+    2.5,
+    2.5
+   ],
+   "origin": "V5"
+  },
+  {
+   "line": "Beheer hardware en modellen",
+   "years": [
+    0.5,
+    1.0,
+    1.5,
+    1.5,
+    1.5
+   ],
+   "origin": "V5"
+  },
+  {
+   "line": "Governance: RTE, value office, register",
+   "years": [
+    0.3,
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "origin": "nieuw, stap 2"
+  },
+  {
+   "line": "Digital champions (0,5 fte per fabriek)",
+   "years": [
+    0.2,
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "origin": "nieuw, stap 5"
+  },
+  {
+   "line": "Doorlopend leren (na het programma)",
+   "years": [
+    0.0,
+    0.0,
+    0.0,
+    0.5,
+    0.5
+   ],
+   "origin": "nieuw, stap 5"
+  }
+ ],
+ "run_year": [
+  4.5,
+  7.0,
+  8.0,
+  8.5,
+  8.5
+ ],
+ "base": {
+  "benefits": [
+   3.5,
+   18.6,
+   34.0,
+   37.9,
+   37.9
+  ],
+  "invest": [
+   15.0,
+   23.0,
+   10.0,
+   0.0,
+   0.0
+  ],
+  "run": [
+   4.5,
+   7.0,
+   8.0,
+   8.5,
+   8.5
+  ],
+  "net": [
+   -16.0,
+   -11.4,
+   16.0,
+   29.4,
+   29.4
+  ],
+  "cum": [
+   -16.0,
+   -27.4,
+   -11.4,
+   18.0,
+   47.4
+  ],
+  "payback": 3.4,
+  "npv3": -11.9,
+  "npv5": 29.8,
+  "npv7": 29.8
+ },
+ "pl": [
+  {
+   "year": 2027,
+   "benefits": 3.5,
+   "run": -4.5,
+   "ebitda": -1.0,
+   "depr": -3.0,
+   "ebit": -4.0
+  },
+  {
+   "year": 2028,
+   "benefits": 18.6,
+   "run": -7.0,
+   "ebitda": 11.6,
+   "depr": -7.6,
+   "ebit": 4.0
+  },
+  {
+   "year": 2029,
+   "benefits": 34.0,
+   "run": -8.0,
+   "ebitda": 26.0,
+   "depr": -9.6,
+   "ebit": 16.4
+  },
+  {
+   "year": 2030,
+   "benefits": 37.9,
+   "run": -8.5,
+   "ebitda": 29.4,
+   "depr": -9.6,
+   "ebit": 19.8
+  },
+  {
+   "year": 2031,
+   "benefits": 37.9,
+   "run": -8.5,
+   "ebitda": 29.4,
+   "depr": -9.6,
+   "ebit": 19.8
+  }
+ ],
+ "sensitivity": {
+  "basis": {
+   "payback": 3.4,
+   "npv5": 29.8
+  },
+  "verkoopbaar_25": {
+   "payback": 4.7,
+   "npv5": -2.5
+  },
+  "oee_2pt": {
+   "payback": 4.1,
+   "npv5": 8.3
+  },
+  "vertraging_1jr": {
+   "payback": 4.5,
+   "npv5": 1.8
+  },
+  "kosten_plus_25": {
+   "payback": 4.0,
+   "npv5": 12.2
+  }
+ },
+ "downside": {
+  "payback": 6.8,
+  "npv5": -30.7,
+  "npv7": -10.8,
+  "cum": [
+   -22.4,
+   -52.0,
+   -59.5,
+   -45.5,
+   -29.1,
+   -12.8,
+   3.6,
+   20.0
+  ],
+  "desc": "25% verkoopbaar, uitrol 1 jaar later, kosten +15%"
+ },
+ "stop_gate1": {
+  "cash_2027": -16.0,
+  "batch1_runrate": 7.0,
+  "batch1_run": 1.5,
+  "note": "Bij stop na poort 1 is de maximale blootstelling tranche 1 plus runkosten 2027; batch 1 blijft draaien."
+ }
+}
