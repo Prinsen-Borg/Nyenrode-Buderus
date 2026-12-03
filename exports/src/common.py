@@ -161,7 +161,7 @@ def cashflow_chart(width=520, height=210, fs=11):
     """Single-series bar chart of net cash flow per year (polarity: positive blue, negative gray), direct labels,
     cumulative position shown as a text row under the axis (no second axis)."""
     yrs, net, cum = MODEL["years"], MODEL["base"]["net"], MODEL["base"]["cum"]
-    top, bot, left, right = 18, 52, 8, 8
+    top, bot, left, right = fs + 8, 3 * fs + 22, 8, 8
     lo, hi = min(min(net), 0), max(net)
     ph = height - top - bot
     sy = lambda v: top + (hi - v) / (hi - lo) * ph
@@ -176,8 +176,8 @@ def cashflow_chart(width=520, height=210, fs=11):
         out.append(f'<rect x="{x:.1f}" y="{y1:.1f}" width="{w:.1f}" height="{max(y2-y1,1):.1f}" fill="{col}" rx="2"/>')
         ly = y1 - 4 if v >= 0 else y2 + fs + 1
         out.append(f'<text x="{x+w/2:.1f}" y="{ly:.1f}" font-size="{fs}" text-anchor="middle" fill="#161616" font-weight="600">{m(v)}</text>')
-        out.append(f'<text x="{x+w/2:.1f}" y="{height-bot+fs+16:.1f}" font-size="{fs}" text-anchor="middle" fill="#525252">{y}</text>')
-        out.append(f'<text x="{x+w/2:.1f}" y="{height-6:.1f}" font-size="{fs-1}" text-anchor="middle" fill="#525252">cum. {m(cum[i])}</text>')
+        out.append(f'<text x="{x+w/2:.1f}" y="{height-bot+2*fs+12:.1f}" font-size="{fs}" text-anchor="middle" fill="#525252">{y}</text>')
+        out.append(f'<text x="{x+w/2:.1f}" y="{height-bot+3*fs+18:.1f}" font-size="{fs-1}" text-anchor="middle" fill="#525252">cum. {m(cum[i])}</text>')
     out.append(f'<line x1="{left}" x2="{width-right}" y1="{y0:.1f}" y2="{y0:.1f}" stroke="#8d8d8d" stroke-width="1"/>')
     out.append('</svg>')
     return "".join(out)
