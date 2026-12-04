@@ -1,11 +1,11 @@
-# Builds the 10-slide board deck: exports/buderus-board-deck.html, .pdf and .pptx (one image per slide + speaker notes).
+# Round 2 (model V7). Builds the 10-slide board deck: exports/buderus-board-deck.html, .pdf and .pptx (one image per slide + speaker notes).
 # Slide canvas 1280 x 720 px = 13,33 x 7,5 inch, so 16 pt = 21,3 px. Body text is 22 px or larger.
 import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import (MODEL, BESLUITEN, FONTFACE, TOKENS, DIAGRAM_CSS, EXPORTS, m, arch_diagram, roadmap_diagram,  # noqa: E402
-                    gate_diagram, cashflow_chart, render_pdf, screenshot_pages)
+                    gate_diagram, cashflow_chart, render_pdf, screenshot_pages, EXPOSURE, EXPOSURE_COLS)
 
 D, B, S = MODEL, MODEL["base"], MODEL["sensitivity"]
 
@@ -40,10 +40,14 @@ tr.key td{background:var(--blue-10);font-weight:600}
 h1.one{font-size:34px}
 .strip{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:12px;margin-bottom:12px}
 .strip div{background:var(--layer);padding:8px 14px;font-size:21.5px;line-height:1.3}
-ol.dec.tight li{padding:5px 0;line-height:1.3}
+ol.dec.tight li{padding:4px 0;line-height:1.27;font-size:19.5px}
+ol.dec li{font-size:21px}
+.strip.sm div{font-size:19px;padding:6px 12px}
 ul.b{margin:0;padding-left:24px} ul.b li{margin-bottom:6px}
 .src{font-size:15px;color:var(--text-helper);margin-top:8px}
 .cols5{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.tg{font-size:12px;letter-spacing:.03em;text-transform:uppercase;color:var(--flag);background:var(--flag-bg);padding:1px 5px;vertical-align:3px;font-weight:500;white-space:nowrap}
+.tg.c{color:var(--blue-80);background:var(--blue-10)} .tg.g{color:#525252;background:#fff}
 .cols5 .card{padding:12px 14px} .cols5 .card h3{font-size:22px} .cols5 .card p{font-size:21.5px;line-height:1.32}
 """
 
@@ -67,113 +71,143 @@ SL.append(slide(1, "01 · Besluiten gevraagd",
                 "we het uitgeven. De poorten tussen de batches voeren besluit 3 uit; het zijn geen extra bestuursbesluiten."))
 
 # 2 -------------------------------------------------------------------------
+OEE_T = round(D["oee"]["target"] * 100)
+OEE_B = round(D["oee"]["base"] * 100)
+VZ = S["voorzichtig"]
+IY = D["invest_year"]
+ST = D["stop_gate1"]
+jr = lambda x: "> 8 jr" if x is None else f"{m(x)} jr"
 c2 = f"""
 <div class="grid3" style="margin-bottom:16px">
- <div class="card"><h3>Situatie</h3><p>De vraag groeit door de energietransitie. Een pilot in één fabriek toont dat sensordata voorspellend onderhoud en betere kwaliteit mogelijk maakt.</p></div>
- <div class="card"><h3>Complicatie</h3><p>OT is bedrijfskritisch en per fabriek anders: 120 lijnen, 18 legacy-lijnen op Windows XP, geen OT-DMZ, leveranciers met eigen tunnels en te weinig data- en OT/IT-vaardigheden.</p></div>
- <div class="card"><h3>Antwoord</h3><p>Standaardiseer het fundament op groepsniveau. Fabrieken passen het toe binnen hun OT-, veiligheids- en continuïteitsgrenzen. Schaal per batch, alleen na bewijs.</p></div>
+ <div class="card"><h3>Situatie <span class="tg c">casus</span></h3><p>De vraag groeit door de energietransitie. Een pilot in één fabriek toont dat sensordata voorspellend onderhoud en betere kwaliteit mogelijk maakt.</p></div>
+ <div class="card"><h3>Complicatie</h3><p>OT is bedrijfskritisch en per fabriek anders; er is een achterstand in data- en OT/IT-vaardigheden <span class="tg c">casus</span>. Vlakke netwerken, OEM-tunnels en 18 XP-lijnen <span class="tg g">groep</span>.</p></div>
+ <div class="card"><h3>Antwoord</h3><p>Eerst een securitybasis in alle tien fabrieken (2027), dan opschalen per batch, alleen na bewijs. Fabrieken houden hun OT-grenzen.</p></div>
 </div>
 <div class="key"><b>Kernspanning opgelost met één knip:</b> centraal wat gedeeld kan worden (platform, datamodel, OT-DMZ-patroon, securitystandaarden), lokaal wat moet blijven draaien (besturing, MES, edge, go/no-go van de plantmanager).</div>
-<p class="b" style="margin-top:12px">Resultaat: van één pilot naar 120 gekoppelde lijnen in drie batches; OEE van 65% naar 68%; € {m(D['full_runrate'])} mln baten per jaar bij volledige uitrol.</p>"""
+<p class="b" style="margin-top:12px">Resultaat: 120 gekoppelde lijnen eind 2029; OEE van {OEE_B}% naar {OEE_T}% <span class="tg">aanname</span>; € {m(D['full_runrate'])} mln baten per jaar vanaf 2030; terugverdiend in {m(B['payback'])} jaar.</p>"""
 SL.append(slide(2, "02 · Management summary", "De pilot werkt, maar schaalt niet vanzelf: de bottleneck is de IT/OT-grens, niet het AI-model", c2,
                 "Situatie, complicatie, antwoord. De vraag van de CEO: hoe optimaliseren we de IT/OT-besturing zodat data, AI en IoT structureel in "
-                "productie en onderhoud komen, met grip op veiligheid, continuïteit en schaalbaarheid. Twee alternatieven wijzen we af: nu overal uitrollen "
-                "(maakt van één pilot 120 risico's op vlakke netwerken) en elke fabriek laten kiezen (tien platforms, geen herbruikbare modellen)."))
+                "productie en onderhoud komen, met grip op veiligheid, continuïteit en schaalbaarheid. Labels: 'casus' staat in de casus, 'groep' is "
+                "input van de groep die de OT-nulmeting moet bevestigen, 'aanname' is een schatting met onderbouwing in het aannameregister (PoV bijlage H). "
+                "Twee alternatieven wijzen we af: nu overal uitrollen (maakt van één pilot 120 risico's op vlakke netwerken) en elke fabriek laten kiezen "
+                "(tien platforms, geen herbruikbare modellen)."))
 
 # 3 -------------------------------------------------------------------------
-sens = [("Basis", "basis"), ("25% i.p.v. 50% verkoopbaar", "verkoopbaar_25"), ("OEE +2 i.p.v. +3 punten", "oee_2pt"), ("Uitrol 1 jaar later", "vertraging_1jr")]
+sens = [("Basis", "basis"), ("Eerdere aannames (OEE +3, 50%)", "voorzichtig"), ("25% i.p.v. 60% verkoopbaar", "verkoopbaar_25"),
+        ("0% verkoopbaar", "verkoopbaar_0"), ("Uitrol 1 jaar later", "vertraging_1jr")]
 c3 = f"""
 <div class="kpis">
- <div class="kpi"><div class="v">€ 48 mln</div><div class="l">investering in 3 tranches: € 15 / 23 / 10 mln</div></div>
- <div class="kpi"><div class="v">€ {m(D['full_runrate'])} mln</div><div class="l">baten per jaar vanaf 2030</div></div>
+ <div class="kpi"><div class="v">€ {m(D['invest_total'])} mln</div><div class="l">investering, 3 tranches: € {m(IY[0])} / {m(IY[1])} / {m(IY[2])} mln</div></div>
+ <div class="kpi"><div class="v">€ {m(D['full_runrate'])} mln</div><div class="l">baten per jaar vanaf 2030 (aannames)</div></div>
  <div class="kpi"><div class="v">{m(B['payback'])} jaar</div><div class="l">terugverdientijd</div></div>
  <div class="kpi"><div class="v">€ {m(B['npv5'])} mln</div><div class="l">NCW 2027–2031 bij 8%</div></div>
 </div>
-<div class="grid2" style="grid-template-columns:1.05fr 1fr;gap:32px">
- <div><div style="font-size:19px;font-weight:600;margin-bottom:2px">Netto kasstroom per jaar, € mln</div>{cashflow_chart(560, 250, 17)}</div>
- <div><table><tr><th>Gevoeligheid</th><th class="n">Terugverdientijd</th><th class="n">NCW 5 jr</th></tr>
- {''.join(f'<tr class="{"key" if k=="basis" else ""}"><td>{a}</td><td class="n">{m(S[k]["payback"])} jr</td><td class="n">{m(S[k]["npv5"])}</td></tr>' for a,k in sens)}</table>
- <div class="flag" style="margin-top:12px">Stoppen na poort 1 kost hooguit € 16–22 mln. De casus geeft geen pilotcijfers: baten zijn aannames en benchmarks.</div></div>
+<div class="grid2" style="grid-template-columns:1fr 1.05fr;gap:28px">
+ <div><div style="font-size:19px;font-weight:600;margin-bottom:2px">Netto kasstroom per jaar, € mln</div>{cashflow_chart(540, 240, 17)}</div>
+ <div><table style="font-size:20px"><tr><th>Gevoeligheid</th><th class="n">Terugv.</th><th class="n">NCW 5 jr</th></tr>
+ {''.join(f'<tr class="{"key" if k=="basis" else ""}"><td>{a}</td><td class="n">{jr(S[k]["payback"])}</td><td class="n">{m(S[k]["npv5"])}</td></tr>' for a,k in sens)}</table>
+ <div class="flag" style="margin-top:10px;font-size:19px">Geen pilotcijfers in de casus. Aannames verhoogd op verzoek van de groep: OEE +5 punten, 60% verkoopbaar. Stoppen na poort 1: € {m(ST['exposure'])} mln blootstelling; de securitybasis blijft.</div></div>
 </div>"""
-SL.append(slide(3, "03 · Business case & kansen", "€ 48 mln in drie tranches, terugverdiend in 3,4 jaar; de poorten begrenzen het verlies", c3,
-                "Business case V6. Ten opzichte van V5 (€ 37 mln, 2,5 jaar) volgen de cijfers nu de roadmap: baten pas na livegang, toepassingen na elkaar, "
-                "en € 11 mln aan kosten die V5 miste (OT-nulmeting, batenmeting, MES-sjabloon, legacy-integratie, security- en continuïteitstests, training). "
-                "Voor de CFO: de grootste gevoeligheid is de vraag. Bij 25% verkoopbaar is de NCW over vijf jaar licht negatief; daarom valideren Sales en "
-                "Finance dit vóór poort 1. Neerwaarts scenario (alle drie ongunstig): 6,8 jaar. Stoppen na batch 1: € 16 mln (basis) tot € 22 mln uitgegeven; "
-                "drie fabrieken houden voorspellend onderhoud en live OEE."))
+SL.append(slide(3, "03 · Business case & kansen", f"€ {m(D['invest_total'])} mln in drie tranches, eerst een jaar securitybasis, terugverdiend in {m(B['payback'])} jaar", c3,
+                f"Business case V7. Twee wijzigingen ten opzichte van V6. Eén: 2027 is eerst het jaar van de securitybasis in alle tien fabrieken "
+                f"(OT-monitoring, XP-isolatie, OT-DMZ overal, jump-host, getest herstel, NIS2); batch 1 gaat in Q3 2027 live. Met de baten-aannames van V6 kostte "
+                f"dat een half jaar terugverdientijd (3,4 naar {m(VZ['payback'])} jaar). Twee: op verzoek van de groep zijn twee baten-aannames verhoogd: "
+                f"OEE van {OEE_B}% naar {OEE_T}% (+5 punten, boven de typische benchmark van 60–67%) en 60% van de extra output verkoopbaar. Daarmee "
+                f"€ {m(D['full_runrate'])} mln baten per jaar en {m(B['payback'])} jaar terugverdientijd. Voor de CFO: het verkoopbare deel beslist de case; "
+                f"Sales is eigenaar en bevestigt het bij elke poort. Bij 0% verkoop verdient de investering zich niet terug. Neerwaarts scenario (25% "
+                f"verkoopbaar, een jaar later, kosten +15%): {m(D['downside']['payback'])} jaar. Stoppen na poort 1: € {m(ST['exposure'])} mln "
+                f"(neerwaarts € {m(ST['exposure_downside'])} mln); de securitybasis van € {m(ST['security_baseline'])} mln blijft staan."))
 
 # 4 -------------------------------------------------------------------------
 uc = D["usecase_runrate"]
 c4 = f"""
 <div class="grid2" style="grid-template-columns:1.1fr 1fr;gap:32px">
  <div><table><tr><th>Toepassing</th><th>Live</th><th class="n">€ mln/jaar</th></tr>
-  <tr><td>Voorspellend onderhoud</td><td>2027</td><td class="n">{m(uc['Voorspellend onderhoud'])}</td></tr>
-  <tr><td>Live OEE per lijn</td><td>2027</td><td class="n">{m(uc['Live OEE'])}</td></tr>
+  <tr><td>Voorspellend onderhoud</td><td>Q3 2027</td><td class="n">{m(uc['Voorspellend onderhoud'])}</td></tr>
+  <tr><td>Live OEE per lijn</td><td>Q3 2027</td><td class="n">{m(uc['Live OEE'])}</td></tr>
   <tr><td>AI-kwaliteitscontrole</td><td>2028</td><td class="n">{m(uc['AI-kwaliteitscontrole'])}</td></tr>
   <tr><td>AI-energieoptimalisatie</td><td>2029</td><td class="n">{m(uc['AI-energieoptimalisatie'])}</td></tr>
   <tr class="key"><td>Totaal bij volledige uitrol</td><td></td><td class="n">{m(D['full_runrate'])}</td></tr></table>
-  <p class="b" style="margin-top:14px"><b>AI Canvas:</b> elke toepassing voorspelt, de mens oordeelt. De monteur beslist over ingrijpen; advies wordt een werkorder in Maximo.</p></div>
+  <p class="b" style="margin-top:12px;font-size:21px"><b>Eén OEE-definitie:</b> beschikbaarheid × prestatie × kwaliteit over de geplande tijd. <b>AI Canvas:</b> de AI voorspelt, de planner bevestigt, Maximo maakt de werkorder.</p></div>
  <div><div style="font-size:22px;font-weight:600;margin-bottom:8px">Gartner-trends 2026: onze top 3</div>
-  <ul class="b" style="font-size:22px">
-   <li><b>Physical AI</b>: conditiebewaking nu; autonoom handelen pas na veiligheidsvalidatie</li>
+  <ul class="b" style="font-size:21.5px">
+   <li><b>Physical AI</b>: conditiebewaking nu; automatisch handelen alleen volgens de AI-tabel</li>
    <li><b>AI Security Platforms</b>: modellen op 120 lijnen beveiligen; vult OT-segmentatie aan</li>
    <li><b>Domain-Specific Language Models</b>: onderhoudskennis voor monteurs, nooit voor besturing</li></ul>
-  <p class="src">Selectie van de groep uit tien trends (Gartner, 2025); motivering per trend in bijlage C van de PoV.</p></div>
+  <p class="src">Selectie uit tien trends (Gartner, 2025); motivering per trend in bijlage C van de PoV.</p></div>
 </div>"""
 SL.append(slide(4, "03 · Business case & kansen", "Vier toepassingen op één platform; de waarde ontstaat bij onderhoud en productie, niet in IT", c4,
-                "Business Model Canvas: de klant is intern (plantmanagement, onderhoud, operators, kwaliteit). Waarde: minder stilstand, hogere OEE, minder "
-                "afkeur, lagere energiekosten zonder risico voor continuïteit. Gartner top 3 met motivering; Preemptive Cybersecurity is het alternatief dat "
-                "de groep overweegt vanwege de XP-lijnen. Andere trends (multiagent systems, AI supercomputing, geopatriation) zijn niet het knelpunt van Buderus."))
+                "Business Model Canvas: de klant is intern (plantmanagement, onderhoud, operators, kwaliteit), met Sales als eigenaar van het extra volume. "
+                "OEE heeft één definitie; de +5 punten komen uit beschikbaarheid en prestatie, minder afkeur telt alleen als bespaarde afkeurkosten. Volgorde "
+                "in onderhoud: de edge signaleert, het model voorspelt, de planner bevestigt of wijst af, een bevestigde melding wordt een werkaanvraag in "
+                "Maximo, de monteur voert uit in een gepland venster, de afmelding is leerdata. De Maximo-koppeling komt al in 2027. Gartner top 3 met "
+                "motivering; Preemptive Cybersecurity is het alternatief voor plaats 3 en is inhoudelijk gedekt door de securitybasis."))
 
 # 5 -------------------------------------------------------------------------
 c5 = f"""
 <div style="font-size:19px">{gate_diagram()}</div>
 <div class="grid2" style="margin-top:12px;gap:24px;grid-template-columns:1fr 1.2fr">
- <div class="b" style="font-size:21.5px;line-height:1.36"><b>Mandaten.</b> Architecture &amp; Security Board beheert de standaarden en beslist over tijdgebonden uitzonderingen, na akkoord van de CISO op het restrisico. Business owner is eigenaar van de baten; Finance valideert. OT kan een test pauzeren. Eén register voor besluiten, risico's en uitzonderingen.</div>
- <table style="font-size:21.5px;line-height:1.2"><tr><th style="padding:4px 8px">Escalatie</th><th style="padding:4px 8px">Route</th></tr>
+ <div class="b" style="font-size:21px;line-height:1.34"><b>Mandaten.</b> De Raad stelt de risicobereidheid vast en draagt de NIS2-verantwoordelijkheid. Sales is eigenaar van het extra volume, de business owner van de kostenbaten; Finance valideert. De A&amp;SB beslist over uitzonderingen, na akkoord van de CISO.</div>
+ <table style="font-size:20px;line-height:1.2"><tr><th style="padding:4px 8px">Escalatie</th><th style="padding:4px 8px">Route</th></tr>
   <tr><td>Risico in fabriek</td><td>plantmanager pauzeert, OT onderzoekt</td></tr>
-  <tr><td>Afwijking standaard</td><td>geen uitrol tot A&amp;SB beslist</td></tr>
   <tr><td>Security &gt; bereidheid</td><td>CISO blokkeert → SG → Raad</td></tr>
-  <tr><td>Baten of budget</td><td>SG; buiten mandaat → Raad</td></tr>
-  <tr><td>Incident meer fabrieken</td><td>COO, CIO, CISO; SG herstel</td></tr></table>
+  <tr><td>Baten of budget</td><td>SG; buiten tranche → Raad</td></tr>
+  <tr><td>OT-incident</td><td>fabriek isoleert; CISO leidt; NIS2-melding 24 u / 72 u</td></tr></table>
 </div>"""
 SL.append(slide(5, "04 · IT governance, risk & compliance", "De Steering Group adviseert, de Raad geeft vrij, de fabriek houdt een veto", c5, h1cls="one", notes=
-                "Governance tussen Operations, Business, Finance, IT en OT, in lijn met boarddeck v3 en het governancevoorstel van de groep. Rollen zijn bewust "
-                "gescheiden: de Steering Group beoordeelt en adviseert, de Raad geeft financiering per tranche vrij, de plantmanager beslist over lokale "
-                "operationele vrijgave. Geen centraal besluit heft een lokale stop om veiligheid of continuïteit op. Een security-uitzondering vraagt eerst "
-                "bevestiging van de CISO dat het restrisico binnen de risicobereidheid blijft; wie de uitzondering vraagt, keurt hem niet goed. "
-                "Steering Group maandelijks, voorgesteld voorgezeten door de COO met de CIO als vicevoorzitter. PI-planning per kwartaal met de fabrieken; "
-                "die neemt geen investerings- of risicobesluiten. Haalt een toepassing de criteria niet, dan wordt ze aangepast, beperkt, uitgesteld of "
-                "gestopt. COBIT 2019 is het kader achter de rollen; de RACI staat in bijlage E van de PoV."))
+                "Governance tussen Operations, Sales, Business, Finance, IT en OT. Rollen zijn bewust gescheiden: de Steering Group beoordeelt en adviseert, "
+                "de Raad geeft financiering per tranche vrij, de plantmanager beslist over lokale operationele vrijgave. Geen centraal besluit heft een lokale "
+                "stop om veiligheid of continuïteit op. Group IT bouwt het platform; OT/Engineering tekent af voor elke wijziging in OT; de CISO kan blokkeren "
+                "en is eigenaar van incidenten en NIS2-meldingen; de release train levert en neemt geen investerings- of risicobesluiten. Steering Group "
+                "maandelijks, voorgesteld voorgezeten door de COO met de CIO als vicevoorzitter. Kan een fabriek een stap van de securitybasis niet op tijd "
+                "halen, dan alleen met een getekende risicoacceptatie van maximaal zes maanden. De poortcriteria staan in bijlage E van de PoV."))
 
 # 6 -------------------------------------------------------------------------
-rk = [("Netwerksegmentatie", "OT-DMZ per fabriek; zones en conduits (IEC 62443)", "APO13, DSS05, BAI10"),
-      ("Remote access", "Eén jump-host, MFA, tijdelijk, gelogd; OEM-tunnels dicht", "APO10, APO13, DSS05"),
-      ("Machine- en sensorintegratie", "OT-beoordeling vooraf; alleen-lezen via edge", "BAI02, BAI03, BAI10"),
-      ("Patch- en changemanagement", "OT-changeprocedure, terugvalplan; XP isoleren", "BAI06, BAI10, DSS01"),
-      ("Leveranciersafhankelijkheid", "Exit- en data-exporteisen; OPC UA, MQTT", "APO10, APO12, APO05"),
-      ("Data-integriteit", "Herkomst, kwaliteitsregels, modelmonitoring", "APO14, BAI10, MEA02"),
-      ("Productiecontinuïteit", "Besturing en MES lokaal; edge buffert; go/no-go", "EDM03, DSS01, DSS04"),
-      ("Privacy", "Privacytoets vóór cloud-uitwisseling; minimalisatie", "APO14, APO13, MEA03")]
-c6 = ('<table><tr><th>Risico uit de casus</th><th>Maatregel</th><th>COBIT 2019</th></tr>' +
-      "".join(f"<tr><td><b>{a}</b></td><td>{b}</td><td>{c}</td></tr>" for a, b, c in rk) + "</table>"
-      '<p class="b" style="margin-top:12px;font-size:21.5px"><b>Restrisico:</b> XP-lijnen blijven onpatchbaar tot vervanging; poort 1 rust op hooguit zes maanden meetdata.</p>')
-SL.append(slide(6, "04 · IT governance, risk & compliance", "De grootste risico's zitten op de IT/OT-grens; elk heeft een maatregel en een COBIT-eigenaar", c6,
-                "Prioriteit volgens de risicoslide van de groep: 1 cyberaanval via de OT/IT-grens, 2 productiestilstand door een koppeling, 3 baten niet "
-                "aantoonbaar, 4 legacy niet veilig te koppelen, 5 skills en adoptie, 6 onbetrouwbare data of AI-advies, 7 leveranciersafhankelijkheid. "
-                "COBIT zegt wie beslist en verantwoordt; IEC 62443 zegt hoe we OT technisch beveiligen. Privacy is een vrijgavevoorwaarde."))
+rk = [("Segmentatie", "Monitoring en OT-DMZ in alle 10 fabrieken (2027); zones per lijn", "Managed Security (APO13)"),
+      ("Remote access", "Jump-host eerst met elke OEM getest, dan pas tunnels dicht", "Managed Vendors (APO10)"),
+      ("Patch, change, XP", "XP-lijnen in 2027 in een eigen cel; migratie 2029", "Managed IT Changes (BAI06)"),
+      ("Van IT naar OT", "Ondertekend, offline getest, de edge haalt op, altijd terug te draaien", "Managed IT Change Acceptance and Transitioning (BAI07)"),
+      ("Incident en herstel", "Offline back-ups, hersteltest, tabletop met de Raad (Q3 2027)", "Managed Service Requests and Incidents (DSS02), Managed Continuity (DSS04)"),
+      ("NIS2", "Raad keurt maatregelen goed; melden binnen 24 u / 72 u / 1 maand", "Managed Compliance With External Requirements (MEA03)")]
+exp_cols = [0, 2, 4]
+c6 = ('<div class="grid2" style="grid-template-columns:1.45fr 1fr;gap:24px"><div>'
+      '<table style="font-size:18.5px;line-height:1.25"><tr><th>Risico</th><th>Maatregel</th><th>COBIT 2019</th></tr>' +
+      "".join(f"<tr><td><b>{a}</b></td><td>{b}</td><td>{c}</td></tr>" for a, b, c in rk) + "</table></div><div>"
+      '<div style="font-size:20px;font-weight:600;margin-bottom:6px">Kans / impact cyberaanval via de IT/OT-grens</div>'
+      '<table style="font-size:18.5px"><tr><th>Fabrieken</th>' + "".join(f"<th>{EXPOSURE_COLS[i]}</th>" for i in exp_cols) + "</tr>" +
+      "".join(f"<tr><td>{n}</td>" + "".join(
+          f'<td style="background:{ {"hoog": "#fff1f1", "middel": "#fcf4d6", "laag": "#defbe6"}[vs[i].split(" /")[0]] }">{vs[i]}</td>' for i in exp_cols) + "</tr>"
+          for n, vs in EXPOSURE) + "</table>"
+      '<p class="b" style="font-size:19.5px;margin-top:10px">Na 2027 draagt geen fabriek nog hoog/hoog. De impact blijft hoog: daarom horen incidentrespons en herstel bij de basis.</p></div></div>')
+SL.append(slide(6, "04 · IT governance, risk & compliance", "Eerst de basis, dan koppelen: na 2027 draagt geen fabriek nog het hoogste cyberrisico", c6,
+                "De risico's uit de casus met maatregel en COBIT 2019-doelstelling, bij naam (volledige matrix en COBIT in gewone taal: PoV bijlagen D en F). "
+                "Blootstelling per fabrieksgroep: de zeven volgende fabrieken krijgen hun OT-DMZ al eind 2027 uit tranche 1, en alle XP-cellen worden in 2027 "
+                "geïsoleerd. Kan een fabriek dat niet halen, dan een getekende risicoacceptatie van maximaal zes maanden met compenserende maatregelen. NIS2: "
+                "wij gaan ervan uit dat Buderus een belangrijke entiteit is (aanname; juridische toets in Q1 2027); de Cyberbeveiligingswet geldt sinds "
+                "15 augustus 2026. Restrisico's: XP blijft onpatchbaar tot vervanging; poort 1 rust op drie tot vijf maanden meetdata; OT-capaciteit in 2027."))
 
 # 7 -------------------------------------------------------------------------
+ai_short = [("Voorspellend onderhoud", "A · adviseert", "Nee"), ("Live OEE", "A · informeert", "Nee"),
+            ("AI-kwaliteit: afkeuren", "A · adviseert", "Ja, vanaf 2029, per lijn bij G2"),
+            ("AI-energie: schakelen", "A · adviseert", "Alleen niet-productielasten"),
+            ("Onderhoudsassistent", "A · informeert", "Nee, nooit besturing")]
 c7 = f"""
-<div class="key" style="font-size:21.5px;padding:8px 18px;margin-bottom:12px"><b>Keuze: hybride en federatief.</b> Cloud-centraal faalt op continuïteit; lokaal per fabriek faalt op schaal.
-<br><b>Groep:</b> platform, datamodel, OT-DMZ-patroon, edge-stack, MES-sjabloon. <b>Fabriek:</b> PLC/SCADA, sensoren, go/no-go.</div>
-<div style="font-size:19px">{arch_diagram()}</div>"""
+<div class="grid2" style="grid-template-columns:1.25fr 1fr;gap:22px">
+ <div style="font-size:15.5px">{arch_diagram()}</div>
+ <div><div class="key" style="font-size:19.5px;padding:8px 14px;margin-bottom:10px"><b>Hybride en federatief.</b> Cloud-centraal faalt op continuïteit; lokaal per fabriek faalt op schaal.</div>
+  <div style="font-size:19px;font-weight:600;margin-bottom:4px">Hoe ver AI gaat</div>
+  <table style="font-size:17.5px;line-height:1.22"><tr><th>AI-actie</th><th>Nu</th><th>Naar B?</th></tr>
+  {''.join(f'<tr><td>{a}</td><td style="white-space:nowrap"><b>{b}</b></td><td>{c}</td></tr>' for a, b, c in ai_short)}</table>
+  <p style="font-size:16.5px;line-height:1.3;margin:6px 0 0;color:#525252">A: AI adviseert, mens beslist. B: actie via de PLC, alleen omkeerbaar, buiten safety, na 3 maanden bewijs in A; plantmanager beslist per lijn.</p></div>
+</div>"""
 SL.append(slide(7, "05 · Future state architecture & IT org design", "Besturing blijft lokaal, intelligentie centraal, met een harde grens ertussen", c7,
                 h1cls="one", notes=
-                "Expliciete keuze edge/cloud/hybride (R4): hybride en federatief. Eén groepsplatform met inname, lakehouse, ISA-95-datamodel met één "
-                "OEE-definitie, MLOps en cockpit. MES draait lokaal vanuit een groepssjabloon, zodat productie doorgaat bij uitval van het netwerk; het "
-                "centrale MES uit het groepsconcept vervalt. De runway loopt één batch vooruit: 2027 startplatform en OT-nulmeting, 2028 MES-sjabloon en "
-                "OT-DMZ in alle fabrieken, 2029 legacy isoleren en alleen-lezend koppelen. Business Activity Model onderbouwt de knip."))
+                "Expliciete keuze edge/cloud/hybride: hybride en federatief. Eén groepsplatform met inname, lakehouse, ISA-95-datamodel met de OEE-definitie, "
+                "MLOps met ondertekende modellen en cockpit. MES draait lokaal vanuit een groepssjabloon. Alles wat van IT naar OT gaat volgt één keten: "
+                "ondertekenen, controleren in de IDMZ, offline testen op een testopstelling, goedkeuren onder OT-change, de edge haalt op (de cloud duwt niets), "
+                "terugdraaien kan altijd. De runway loopt één batch vooruit: H1 2027 startplatform, Maximo-koppeling en IDMZ batch 1; H2 2027 IDMZ in de zeven "
+                "volgende fabrieken; 2028 MES-sjabloon en koppeling per fabriek; 2029 legacy alleen-lezend via gateways. De AI-tabel is dezelfde als in de PoV "
+                "(§5); categorie B vraagt aparte safety-, change- en securitygoedkeuring (besluit 4)."))
 
 # 8 -------------------------------------------------------------------------
 c8 = """
@@ -183,34 +217,40 @@ c8 = """
  <div class="card"><h3>Lenen</h3><p>AI-specialisten en een implementatiepartner, met verplichte kennisoverdracht.</p></div>
 </div>
 <div class="grid2" style="gap:32px">
- <ul class="b"><li><b>Centraal:</b> één release train "Digital Operations" met productteams per toepassing en platformteams; data- en AI-team van ±15 mensen.</li>
+ <ul class="b"><li><b>Centraal:</b> één release train "Digital Operations" met productteams per toepassing en platformteams; een centraal data- en AI-team.</li>
   <li><b>Per fabriek:</b> een digital champion en een vaste OT-engineer; de plantmanager is eigenaar van adoptie.</li></ul>
- <ul class="b"><li><b>Leerpad:</b> 2027 meten en meeontwerpen, 2028 training per batch, 2029 borgen in HR.</li>
-  <li><b>Talent:</b> loopbaanpad monteur → OT/IT-integrator, rotatie fabriek ↔ Group IT; € 6 mln plus € 0,5 mln per jaar.</li></ul>
+ <ul class="b"><li><b>Leerpad:</b> 2027 meten, OT-engineers trainen op de securitybasis, meeontwerpen, NIS2-training Raad; 2028 training per batch; 2029 borgen in HR.</li>
+  <li><b>Talent:</b> loopbaanpad monteur → OT/IT-integrator, rotatie fabriek ↔ Group IT.</li></ul>
 </div>"""
 SL.append(slide(8, "05 · Future state architecture & IT org design", "Een centraal team plus een champion in elke fabriek; wat de machines raakt, bouwen we zelf", c8,
-                "Rollen: Group IT bouwt platform en standaarden; plantmanagement eigenaar van adoptie en go/no-go; engineering/OT eigenaar van integratie en "
-                "segmentatie; agile teams leveren toepassingen; security toetst onafhankelijk, ook op OT. Talentmanagement en skills (R6, R7): eerst meten in "
-                "alle tien fabrieken, dan bouwen. Succes is niet het aantal trainingsuren, maar of teams toepassingen zelf kunnen beoordelen, beheren en veilig aanpassen."))
+                "De casus noemt een duidelijke achterstand in data-, analytics-, AI- en OT/IT-integratievaardigheden; dat is een casusfeit. Hoe groot het gat "
+                "per rol is, schatten we nu en meten we in 2027. Rollen: Group IT bouwt platform en standaarden; plantmanagement eigenaar van adoptie en "
+                "go/no-go; engineering/OT eigenaar van integratie en segmentatie; agile teams leveren toepassingen; security toetst onafhankelijk, ook op OT. "
+                "Succes is niet het aantal trainingsuren, maar of teams toepassingen zelf kunnen beoordelen, beheren en veilig aanpassen. Mensenprogramma: "
+                "€ 6 mln investering plus de champions in de runkosten."))
 
 # 9 -------------------------------------------------------------------------
-SL.append(slide(9, "06 · Program structure & roadmap", "Drie batches, twee poorten: elke stap bewijst zich vóór de volgende tranche",
-                f'<div style="font-size:18px">{roadmap_diagram()}</div>', h1cls="one", notes=
-                "De leidende roadmap van de groep. Batch 1 (pilot + 2 fabrieken, 30 lijnen) gaat medio 2027 live; poort 1 eind 2027 op waarde, risico en "
-                "gereedheid; dan de standaardlijnen in de overige 7 fabrieken in 2028; poort 2 eind 2028; dan de 18 legacy-lijnen in 2029. Uitkomst van elke "
-                "poort: doorgaan, aanpassen, opschalen of stoppen. SAFe-levercyclus: prioriteren, PI-plan, bouwen, valideren, meten, leren, aanpassen."))
+SL.append(slide(9, "06 · Program structure & roadmap", "Eerst een fundamentjaar in alle fabrieken, dan twee batches achter poorten",
+                f'<div style="font-size:17px">{roadmap_diagram()}</div>', h1cls="one", notes=
+                "2027 heet nu 'Fundament & bewijzen': in alle tien fabrieken OT-monitoring, isolatie van de XP-lijnen, OT-DMZ, jump-host, incidentrespons met "
+                "getest herstel en de NIS2-maatregelen, plus de OEE-nulmeting. Batch 1 (pilot + 2 fabrieken, 30 lijnen) gaat in Q3 2027 live. Poort 1 in "
+                "december 2027 op waarde, risico en gereedheid; dan de standaardlijnen in de overige zeven fabrieken in Q2–Q4 2028, op OT-DMZ's die er al "
+                "staan; poort 2 in december 2028; dan de 18 legacy-lijnen, geïsoleerd sinds 2027, gemigreerd in 2029. Uitkomst van elke poort: doorgaan, "
+                "aanpassen, opschalen of stoppen. De tabletop met de Raad is in Q3 2027, vóór poort 1."))
 
 # 10 ------------------------------------------------------------------------
 c10 = f"""
-<div class="strip"><div><b>Verandering:</b> operators ontwerpen mee; adoptie is poortcriterium</div>
- <div><b>Januari:</b> Steering Group, risicobereidheid, OT-nulmeting</div>
- <div><b>Februari:</b> platformkeuze, pilotcijfers, champions</div>
- <div><b>Maart:</b> PI-planning, go/no-go batch 1</div></div>
+<div class="strip sm"><div><b>Verandering:</b> operators ontwerpen mee; adoptie is poortcriterium</div>
+ <div><b>Januari:</b> Steering Group met Sales, risicobereidheid, nulmetingen</div>
+ <div><b>Februari:</b> platformkeuze; jump-host getest, dan tunnels dicht</div>
+ <div><b>Maart:</b> PI-planning, XP-isolatieplan, go/no-go batch 1</div></div>
 {dec.replace('class="dec"', 'class="dec tight"')}"""
-SL.append(slide(10, "06 · Program structure & roadmap", "Onze vraag: neem vandaag de vijf besluiten, dan start batch 1 in januari", c10,
-                "Afsluiting. Herhaal de vijf besluiten woord voor woord zoals op slide 1. Eerste honderd dagen: januari Steering Group en risicobereidheid, "
-                "start OT-nulmeting in alle tien fabrieken, OEM-tunnels dicht in batch 1; februari platformkeuze, pilotcijfers controleerbaar (nulmeting OEE, "
-                "stilstand, hersteltijd, vals-positieven), tien champions benoemd; maart eerste PI-planning, privacytoets en go/no-go van de plantmanagers van batch 1."))
+SL.append(slide(10, "06 · Program structure & roadmap", "Onze vraag: neem vandaag de vijf besluiten, dan start de securitybasis in januari", c10,
+                "Afsluiting. Herhaal de vijf besluiten woord voor woord zoals op slide 1. Eerste honderd dagen: januari Steering Group met Sales, de Raad stelt "
+                "de risicobereidheid vast en bevestigt zijn NIS2-rol, start van OT-nulmeting, OEE-nulmeting en passieve monitoring in alle tien fabrieken en "
+                "de juridische NIS2-toets. Februari platformkeuze; de jump-host staat en wordt met elke leverancier getest, pas daarna gaan per leverancier "
+                "de eigen tunnels dicht, met een noodprocedure als terugval. Maart eerste PI-planning, privacytoets, isolatieplan voor de XP-lijnen en "
+                "go/no-go van de plantmanagers van batch 1."))
 
 html = f"""<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=1280">
 <title>Buderus board deck</title><style>{CSS}</style></head><body>{''.join(s['html'] for s in SL)}</body></html>"""

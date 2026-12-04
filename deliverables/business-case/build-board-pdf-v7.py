@@ -264,7 +264,7 @@ p6 = f"""
 refs = [("Ariston Group (2026). FY 2025 results.", "Kostenstructuur, marge, peer-schaal"), ("BDR Thermea Group (2026). Annual review 2025.", "Peer-schaal € 1,9 mld"),
         ("Deloitte (2024). Predictive maintenance [position paper].", "Onderhoudskosten −5–10%"),
         ("Manufacturing Digital (2024). How P&G cut scrap up to 20% with AI inspection.", "Afkeur −10–20% (bedrijfsopgave)"),
-        ("International Energy Agency (2025). Energy and AI.", "Energiebesparing door AI 3–10% (bandbreedte)"),
+        ("International Energy Agency (2025). Energy and AI.", "≈ 8% energiebesparing door AI, lichte industrie, 2035"),
         ("WorkTrek (2025); TeepTrak (2026). OEE benchmarks.", "OEE 60–67% typisch (leveranciersdata)"),
         ("KPMG (2026). Cost of capital study 2026.", "WACC 7,9%"),
         ("Rijksoverheid (2026, 15 augustus). Cyberbeveiligingswet van kracht.", "NIS2 in Nederland"),
@@ -276,7 +276,7 @@ p7 = f"""
   <div class="cols">
     <div><h2>Bronnen (volledige links: context/sources.md)</h2>
       <table><tr><th>Bron</th><th>Gebruikt voor</th></tr>{''.join(f'<tr><td>{a}</td><td class="small">{b}</td></tr>' for a,b in refs)}</table>
-      <p class="small" style="margin-top:2mm">Bronnencontrole ronde 2: sync/round-2-source-check.md. De WEF-cijfers uit V6 (defecten −41%, energie −28%) zijn niet terug te vinden en vervallen.</p></div>
+      <p class="small" style="margin-top:2mm">Bronnencontrole ronde 2: sync/round-2-source-check.md. De WEF-cijfers uit V6 over defecten en energie zijn niet terug te vinden in de bron en vervallen.</p></div>
     <div><h2>Hoe V7 tot stand kwam</h2>
       <ol style="margin:0;padding-left:5mm">
         <li>Roadmap herschikt: 2027 runway en securitybasis; batch 1 Q3 2027 (C1, C12).</li>

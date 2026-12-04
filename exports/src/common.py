@@ -1,5 +1,6 @@
 # Shared pieces for the PoV and the decks: data, Carbon-style tokens, and the diagrams.
-# One set of diagrams, used in both documents. All figures come from sync/model-v6.json and sync/besluiten.json.
+# One set of diagrams, used in both documents. All figures come from sync/model-v7.json and sync/besluiten.json (round 2).
+# Round 1 used model-v6.json; the round-1 exports are kept in exports/round-1/.
 import json
 import os
 import subprocess
@@ -7,7 +8,7 @@ import subprocess
 SRC = os.path.dirname(os.path.abspath(__file__))
 EXPORTS = os.path.dirname(SRC)
 ROOT = os.path.dirname(EXPORTS)
-MODEL = json.load(open(os.path.join(ROOT, "sync", "model-v6.json"), encoding="utf-8"))
+MODEL = json.load(open(os.path.join(ROOT, "sync", "model-v7.json"), encoding="utf-8"))
 BESLUITEN = json.load(open(os.path.join(ROOT, "sync", "besluiten.json"), encoding="utf-8"))["besluiten"]
 
 
@@ -79,38 +80,38 @@ def arch_diagram():
     return """
 <div class="dg arch">
   <div class="lv"><b>Level 5</b>Extern</div>
-  <div class="ly"><div class="t">OEM's en servicepartners · clouddiensten</div><div class="d">Leveranciers alleen via de jump-host, tijdelijk en gelogd. Geen eigen tunnels meer.</div></div>
+  <div class="ly"><div class="t">OEM's en servicepartners · clouddiensten</div><div class="d">Leveranciers alleen via de jump-host, tijdelijk en gelogd. Tunnels gaan pas dicht als de jump-host met die leverancier getest is.</div></div>
   <div class="own"><b>CISO</b>toegang en contracten</div>
   <div class="lv"><b>Level 4</b>Groep</div>
   <div class="ly grp"><div class="t">Groepsplatform voor data en AI (cloud)</div>
-    <div class="chips"><span class="chip">ingest MQTT</span><span class="chip">lakehouse en tijdreeksen</span><span class="chip">ISA-95-datamodel, één OEE-definitie</span><span class="chip">MLOps</span><span class="chip">OEE-cockpit</span><span class="chip">ERP · PLM · Maximo · MES-sjabloon</span></div></div>
+    <div class="chips"><span class="chip">ingest MQTT</span><span class="chip">lakehouse en tijdreeksen</span><span class="chip">ISA-95-datamodel, één OEE-definitie</span><span class="chip">MLOps: modellen ondertekend</span><span class="chip">OEE-cockpit</span><span class="chip">Maximo-koppeling (2027) · ERP · MES-sjabloon</span><span class="chip">SOC</span></div></div>
   <div class="own"><b>Group IT</b>bouwt en beheert platform en standaarden</div>
   <div class="lv"><b>Level 3.5</b>IDMZ</div>
-  <div class="ly dmz"><div class="t">Industriële DMZ per fabriek: de enige brug tussen IT en OT</div><div class="d">Firewallpaar, broker, historian-replica, jump-host met MFA, patchserver. Zones en conduits volgens IEC 62443.</div></div>
+  <div class="ly dmz"><div class="t">Industriële DMZ per fabriek: de enige brug tussen IT en OT</div><div class="d">Firewallpaar, broker, historian-replica, jump-host met MFA, staging voor modellen en patches (de edge haalt op, de cloud duwt niets). Zones en conduits volgens IEC 62443. In 2027 in alle tien fabrieken.</div></div>
   <div class="own"><b>Groepsstandaard</b>CISO keurt elke conduit</div>
   <div class="lv"><b>Level 3</b>Fabriek</div>
-  <div class="ly plant"><div class="t">Lokale MES-instantie · edge-cluster · lokale historian</div><div class="d">Draait door als de verbinding wegvalt; de edge buffert data en draait gevalideerde modellen (camera's).</div></div>
+  <div class="ly plant"><div class="t">Lokale MES-instantie · edge-cluster · lokale historian</div><div class="d">Draait door als de verbinding wegvalt; de edge buffert data. Passieve OT-monitoring naar de SOC; offline back-ups van PLC- en SCADA-configuraties; testopstelling per lijnklasse.</div></div>
   <div class="own"><b>Fabriek</b>beheert binnen de standaard</div>
   <div class="lv"><b>Level 0–2</b>Lijn</div>
-  <div class="ly line"><div class="t">PLC, SCADA en safety (SIS) blijven lokaal en autonoom</div><div class="d">Zones per processtap: assemblage, lektest, end-of-line test, firmware. AI adviseert; nooit automatisch terugschrijven naar besturing.</div></div>
+  <div class="ly line"><div class="t">PLC, SCADA en safety (SIS) blijven lokaal en autonoom</div><div class="d">Zones per processtap. De 18 XP-lijnen in 2027 in een eigen cel geïsoleerd. AI adviseert; automatisch handelen via de PLC alleen na aparte goedkeuring (tabel AI-autonomie).</div></div>
   <div class="own"><b>Fabriek / OT</b>go/no-go plantmanager</div>
 </div>"""
 
 
 ROADMAP_CELLS = [
-    ("01", "Business & toepassingen", [("Pilottoepassingen", "Voorspellend onderhoud • live OEE"),
+    ("01", "Business & toepassingen", [("Pilottoepassingen", "Voorspellend onderhoud • live OEE in batch 1 vanaf Q3"),
                                        ("Bewezen toepassingen opschalen", "AI-kwaliteitscontrole"),
                                        ("AI-energieoptimalisatie", "Nieuwe waardegedreven toepassingen")]),
-    ("02", "Architectuur & data", [("Architectuur & ontwerp op hoofdlijnen", "Startplatform • minimale werkende versie"),
+    ("02", "Architectuur & data", [("Startplatform en runway batch 2", "OEE-definitie • Maximo-koppeling"),
                                    ("Standaard platformbouwstenen", "MES- & data-integratie"),
                                    ("Platform optimaliseren", "Legacy-integratie")]),
-    ("03", "IT/OT & beveiliging", [("OT-nulmeting & segmentatie", "Beveiliging vanaf het ontwerp"),
-                                   ("Standaarden voor alle fabrieken", "Veilige uitrol"),
-                                   ("Legacy-lijnen isoleren en moderniseren", "Continue bewaking")]),
-    ("04", "Governance & SAFe", [("Stuurgroep & agile teams", "Backlog • PI-planning • afhankelijkheden"),
+    ("03", "IT/OT & beveiliging", [("Securitybasis in alle fabrieken", "OT-monitoring • XP-lijnen geïsoleerd • IDMZ overal • incidentrespons en getest herstel"),
+                                   ("Segmentatie per lijn", "Veilige uitrol • NIS2-maatregelen"),
+                                   ("Legacy-lijnen migreren", "Continue bewaking")]),
+    ("04", "Governance & SAFe", [("Stuurgroep & agile teams", "Risicobereidheid • NIS2-verantwoordelijkheid Raad"),
                                  ("Sturen op de uitrol", "Poorten op waarde, risico en gereedheid"),
                                  ("Waardegedreven portfolio", "Continu verbeteren")]),
-    ("05", "Mensen & verandering", [("Kennisinventarisatie & ambassadeurs", "Operators ontwerpen en testen mee"),
+    ("05", "Mensen & verandering", [("Kennisinventarisatie & ambassadeurs", "Operators ontwerpen mee • tabletop-oefening"),
                                     ("Training & kennisdeling", "Adoptie per batch"),
                                     ("Vaardigheden borgen", "Nieuwe werkwijze verankeren")]),
 ]
@@ -118,7 +119,7 @@ ROADMAP_CELLS = [
 
 def roadmap_diagram(compact=False):
     h = ['<div class="dg rm">', '<div></div>',
-         '<div class="yh">2027<span>Bewijzen &amp; leren</span></div>',
+         '<div class="yh">2027<span>Fundament &amp; bewijzen</span></div>',
          '<div class="yh y2">2028<span>Opschalen &amp; standaardiseren</span></div>',
          '<div class="yh y3">2029<span>Optimaliseren &amp; uitbreiden</span></div>']
     for n, t, cells in ROADMAP_CELLS:
@@ -126,9 +127,10 @@ def roadmap_diagram(compact=False):
         for a, b in cells:
             h.append(f'<div class="c"><b>{a}</b><span>{b}</span></div>')
     h.append('<div class="tr">Uitrol</div>')
-    h.append('<div class="bt"><b>Batch 1 · pilot + 2 fabrieken</b>30 lijnen · tranche € 15 mln<br><span class="g">Besluit Raad 16 dec 2026</span></div>')
-    h.append('<div class="bt"><b>Volgende batches · 7 fabrieken</b>72 standaardlijnen · € 23 mln<br><span class="g">◆ Poort 1 · waarde · risico · gereedheid</span></div>')
-    h.append('<div class="bt"><b>Legacy-batch · 18 lijnen</b>isoleren, migreren · € 10 mln<br><span class="g">◆ Poort 2 · waarde · risico · gereedheid</span></div>')
+    iy = MODEL["invest_year"]
+    h.append(f'<div class="bt"><b>Securitybasis 10 fabrieken + batch 1 (Q3)</b>pilot + 2 fabrieken, 30 lijnen · tranche € {m(iy[0])} mln<br><span class="g">Besluit Raad 16 dec 2026</span></div>')
+    h.append(f'<div class="bt"><b>Volgende batches · 7 fabrieken</b>72 standaardlijnen, Q2–Q4 · € {m(iy[1])} mln<br><span class="g">◆ Poort 1 · dec 2027 · waarde · risico · gereedheid</span></div>')
+    h.append(f'<div class="bt"><b>Legacy-batch · 18 lijnen</b>geïsoleerd sinds 2027, nu migreren · € {m(iy[2])} mln<br><span class="g">◆ Poort 2 · dec 2028 · waarde · risico · gereedheid</span></div>')
     h.append('<div class="safe"><span><b>SAFe-LEVERCYCLUS</b> &nbsp; Prioriteren → PI-plan → Bouwen → Valideren → Meten → Leren → Aanpassen</span>'
              '<span>Poortuitkomst: doorgaan • aanpassen • opschalen • stoppen</span></div>')
     h.append('</div>')
@@ -139,13 +141,13 @@ def gate_diagram():
     return """
 <div class="dg gate">
   <div class="col">
-    <div class="bx"><b>Waarde</b>Finance valideert gemeten OEE, stilstand en juistheid van AI-meldingen</div>
-    <div class="bx"><b>Risico</b>CISO en OT: geen OT-incidenten door het programma; uitzonderingen binnen de risicobereidheid</div>
-    <div class="bx"><b>Gereedheid</b>Plantmanager: OT-nulmeting, OT-DMZ, opleiding, onderhoudsvensters</div>
+    <div class="bx"><b>Waarde</b>Finance valideert OEE (groepsdefinitie), juistheid van meldingen en werkorders; Sales bevestigt het verkoopbare volume</div>
+    <div class="bx"><b>Risico</b>CISO en OT: geen OT-incident door het programma; securitybasis af; herstel getest; uitzonderingen met einddatum</div>
+    <div class="bx"><b>Gereedheid</b>Plantmanager: OT-nulmeting, IDMZ, champion, opleiding, onderhoudsvensters</div>
   </div>
   <div class="ar">→</div>
   <div class="col">
-    <div class="bx adv"><b>Steering Group adviseert</b>Operations, Finance, IT, OT, Security, fabrieken; maandelijks</div>
+    <div class="bx adv"><b>Steering Group adviseert</b>Operations, Sales, Finance, IT, OT, Security, fabrieken; maandelijks</div>
     <div class="bx dec"><b>Raad van Bestuur besluit</b>over de volgende tranche</div>
     <div class="out"><div>Doorgaan</div><div>Aanpassen</div><div>Opschalen</div><div>Stoppen</div></div>
   </div>
@@ -206,3 +208,43 @@ def screenshot_pages(html_path, out_prefix, width, height, selector=".slide"):
     env = dict(os.environ)
     env["NODE_PATH"] = subprocess.run(["npm", "root", "-g"], capture_output=True, text=True).stdout.strip()
     subprocess.run(["node", "-e", js, html_path, out_prefix, str(width), str(height), selector], check=True, env=env)
+
+
+# ----------------------------- shared tables (round 2) -----------------------------
+# C8: one AI-autonomy table, identical in paper and deck (Dutch rendering of sync/02-governance-risk.md §2.8).
+AI_ROWS = [
+    ("Voorspellend onderhoud: storingsrisico per machine", "A · adviseert", "Onderhoudsplanner bevestigt of wijst af; een bevestigde melding wordt een werkorder in Maximo; de monteur voert uit in een gepland venster", "Nee: onderhoud doen altijd mensen"),
+    ("Live OEE per lijn", "A · informeert", "Ploegleider en plantmanagement handelen erop", "Nee: geen eigen actie"),
+    ("AI-kwaliteitscontrole: product afkeuren", "A · adviseert (2028)", "Operator keurt af, herstelt of geeft vrij", "Ja, op zijn vroegst in 2029: automatische afkeurpoort via de PLC, per lijn bij G2"),
+    ("AI-energieoptimalisatie: stand-by en pieken schakelen", "A · adviseert (2029)", "Ploegleider kiest de schakelmomenten", "Ja, alleen voor niet-productielasten (persluchtcompressoren, klimaat, stand-by), nooit voor procesapparatuur; per lijn bij G2"),
+    ("Onderhoudsassistent (taalmodel op handleidingen en historie)", "A · informeert", "Monteur", "Nee: nooit voor besturing"),
+    ("Nieuwe toepassingen (roadmap 2029)", "A · adviseert standaard", "Per toepassing", "Alleen via de route hieronder"),
+]
+AI_RULE = ("<b>Regel.</b> AI adviseert, een mens beslist en handelt (categorie A). Categorie B (de actie zit in de PLC en loopt automatisch) mag alleen als de actie "
+           "omkeerbaar is, binnen een veiligheidsgrens van OT/Engineering blijft, nooit aan safety-systemen (SIS) raakt en minstens drie maanden in categorie A "
+           "de afgesproken juistheid haalde. De business owner vraagt aan; OT/Engineering, de CISO en de Architecture &amp; Security Board beoordelen; de "
+           "plantmanager beslist per lijn bij G2. Plantmanager of CISO kan een toepassing altijd terugzetten naar A.")
+
+
+def ai_table(cls=""):
+    rows = "".join(f"<tr><td>{a}</td><td><b>{b}</b></td><td>{c}</td><td>{d}</td></tr>" for a, b, c, d in AI_ROWS)
+    return (f'<table class="{cls}"><tr><th>AI-actie</th><th>Categorie nu</th><th>Wie beslist en handelt</th><th>Naar B?</th></tr>{rows}</table>')
+
+
+# C16: exposure windows for risk #1 (cyber attack via the OT/IT boundary), likelihood / impact at the end of each period.
+EXPOSURE = [
+    ("Batch 1 (pilot + 2)", ["hoog / hoog", "middel / hoog", "laag / hoog", "laag / hoog", "laag / hoog"]),
+    ("Volgende batches (7)", ["hoog / hoog", "middel / hoog", "middel / hoog", "laag / hoog", "laag / hoog"]),
+    ("18 XP-lijnen", ["hoog / hoog", "middel / hoog", "middel / hoog", "middel / hoog", "laag / hoog"]),
+]
+EXPOSURE_COLS = ["dec 2026", "eind Q3 2027", "eind 2027", "eind 2028", "eind 2029"]
+
+
+def exposure_table(cls=""):
+    def c(v):
+        k = v.split(" /")[0]
+        col = {"hoog": "#fff1f1", "middel": "#fcf4d6", "laag": "#defbe6"}[k]
+        return f'<td style="background:{col}">{v}</td>'
+    head = "".join(f"<th>{x}</th>" for x in EXPOSURE_COLS)
+    rows = "".join(f"<tr><td>{n}</td>{''.join(c(v) for v in vs)}</tr>" for n, vs in EXPOSURE)
+    return f'<table class="{cls}"><tr><th>Kans / impact risico 1</th>{head}</tr>{rows}</table>'

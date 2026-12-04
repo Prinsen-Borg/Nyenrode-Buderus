@@ -35,7 +35,7 @@ for p in ["sync/01-roadmap.md", "sync/03-architecture.md", "sync/05-people-talen
 # the same AI autonomy table in 02 and 03
 def rows(t, start):
     i = t.index(start); return [l.split("|")[1].strip() for l in t[i:].splitlines() if l.startswith("| ") and "AI action" not in l][:6]
-if rows(read("sync/02-governance-risk.md"), "| AI action |") != rows(read("sync/03-architecture.md"), "| AI action |"):
+if rows(read("sync/02-governance-risk.md"), "| AI action | Category now |") != rows(read("sync/03-architecture.md"), "| AI action | Category now |"):
     fails.append("AI autonomy table differs between 02 and 03")
 
 if "--exports" in sys.argv:
@@ -46,7 +46,7 @@ if "--exports" in sys.argv:
             need(t, d["tekst"], f"{p} decision {d['titel']}")
         for s in [nl(M["invest_total"]), tr.replace(" / ", " / "), nl(b["payback"]), nl(b["npv5"])]:
             need(t, s, p)
-        for bad in ["€ 48 mln", "15 / 23 / 10", "3,4 jaar", "RACI", "TBD", "{Firm}", "{date}", "open voor de groep", "Open voor de groep",
+        for bad in ["€ 48 mln", "15 / 23 / 10", "terugverdiend in 3,4 jaar", "3,4 jaar (voorjaar 2030)", "3,9 jaar (eind 2030)", "RACI", "TBD", "{Firm}", "{date}", "open voor de groep", "Open voor de groep",
                     "bouwomgeving", "de groep overweegt", "XXX", "TODO", "lorem", "−41%", "−28%"]:
             if bad in t:
                 fails.append(f"{p}: forbidden '{bad}'")

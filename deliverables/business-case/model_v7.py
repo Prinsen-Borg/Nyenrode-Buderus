@@ -211,7 +211,7 @@ BASIS = [
     ("Brutomarge 47%", "aanname", "Afgeleid van Ariston: materiaal 45,3% + diensten 18,2% van de omzet (bron V1); te bevestigen door Finance"),
     ("Onderhoud −10% op € 40 mln", "aanname", "Benchmark −5 tot −10% onderhoudskosten (bron V4); basisbedrag eigen schatting"),
     ("Afkeur −20% op € 40 mln", "aanname", "Benchmark −10 tot −20% afkeur met AI-inspectie (bron V6); basisbedrag eigen schatting"),
-    ("Energie −8% op € 30 mln", "aanname", "Benchmark 3–10% (bron V7); basisbedrag eigen schatting"),
+    ("Energie −8% op € 30 mln", "aanname", "IEA (2025): ≈ 8% energiebesparing door AI in de lichte industrie in 2035 (bron V7); basisbedrag eigen schatting"),
     ("Discontovoet 8%", "aanname", "WACC-studie KPMG (bron V10)"),
     ("Go-live-effecten 25% / 37,5% / 37,5%", "aanname", "Eigen schatting na herplanning C1: batch 1 Q3 2027, volgende batches Q2–Q4 2028, legacy Q2–Q4 2029"),
     ("Kosten segmentatie (bottom-up)", "aanname", "Eigen schatting: hardware, € 1.200 per engineeringdag, leverancier, stilstand € 0,0013 mln per lijnuur"),
