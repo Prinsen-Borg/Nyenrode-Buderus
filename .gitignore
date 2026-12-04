@@ -9,3 +9,4 @@ __pycache__/
 deliverables/presentation/.build-architectuur/
 node_modules/
 ~$*
+exports/build/
