@@ -10,17 +10,17 @@
  "oee": {
   "definition": "OEE = beschikbaarheid × prestatie × kwaliteit over de geplande productietijd; geplande stilstand valt buiten de noemer",
   "base": 0.65,
-  "target": 0.68,
-  "capacity": 0.05,
+  "target": 0.7,
+  "capacity": 0.077,
   "targets_per_phase": {
    "2027": "nulmeting in 10 fabrieken; batch 1 ≥ +1 punt",
    "2028": "batch 1 ≥ +2 punten; volgende batches ≥ +1",
-   "2029": "≥ 67% gemiddeld op live lijnen",
-   "2030": "68% op alle 120 lijnen"
+   "2029": "≥ 68% gemiddeld op live lijnen",
+   "2030": "70% op alle 120 lijnen"
   }
  },
  "levers_full": {
-  "output": 23.5,
+  "output": 43.4,
   "onderhoud": 4.0,
   "kwaliteit": 8.0,
   "energie": 2.4
@@ -31,10 +31,10 @@
   "kwaliteit": "Kwaliteitsmanager (Operations)",
   "energie": "Operations, met facilitair beheer"
  },
- "full_runrate": 37.9,
+ "full_runrate": 57.8,
  "usecase_runrate": {
-  "Voorspellend onderhoud": 16.9,
-  "Live OEE": 10.6,
+  "Voorspellend onderhoud": 27.8,
+  "Live OEE": 19.6,
   "AI-kwaliteitscontrole": 8.0,
   "AI-energieoptimalisatie": 2.4
  },
@@ -70,11 +70,11 @@
  },
  "lever_years": {
   "output": [
-   1.5,
-   11.24,
-   21.3,
-   23.5,
-   23.5
+   2.77,
+   20.76,
+   39.36,
+   43.43,
+   43.43
   ],
   "onderhoud": [
    0.26,
@@ -421,11 +421,11 @@
  ],
  "base": {
   "benefits": [
-   1.8,
-   15.4,
-   33.2,
-   37.9,
-   37.9
+   3.0,
+   24.9,
+   51.3,
+   57.8,
+   57.8
   ],
   "invest": [
    21.1,
@@ -442,121 +442,125 @@
    9.4
   ],
   "net": [
-   -24.4,
-   -16.9,
-   14.5,
-   28.5,
-   28.5
+   -23.2,
+   -7.4,
+   32.6,
+   48.4,
+   48.4
   ],
   "cum": [
-   -24.4,
-   -41.4,
-   -26.9,
-   1.6,
-   30.1
+   -23.2,
+   -30.6,
+   2.0,
+   50.4,
+   98.8
   ],
-  "payback": 3.9,
-  "npv3": -25.7,
-  "npv5": 14.7,
-  "npv7": 14.7
+  "payback": 2.9,
+  "npv3": -2.0,
+  "npv5": 66.6
  },
  "pl": [
   {
    "year": 2027,
-   "benefits": 1.8,
+   "benefits": 3.0,
    "run": -5.1,
-   "ebitda": -3.3,
+   "ebitda": -2.1,
    "depr": -4.2,
-   "ebit": -7.6
+   "ebit": -6.3
   },
   {
    "year": 2028,
-   "benefits": 15.4,
+   "benefits": 24.9,
    "run": -7.9,
-   "ebitda": 7.5,
+   "ebitda": 17.0,
    "depr": -9.1,
-   "ebit": -1.6
+   "ebit": 7.9
   },
   {
    "year": 2029,
-   "benefits": 33.2,
+   "benefits": 51.3,
    "run": -8.9,
-   "ebitda": 24.3,
+   "ebitda": 42.4,
    "depr": -11.1,
-   "ebit": 13.2
+   "ebit": 31.3
   },
   {
    "year": 2030,
-   "benefits": 37.9,
+   "benefits": 57.8,
    "run": -9.4,
-   "ebitda": 28.5,
+   "ebitda": 48.4,
    "depr": -11.1,
-   "ebit": 17.4
+   "ebit": 37.4
   },
   {
    "year": 2031,
-   "benefits": 37.9,
+   "benefits": 57.8,
    "run": -9.4,
-   "ebitda": 28.5,
+   "ebitda": 48.4,
    "depr": -11.1,
-   "ebit": 17.4
+   "ebit": 37.4
   }
  ],
  "sensitivity": {
   "basis": {
-   "payback": 3.9,
-   "npv5": 14.7,
-   "npv7": 49.3
+   "payback": 2.9,
+   "npv5": 66.6,
+   "npv7": 125.4
   },
   "verkoopbaar_25": {
-   "payback": 5.6,
-   "npv5": -15.9,
-   "npv7": 4.4
+   "payback": 4.5,
+   "npv5": 0.6,
+   "npv7": 28.6
   },
   "verkoopbaar_0": {
    "payback": null,
    "npv5": -46.5,
    "npv7": -40.4
   },
-  "oee_2pt": {
-   "payback": 4.9,
-   "npv5": -5.7,
-   "npv7": 19.4
+  "oee_3pt": {
+   "payback": 3.7,
+   "npv5": 21.3,
+   "npv7": 58.9
+  },
+  "voorzichtig": {
+   "payback": 3.9,
+   "npv5": 14.7,
+   "npv7": 49.3
   },
   "vertraging_1jr": {
-   "payback": 5.1,
-   "npv5": -12.7,
-   "npv7": 21.9
+   "payback": 4.1,
+   "npv5": 22.8,
+   "npv7": 81.6
   },
   "kosten_plus_25": {
-   "payback": 4.8,
-   "npv5": -5.3,
-   "npv7": 26.4
+   "payback": 3.4,
+   "npv5": 46.6,
+   "npv7": 102.5
   }
  },
- "npv7": 49.3,
+ "npv7": 125.4,
  "downside": {
-  "payback": 8.0,
-  "npv5": -45.1,
-  "npv7": -26.4,
+  "payback": 6.4,
+  "npv5": -33.8,
+  "npv7": -7.4,
   "cum": [
    -30.1,
-   -63.1,
-   -73.7,
-   -61.4,
-   -46.0,
-   -30.7,
-   -15.3,
-   0.0
+   -62.6,
+   -70.2,
+   -52.2,
+   -30.5,
+   -8.8,
+   12.9,
+   34.6
   ],
   "desc": "25% verkoopbaar, uitrol 1 jaar later, kosten +15%"
  },
  "stop_gate1": {
   "spent_tranche1": 21.1,
-  "cash_2027": -24.4,
-  "exposure": 24.4,
+  "cash_2027": -23.2,
+  "exposure": 23.2,
   "exposure_downside": 30.1,
-  "batch1_runrate": 7.0,
+  "batch1_runrate": 12.1,
   "security_baseline": 7.6,
   "note": "Bij stop na poort 1 is de blootstelling tranche 1 plus runkosten 2027 min de baten van 2027; batch 1 blijft draaien en de securitybasis in alle tien fabrieken blijft staan."
  },
@@ -578,7 +582,7 @@
     "Juistheid van onderhoudsmeldingen ≥ 70% over ≥ 3 maanden (batch 1)",
     "≥ 60% van de bevestigde meldingen wordt een werkorder in Maximo",
     "OEE batch-1-lijnen ≥ +1 punt t.o.v. nulmeting",
-    "Sales bevestigt het volumeplan 2028 met ≥ 40% verkoopbaar deel; Finance valideert"
+    "Sales bevestigt het volumeplan 2028 met ≥ 50% verkoopbaar deel; Finance valideert"
    ],
    "risico": [
     "Geen OT-incident veroorzaakt door het programma, aangetoond met OT-monitoring in alle 10 fabrieken",
@@ -654,14 +658,14 @@
    "Eigen schatting; plausibel naast Ariston (€ 2,7 mld) en BDR Thermea (€ 1,9 mld) (bron V1, V2)"
   ],
   [
-   "OEE 65% → 68% (groepsdefinitie)",
+   "OEE 65% → 70% (groepsdefinitie)",
    "aanname",
-   "Benchmark 60–67% typisch, leveranciersdata (bron V8); +3 punten eigen schatting"
+   "Benchmark 60–67% typisch, leveranciersdata (bron V8); +5 punten eigen schatting, verhoogd op verzoek van de groep (was +3); 70% ligt boven de typische benchmark"
   ],
   [
-   "Verkoopbaar deel 50%",
+   "Verkoopbaar deel 60%",
    "aanname",
-   "Eigen schatting; Sales is eigenaar en valideert vóór poort 1"
+   "Eigen schatting, verhoogd op verzoek van de groep (was 50%); Sales is eigenaar en valideert vóór poort 1"
   ],
   [
    "Brutomarge 47%",

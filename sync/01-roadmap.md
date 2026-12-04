@@ -49,7 +49,7 @@ In all 10 plants, budgeted in tranche 1:
 | ◆ Poort 2 | waarde • risico • gereedheid | **December 2028** | releases tranche 3 | end 2028 |
 | Legacy-batch | 18 legacy lines, isolated since 2027: migration and read-only coupling via gateways | Q2–Q4 2029 | 37,5% in 2029 | 2029, 50% |
 
-**Batch 1 explicitly.** Scope stays pilot + 2 plants and 30 lines. Go-live moves from mid-2027 to Q3 2027, because Q1–Q2 go into the baseline, the platform choice (Q1) and the starter platform. This also answers the round-1 finding that four months from vendor choice to production was unrealistic. Use-case benefits shift later: 2027 benefits fall from € 3,5 to € 1,8 mln, 2028 from € 18,6 to € 15,4 mln. The full run-rate (€ 37,9 mln per year) is still reached in 2030.
+**Batch 1 explicitly.** Scope stays pilot + 2 plants and 30 lines. Go-live moves from mid-2027 to Q3 2027, because Q1–Q2 go into the baseline, the platform choice (Q1) and the starter platform. This also answers the round-1 finding that four months from vendor choice to production was unrealistic. Use-case benefits shift later: with unchanged assumptions 2027 benefits fall from € 3,5 to € 1,8 mln and 2028 from € 18,6 to € 15,4 mln. With the benefit assumptions raised in round 2b (OEE +5 points, 60% sellable) the model gives € 3,0 / 24,9 mln; the full run-rate (€ 57,8 mln per year) is reached in 2030.
 
 **Poort 1 evidence.** With go-live in Q3, poort 1 rests on three to five months of batch-1 data. The gate therefore uses leading indicators (alert precision, work-order uptake, OEE baseline in all plants) plus the security baseline as exit criteria, not realised annual benefits. Alternative: move poort 1 to Q1 2028 (OI-16 stays open with this choice).
 
@@ -78,7 +78,7 @@ January: Steering Group installed (with Sales); the board sets the OT risk appet
 
 ### R2.8 Round-1 wording fixes still apply
 
-The five cell fixes and the subtitle from round 1 (OI-01, OI-02) remain. New subtitle: **"Van één pilot naar 120 gekoppelde lijnen: eerst een veilige basis in alle fabrieken, dan drie batches achter poorten; OEE van 65% naar 68% en € 37,9 mln baten per jaar vanaf 2030."**
+The five cell fixes and the subtitle from round 1 (OI-01, OI-02) remain. New subtitle: **"Van één pilot naar 120 gekoppelde lijnen: eerst een veilige basis in alle fabrieken, dan drie batches achter poorten; OEE van 65% naar 70% en € 57,8 mln baten per jaar vanaf 2030."** (figures after round 2b)
 
 ---
 

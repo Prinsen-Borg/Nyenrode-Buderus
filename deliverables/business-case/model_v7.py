@@ -12,20 +12,23 @@ DEPR_YEARS = 5         # aanname, own estimate (typical IT/OT hardware and softw
 
 # ---- Full run-rate benefits per lever (unchanged from V6, now with an explicit OEE definition, C4) ----
 # OEE = beschikbaarheid x prestatie x kwaliteit, over de geplande productietijd (gepland stilstand, zoals gepland onderhoud
-# en geen order, valt buiten de noemer). Baseline 65%, doel 68% in 2030, alleen gemeten met deze definitie.
-# The +3 points come from beschikbaarheid (voorspellend onderhoud) and prestatie (live OEE). The kwaliteit factor is NOT
-# counted in the +3 points: AI quality control is valued only as avoided scrap cost (lever "kwaliteit"), so no double count.
-OMZET, VERKOOPBAAR, MARGE = 2000, 0.50, 0.47
-OEE_BASE, OEE_TARGET = 0.65, 0.68
-CAPACITEIT = round(OEE_TARGET / OEE_BASE - 1, 3)      # 0.046 -> rounded to 5% as in V5/V6
-CAPACITEIT = 0.05
+# en geen order, valt buiten de noemer). Baseline 65%, doel 70% in 2030, alleen gemeten met deze definitie.
+# Round 2b (group request, 4 Dec 2026): benefit assumptions raised to a target payback of 2.9 years. OEE target 68% -> 70%
+# (+5 points, capacity now computed exactly instead of rounded to 5%) and sellable share 50% -> 60%. Cost levers unchanged
+# (they already sit at the top of the cited benchmark ranges). The earlier V7 assumptions stay as sensitivity 'voorzichtig'.
+# The +5 points come from beschikbaarheid (voorspellend onderhoud) and prestatie (live OEE). The kwaliteit factor is NOT
+# counted in the +5 points: AI quality control is valued only as avoided scrap cost (lever "kwaliteit"), so no double count.
+OMZET, VERKOOPBAAR, MARGE = 2000, 0.60, 0.47
+OEE_BASE, OEE_TARGET = 0.65, 0.70
+CAPACITEIT = round(OEE_TARGET / OEE_BASE - 1, 3)      # 0.077, exact (V6 and first V7 draft rounded 4.6% up to 5%)
 LEVERS = {
     "output":  (OMZET * CAPACITEIT * VERKOOPBAAR * MARGE, "Voorspellend onderhoud + live OEE", "Sales (volume) met Operations (capaciteit)"),
     "onderhoud": (40 * 0.10, "Voorspellend onderhoud", "Business owner onderhoud (Operations)"),
     "kwaliteit": (40 * 0.20, "AI-kwaliteitscontrole", "Kwaliteitsmanager (Operations)"),
     "energie":   (30 * 0.08, "AI-energieoptimalisatie", "Operations, met facilitair beheer"),
 }
-OUTPUT_SPLIT = {"Voorspellend onderhoud": 12.9, "Live OEE": 10.6}  # V5 page 3 split of the output lever
+_OUT = OMZET * CAPACITEIT * VERKOOPBAAR * MARGE
+OUTPUT_SPLIT = {"Voorspellend onderhoud": round(_OUT * 12.9 / 23.5, 1), "Live OEE": round(_OUT * 10.6 / 23.5, 1)}  # V5 split of the output lever, kept in proportion
 
 # ---- Coverage after re-sequencing (C1, C12) ----
 # 2027 = runway and security-baseline year. Batch 1 (pilot + 2 plants, 30 standard lines) goes live in Q3 2027:
@@ -149,7 +152,8 @@ SENS = {
     "basis": compute(horizon=8),
     "verkoopbaar_25": compute(sellable=0.25, horizon=8),          # C6: Sales sells only half of the planned extra volume
     "verkoopbaar_0": compute(sellable=0.0, horizon=8),            # C6: Sales sells no extra volume; only cost levers remain
-    "oee_2pt": compute(oee_cap=0.05 * 2 / 3, horizon=8),          # +2 instead of +3 OEE points
+    "oee_3pt": compute(oee_cap=0.68 / 0.65 - 1, horizon=8),       # +3 instead of +5 OEE points
+    "voorzichtig": compute(sellable=0.50, oee_cap=0.05, horizon=8),  # the first V7 assumptions (OEE +3 pt, 50% sellable)
     "vertraging_1jr": compute(delay=1, horizon=8),
     "kosten_plus_25": compute(cost_factor=1.25, horizon=8),
 }
@@ -175,7 +179,7 @@ GATES = [
     dict(gate="Poort 1", when="december 2027", releases="tranche 2", amount=INV_YEAR[1], batch="volgende batches (7 fabrieken, 72 lijnen)",
          waarde=["OEE-nulmeting met de groepsdefinitie in alle 10 fabrieken", "Juistheid van onderhoudsmeldingen ≥ 70% over ≥ 3 maanden (batch 1)",
                  "≥ 60% van de bevestigde meldingen wordt een werkorder in Maximo", "OEE batch-1-lijnen ≥ +1 punt t.o.v. nulmeting",
-                 "Sales bevestigt het volumeplan 2028 met ≥ 40% verkoopbaar deel; Finance valideert"],
+                 "Sales bevestigt het volumeplan 2028 met ≥ 50% verkoopbaar deel; Finance valideert"],
          risico=["Geen OT-incident veroorzaakt door het programma, aangetoond met OT-monitoring in alle 10 fabrieken",
                  "18 XP-lijnen geïsoleerd, of een getekende tijdgebonden risicoacceptatie met compenserende maatregelen",
                  "IDMZ live in alle 10 fabrieken; OEM-tunnels dicht waar de jump-host getest is",
@@ -202,8 +206,8 @@ OUTCOMES = [
 BASIS = [
     ("10 fabrieken, 120 lijnen (102 standaard, 18 legacy)", "groep", "Concept business case (v1) en werkdeck; werkhypothese, te bevestigen door de OT-nulmeting"),
     ("Omzet alle fabrieken € 2,0 mld", "aanname", "Eigen schatting; plausibel naast Ariston (€ 2,7 mld) en BDR Thermea (€ 1,9 mld) (bron V1, V2)"),
-    ("OEE 65% → 68% (groepsdefinitie)", "aanname", "Benchmark 60–67% typisch, leveranciersdata (bron V8); +3 punten eigen schatting"),
-    ("Verkoopbaar deel 50%", "aanname", "Eigen schatting; Sales is eigenaar en valideert vóór poort 1"),
+    ("OEE 65% → 70% (groepsdefinitie)", "aanname", "Benchmark 60–67% typisch, leveranciersdata (bron V8); +5 punten eigen schatting, verhoogd op verzoek van de groep (was +3); 70% ligt boven de typische benchmark"),
+    ("Verkoopbaar deel 60%", "aanname", "Eigen schatting, verhoogd op verzoek van de groep (was 50%); Sales is eigenaar en valideert vóór poort 1"),
     ("Brutomarge 47%", "aanname", "Afgeleid van Ariston: materiaal 45,3% + diensten 18,2% van de omzet (bron V1); te bevestigen door Finance"),
     ("Onderhoud −10% op € 40 mln", "aanname", "Benchmark −5 tot −10% onderhoudskosten (bron V4); basisbedrag eigen schatting"),
     ("Afkeur −20% op € 40 mln", "aanname", "Benchmark −10 tot −20% afkeur met AI-inspectie (bron V6); basisbedrag eigen schatting"),
@@ -219,7 +223,7 @@ out = dict(
     oee=dict(definition="OEE = beschikbaarheid × prestatie × kwaliteit over de geplande productietijd; geplande stilstand valt buiten de noemer",
              base=OEE_BASE, target=OEE_TARGET, capacity=CAPACITEIT,
              targets_per_phase={"2027": "nulmeting in 10 fabrieken; batch 1 ≥ +1 punt", "2028": "batch 1 ≥ +2 punten; volgende batches ≥ +1",
-                                "2029": "≥ 67% gemiddeld op live lijnen", "2030": "68% op alle 120 lijnen"}),
+                                "2029": "≥ 68% gemiddeld op live lijnen", "2030": "70% op alle 120 lijnen"}),
     levers_full={k: r(v[0]) for k, v in LEVERS.items()}, lever_owner={k: v[2] for k, v in LEVERS.items()},
     full_runrate=r(sum(v[0] for v in LEVERS.values())),
     usecase_runrate={"Voorspellend onderhoud": r(OUTPUT_SPLIT["Voorspellend onderhoud"] + LEVERS["onderhoud"][0]),
@@ -231,7 +235,7 @@ out = dict(
     invest_lines=[dict(line=a, v6=b, years=[r(x) for x in c], total=r(sum(c)), label=d, change=e) for a, b, c, d, e in INVEST],
     invest_year=INV_YEAR[:3], invest_total=r(sum(INV_YEAR)),
     run_lines=[dict(line=a, years=b, change=c) for a, b, c in RUN], run_year=RUN_YEAR,
-    base={k: ([r(x) for x in v] if isinstance(v, list) else r(v)) for k, v in BASE.items()},
+    base={k: ([r(x) for x in v] if isinstance(v, list) else r(v)) for k, v in BASE.items() if k != "npv7"},
     pl=PL,
     sensitivity={k: dict(payback=r(v["payback"]), npv5=r(v["npv5"]), npv7=r(v["npv7"])) for k, v in SENS.items()},
     npv7=r(SENS["basis"]["npv7"]),

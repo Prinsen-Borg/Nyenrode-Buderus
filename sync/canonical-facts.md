@@ -52,7 +52,7 @@ Model figures come from `deliverables/business-case/model_v7.py` → `sync/model
 | Bodies | Raad van Bestuur · Digital Operations Steering Group · Architecture & Security Board · ART "Digital Operations" | group input |
 | Steering Group members | Operations, **Sales**, Finance, CIO/Group IT, OT/Engineering, CISO/privacy, business owners, fabrieken | group input + C6 |
 | Steering Group chair | Voorstel: COO, CIO vicevoorzitter; definitief bij instelling in januari | group input |
-| Sales | Eigenaar van het extra volume (sellable share of the output lever, € 23,5 mln of € 37,9 mln); bevestigt vóór elke poort | C6 |
+| Sales | Eigenaar van het extra volume (sellable share of the output lever, € 43,4 mln of € 57,8 mln); bevestigt vóór elke poort | C6 |
 | Board's own role | Sets OT risk appetite; releases tranches; accountable for NIS2 measures (Art. 20); joins the tabletop | C15 |
 | Plant manager | Own go/no-go; can pause at once; decides category-B AI per line at G2; time-limited risk acceptance (max. 6 months) for a deferred baseline step | group input + C8, C16 |
 | CISO | Can block above appetite; owns incident process and NIS2 reporting | group input + C7, C15 |
@@ -87,22 +87,22 @@ Model figures come from `deliverables/business-case/model_v7.py` → `sync/model
 | Investment | **€ 55,3 mln** | BC V7 |
 | Tranches | **€ 21,1 mln** (batch 1 + securitybasis, besluit 16 dec 2026) · **€ 24,4 mln** (volgende batches, poort 1) · **€ 9,8 mln** (legacy, poort 2) | BC V7 |
 | Run costs | € 5,1 / 7,9 / 8,9 mln (2027–2029); € 9,4 mln per jaar vanaf 2030 | BC V7 |
-| Benefits at full roll-out | € 37,9 mln per jaar, vanaf 2030 | BC V7 (assumptions) |
-| Benefits 2027 / 2028 / 2029 | € 1,8 / 15,4 / 33,2 mln | BC V7 |
-| Per use case at full roll-out | Voorspellend onderhoud € 16,9 · Live OEE € 10,6 · AI-kwaliteitscontrole € 8,0 · AI-energieoptimalisatie € 2,4 mln | BC V7 |
-| Net cash flow 2027–2031 | −24,4 / −16,9 / +14,5 / +28,5 / +28,5 | BC V7 |
-| Deepest cumulative position | € −41,4 mln (2028) | BC V7 |
-| Payback | **3,9 jaar (eind 2030)** | BC V7 |
-| NPV (8%) | € −25,7 mln over 3 jaar; **€ 14,7 mln over 5 jaar**; € 49,3 mln over 7 jaar | BC V7 |
-| EBITDA effect | −3,3 / 7,5 / 24,3 / 28,5 / 28,5 | BC V7 |
-| Sensitivities (payback / NPV5) | 25% verkoopbaar 5,6 jr / −15,9 · 0% verkoopbaar > 8 jr / −46,5 · OEE +2 pt 4,9 jr / −5,7 · 1 jaar later 5,1 jr / −12,7 · kosten +25% 4,8 jr / −5,3 | BC V7 |
-| Downside | 25% verkoopbaar, 1 jaar later, kosten +15%: 8,0 jaar, NPV5 € −45,1 mln | BC V7 |
-| Stop after poort 1 | € 24,4 mln blootstelling (neerwaarts € 30,1 mln); batch 1 levert ≈ € 7,0 mln per jaar; € 7,6 mln securitybasis blijft | BC V7 |
+| Benefits at full roll-out | € 57,8 mln per jaar, vanaf 2030 (raised in round 2b at the group's request; first V7 draft € 37,9 mln) | BC V7 (assumptions) |
+| Benefits 2027 / 2028 / 2029 | € 3,0 / 24,9 / 51,3 mln | BC V7 |
+| Per use case at full roll-out | Voorspellend onderhoud € 27,8 · Live OEE € 19,6 · AI-kwaliteitscontrole € 8,0 · AI-energieoptimalisatie € 2,4 mln | BC V7 |
+| Net cash flow 2027–2031 | −23,2 / −7,4 / +32,6 / +48,4 / +48,4 | BC V7 |
+| Deepest cumulative position | € −30,6 mln (2028) | BC V7 |
+| Payback | **2,9 jaar (eind 2029)**; first V7 draft with the earlier assumptions: 3,9 jaar (sensitivity "voorzichtig") | BC V7 |
+| NPV (8%) | € −2,0 mln over 3 jaar; **€ 66,6 mln over 5 jaar**; € 125,4 mln over 7 jaar | BC V7 |
+| EBITDA effect | −2,1 / 17,0 / 42,4 / 48,4 / 48,4 | BC V7 |
+| Sensitivities (payback / NPV5) | voorzichtig (OEE +3 pt, 50% verkoopbaar) 3,9 jr / 14,7 · 25% verkoopbaar 4,5 jr / 0,6 · 0% verkoopbaar > 8 jr / −46,5 · OEE +3 i.p.v. +5 pt 3,7 jr / 21,3 · 1 jaar later 4,1 jr / 22,8 · kosten +25% 3,4 jr / 46,6 | BC V7 |
+| Downside | 25% verkoopbaar, 1 jaar later, kosten +15%: 6,4 jaar, NPV5 € −33,8 mln | BC V7 |
+| Stop after poort 1 | € 23,2 mln blootstelling (neerwaarts € 30,1 mln); batch 1 levert ≈ € 12,1 mln per jaar; € 7,6 mln securitybasis blijft | BC V7 |
 | Segmentation (bottom-up) | € 8,7 mln: IDMZ € 0,25 mln × 10, € 0,045 mln × 102 lines, edge € 0,10 mln × 10, jump host € 0,6 mln; XP isolation € 0,05 mln × 18 = € 0,9 mln | BC V7, C14 (assumption, own estimate) |
 | Incident illustration | 10 days standstill in one plant ≈ € 3,8 mln contribution | own estimate |
-| OEE | **OEE = beschikbaarheid × prestatie × kwaliteit over de geplande productietijd; geplande stilstand valt buiten de noemer.** Baseline 65%, doel 68% in 2030 (+5% capaciteit, afgerond van 4,6%). The +3 points come from beschikbaarheid and prestatie; kwaliteit is valued only as scrap cost | C4; assumption (bron V8) |
-| OEE targets per phase | 2027: nulmeting in 10 fabrieken, batch 1 ≥ +1 punt · 2028: batch 1 ≥ +2, volgende batches ≥ +1 · 2029: ≥ 67% op live lijnen · 2030: 68% op alle 120 lijnen | C4, C5 |
-| Sellable share / margin | 50% (owner Sales) / 47% | assumption, own estimate / derived from bron V1 |
+| OEE | **OEE = beschikbaarheid × prestatie × kwaliteit over de geplande productietijd; geplande stilstand valt buiten de noemer.** Baseline 65%, doel 70% in 2030 (+5 punten = +7,7% capaciteit, exact; raised from 68% in round 2b, above the typical 60–67% benchmark). The +5 points come from beschikbaarheid and prestatie; kwaliteit is valued only as scrap cost | C4; assumption (bron V8) |
+| OEE targets per phase | 2027: nulmeting in 10 fabrieken, batch 1 ≥ +1 punt · 2028: batch 1 ≥ +2, volgende batches ≥ +1 · 2029: ≥ 68% op live lijnen · 2030: 70% op alle 120 lijnen | C4, C5 |
+| Sellable share / margin | 60% (owner Sales; raised from 50% in round 2b) / 47% | assumption, own estimate / derived from bron V1 |
 
 ## 6. People (step 5)
 

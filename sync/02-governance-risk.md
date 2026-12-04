@@ -35,7 +35,7 @@ In prose (the paper has no RACI after C3): the board funds and owns the risk app
 
 | Lever (full run-rate, € mln/yr) | Owner | Validates | Critical dependency |
 |---|---|---|---|
-| Extra sellable output, 23,5 | **Sales** (volume and revenue), with Operations (capacity) | Finance | **Sales must be able to sell the extra volume.** Extra capacity and availability only pay back if the volume is sold. At 25% sellable the payback goes from 3,9 to 5,6 years; at 0% the investment does not pay back (model V7) |
+| Extra sellable output, 43,4 | **Sales** (volume and revenue), with Operations (capacity) | Finance | **Sales must be able to sell the extra volume.** Extra capacity and availability only pay back if the volume is sold. At 25% instead of 60% sellable the payback goes from 2,9 to 4,5 years; at 0% the investment does not pay back (model V7) |
 | Maintenance cost, 4,0 | Business owner maintenance (Operations) | Finance | Maximo link and work-order uptake |
 | Scrap cost, 8,0 | Quality manager (Operations) | Finance | AI precision, operator acceptance |
 | Energy cost, 2,4 | Operations with facility management | Finance | Sub-metering (2028) |
@@ -110,7 +110,7 @@ Generated from `model_v7.py` (`GATES`, `OUTCOMES`); the targets are group propos
 
 | | Poort 1 · December 2027 · releases tranche 2 (€ 24,4 mln) | Poort 2 · December 2028 · releases tranche 3 (€ 9,8 mln) |
 |---|---|---|
-| **Waarde** (Finance validates, Sales confirms volume) | OEE baseline with the group definition in all 10 plants · alert precision ≥ 70% over ≥ 3 months (batch 1) · ≥ 60% of confirmed alerts become a Maximo work order · OEE batch-1 lines ≥ +1 point · Sales confirms the 2028 volume plan with ≥ 40% sellable | OEE batch-1 lines ≥ +2 points, batch-2 lines ≥ +1 · realised 2028 benefits ≥ 80% of plan · AI quality alerts ≥ 90% correct · Sales confirms the 2029 volume plan |
+| **Waarde** (Finance validates, Sales confirms volume) | OEE baseline with the group definition in all 10 plants · alert precision ≥ 70% over ≥ 3 months (batch 1) · ≥ 60% of confirmed alerts become a Maximo work order · OEE batch-1 lines ≥ +1 point · Sales confirms the 2028 volume plan with ≥ 50% sellable | OEE batch-1 lines ≥ +2 points, batch-2 lines ≥ +1 · realised 2028 benefits ≥ 80% of plan · AI quality alerts ≥ 90% correct · Sales confirms the 2029 volume plan |
 | **Risico** (CISO and OT assess) | No OT incident caused by the programme, shown by OT monitoring in all 10 plants · 18 XP lines isolated or a signed time-limited risk acceptance · IDMZ live in all 10 plants; OEM tunnels closed where the jump host is tested · PLC restore tested on ≥ 95% of batch-1 lines within RTO; tabletop held · open exceptions within appetite with end dates; NIS2 improvement plan adopted | No programme-caused OT incident · IEC 62443 target security level (SL-T) met in the zones of all live plants; pen test per plant · OEM tunnels closed in all plants · restore tested on all live lines · legacy migration design approved |
 | **Gereedheid** (plant manager) | Per next plant: OT baseline, IDMZ accepted by the A&SB, champion appointed · maintenance windows planned; Maximo link available · ≥ 80% of batch-1 crews trained · go/no-go of each plant manager | Gateway design per legacy line tested · legacy crews trained · go/no-go per legacy line |
 | **Who decides** | Steering Group advises; **board decides the tranche**; plant manager go/no-go per plant; CISO can block | same |

@@ -36,11 +36,12 @@ Run `python3 tools/checks/check_round2.py`: **OK, all checks passed** (canonical
 | OI-R2-03 | Delivery capacity in 2027 (IDMZ ×10, 18 XP cells, monitoring at once) is the main execution risk of C1 | should fix |
 | OI-R2-04 | NIS2 scope is an assumption ("important entity"); boilers alone (NACE C25.21) fall outside Annex II; legal scope check needed | should fix |
 | OI-R2-05 | C6 reading: Sales owns the growth-related benefits (output lever), not the whole business case. Confirm | cosmetic |
-| OI-R2-06 | +3 OEE points = +4,6% capacity, rounded to 5% since V5 (≈ € 1,9 mln/yr of the output lever). Keep the rounding or use 4,6% | should fix |
+| OI-R2-06 | +3 OEE points = +4,6% capacity, rounded to 5% since V5. **Closed in round 2b:** V7 computes the capacity exactly (70/65 = +7,7%) | closed |
 | OI-R2-07 | Pilot plant has no Maximo in the as-is; onboard it in 2027 or keep a manual work request | cosmetic |
 | OI-R2-08 | COBIT names: 15 confirmed verbatim in reproductions, the rest are the standard titles; check against the course material | cosmetic |
 | OI-R2-09 | Decision 3 is now € 55,3 mln (replaces OI-03's € 48 mln question) | **blocks** |
 | OI-R2-10 | Segmentation and baseline costs are own estimates; no public benchmark found | should fix |
+| OI-R2-11 | Round 2b (group decision, 4 Dec 2026): benefit assumptions raised to reach a 2,9-year payback. OEE target 70% (+5 points) lies above the typical 60–67% benchmark; 60% sellable is an own estimate. Payback 3,9 → 2,9 jaar, NPV5 € 14,7 → 66,6 mln. The group must be able to defend both numbers to the CFO; the earlier assumptions stay visible as sensitivity "voorzichtig" | **high** |
 
 ---
 
