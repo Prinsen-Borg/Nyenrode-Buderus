@@ -47,16 +47,17 @@ Scores in the architecture deck: 10 / 10 / 19 of 21 (group assessment, aanname).
 ```mermaid
 flowchart TB
   subgraph L5["Level 5 · Extern"]
-    OEM["OEM's en servicepartners<br/>alleen via jump-host, tijdelijk"]
+    OEM["OEM's en servicepartners<br/>alleen via de centrale jump-host, tijdelijk"]
     CLOUD["Clouddiensten"]
   end
   subgraph L4["Level 4 · Groep (Group IT)"]
     PLAT["Groepsplatform data en AI<br/>ingest · lakehouse · datamodel · MLOps · cockpit"]
     ERP["ERP SAP · PLM · Maximo (werkorders) · MES-sjabloon · identity en SOC"]
     BKP["Offline back-up-kluis (groep)"]
+    JH["Centrale jump-host (redundant, groeps-DMZ) · MFA · sessie-opname"]
   end
   subgraph L35["Level 3.5 · IDMZ per fabriek (groepsstandaard, IEC 62443)"]
-    DMZ["firewallpaar · broker · historian-replica · jump-host + MFA · staging en integriteitscheck · patch- en modelrepository"]
+    DMZ["firewallpaar (toegangsfirewall, al in Q1–Q2) · broker · historian-replica · staging en integriteitscheck · patch- en modelrepository"]
   end
   subgraph L3["Level 3 · Fabriek (lokaal beheer)"]
     MES["Lokale MES-instantie"]
@@ -81,7 +82,7 @@ flowchart TB
   MES --> ZA
 ```
 
-Data goes up through the IDMZ. Models and patches go down only through the control chain in §3.9: the edge pulls a signed, tested version from the repository in the IDMZ; nothing is pushed from the cloud. Advice goes to people in the cockpit; a confirmed alert becomes a Maximo work order at L4 (an IT-side link, no OT path needed). Automatic action through the PLC only for category B use cases (§3.8). Offline backups are kept per plant and in a group vault (§3.10).
+Data goes up through the IDMZ. Models and patches go down only through the control chain in §3.9: the edge pulls a signed, tested version from the repository in the IDMZ; nothing is pushed from the cloud. Advice goes to people in the cockpit; a confirmed alert becomes a Maximo work order at L4 (an IT-side link, no OT path needed). Automatic action only for category B use cases (§3.8): a fixed PLC function with hard limits; the AI sends one release signal over one dedicated write conduit per line (edge → cell firewall → PLC, allow-list of a few tags, rate limit, double-signed models); the PLC falls back to its local setting on a lost or out-of-bounds signal. This is the only write path from the edge into control. Remote access goes through the central jump host in the group DMZ and the access firewall of the plant (R2.6 of 01). Offline backups are kept per plant and in a group vault (§3.10).
 
 ## 3.3 Group standard versus plant-specific (R13)
 
@@ -105,8 +106,8 @@ In SAFe the architectural runway is the set of enablers that must exist before f
 
 | Period | Runway, track 02 (architecture & data) | Runway, track 03 (IT/OT & security) | Features live (track 01) | Enablers are for |
 |---|---|---|---|---|
-| **H1 2027** · baseline | Platform choice (Q1); starter platform (ingest, lakehouse, data model v1 with the OEE definition, MLOps with signing); minimal Maximo link for batch-1 plants | **Security baseline in all 10 plants**: OT baseline, passive monitoring, XP cell isolation, redundant jump host tested with suppliers, offline backups; IDMZ in the 3 batch-1 plants | (pilot line keeps running as is) | Batch 1 |
-| **H2 2027** · batch 1 live (Q3) | MES template design; Maximo link design for the 7 plants; segmentation design for 72 lines | **IDMZ in the 7 batch-2 plants** (paid from tranche 1); tunnels closed after the jump-host test; tabletop | Voorspellend onderhoud, live OEE on 30 lines | Volgende batches |
+| **H1 2027** · baseline | Platform choice (Q1); starter platform (ingest, lakehouse, data model v1 with the OEE definition, MLOps with signing); minimal Maximo link for batch-1 plants | **Security baseline in all 10 plants**: OT baseline, passive monitoring, XP cell isolation, central redundant jump host (Q1) and an access firewall in all 10 plants (Q1–Q2; for batch 2 the firewall pair of the later IDMZ), tested with suppliers, tunnels closed Q2–Q3; offline backups; IDMZ in the 3 batch-1 plants | (pilot line keeps running as is) | Batch 1 |
+| **H2 2027** · batch 1 live (Q3) | MES template design; Maximo link design for the 7 plants; segmentation design for 72 lines | **Rest of the IDMZ in the 7 batch-2 plants** (broker, historian replica, staging; paid from tranche 1); tabletop | Voorspellend onderhoud, live OEE on 30 lines | Volgende batches |
 | ◆ Poort 1 · Dec 2027 | Evidence: OEE baseline in 10 plants; model precision | Evidence: baseline exit criteria (§2.7 of 02) | | Tranche 2 |
 | **2028** · volgende batches live (Q2–Q4) | Standard building blocks; MES template and ERP ↔ MES ↔ Maximo integration per plant before its go-live; vision edge; sub-metering; legacy gateway design | Per-line segmentation just before each line connects; OT change procedure; NIS2 measures; legacy zone design | AI quality control; PdM + OEE on 102 lines | Legacy batch, energy |
 | ◆ Poort 2 · Dec 2028 | Legacy migration design ready | Approved by the A&SB; SL-T met in live zones | | Tranche 3 |
@@ -161,14 +162,16 @@ Round 1 text "het advies komt binnen als werkorder in Maximo" skipped step 4 and
 
 Identical to `02-governance-risk.md` §2.8 (one table, used in paper, deck and architecture).
 
-**Principle.** AI advises and a person decides and acts (category A), unless an action is moved to category B on purpose. Category B (integrated in the PLC, runs automatically) only when the action is reversible, stays inside a safety envelope set by OT/Engineering, never touches safety systems (SIS), and has proven itself in category A for at least three months with the agreed precision. Category B always falls under OT change control with the chain in §3.9. The business owner requests, OT/Engineering, the CISO and the A&SB assess, the plant manager decides per line at G2; the plant manager or the CISO can move it back at any time.
+**Principle.** AI advises and a person decides and acts (category A), unless an action is moved to category B on purpose. In category B the AI never writes into the PLC itself. OT/Engineering builds the action into the PLC as a fixed function with hard limits; the AI only sends one release signal (for example "reject" or "switch off") over one dedicated write conduit per line: from the edge through the cell firewall to that PLC, with an allow-list of at most a few tags, a rate limit, and models signed twice (platform and OT). The PLC checks every signal against its limits. On a lost signal, a value outside the limits or an alarm it ignores the signal and runs on its local setting (fail-safe). Category B is allowed only when the action is reversible, never touches safety systems (SIS), and has proven itself in category A for at least three months with the agreed precision. It always falls under OT change control with the chain in row 14 / §3.9.
+
+**Who moves a use case, and where.** The business owner requests. Three binding approvals are needed, each of which can refuse: the safety officer (safety), the OT change board (change) and the CISO (security), as in decision 4. Then the **plant manager decides per line at G2** of that use case (G2 = the line is ready and the use case goes into production there; G0 selection, G1 design and investment, G3 value proof). Recorded in the central register. The plant manager or the CISO can move a use case back to category A at any time; the PLC function is then switched off.
 
 | AI action | Category now | Who decides and acts | Can move to B? |
 |---|---|---|---|
 | Voorspellend onderhoud: failure risk per machine | **A · advises** | Maintenance planner confirms or rejects; a confirmed alert becomes a Maximo work order; the technician executes in a planned window | No: maintenance work is always done by people |
 | Live OEE per line | **A · informs** | Shift lead and plant management act on it | No: no action of its own |
 | AI-kwaliteitscontrole: reject a product | **A · advises** (2028) | Operator rejects, repairs or releases | **Yes**, from 2029 at the earliest: automatic reject gate via the PLC, per line at G2 |
-| AI-energieoptimalisatie: switch standby and peaks | **A · advises** (2029) | Shift lead decides switching moments | **Yes**, only for non-production loads (compressors, HVAC, standby) and never for process equipment; per line at G2 |
+| AI-energieoptimalisatie: switch standby and peaks | **A · advises** (2029) | Shift lead decides switching moments | **Yes**, only for climate, lighting and standby of non-production equipment; compressed air is a production utility and stays A; per line at G2 |
 | Maintenance assistant (language model on manuals and history) | **A · informs** | Technician | No: never for control |
 | New use cases (roadmap 2029) | **A · advises** by default | per use case | only through the route above |
 

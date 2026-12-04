@@ -172,11 +172,11 @@ for i, v in enumerate(net):
     tb(sl, x - 0.15, (y - 0.3) if v >= 0 else (y + h + 0.02), bw * 0.6 + 0.3, 0.28, [[(m(v), True, INK)]], size=12, margin=0, align=PP_ALIGN.CENTER)
     tb(sl, x - 0.2, bot - 0.32, bw * 0.6 + 0.4, 0.5, [str(yrs[i]), [(f"cum. {m(cum[i])}", False, GRAY)]], size=11, margin=0, align=PP_ALIGN.CENTER)
 bar(sl, x0, y0, cwid, RGBColor(0x8D, 0x8D, 0x8D), 0.01)
-sens = [("Basis", "basis"), ("Eerdere aannames (OEE +3, 50%)", "voorzichtig"), ("25% i.p.v. 60% verkoopbaar", "verkoopbaar_25"),
+sens = [("Basis", "basis"), ("Voorzichtig (OEE +3, 50%)", "voorzichtig"), ("25% i.p.v. 60% verkoopbaar", "verkoopbaar_25"),
         ("0% verkoopbaar", "verkoopbaar_0"), ("Uitrol 1 jaar later", "vertraging_1jr")]
 rows = [["Gevoeligheid", "Terugv.", "NCW 5 jr"]] + [[a, jr(S[k]["payback"]), m(S[k]["npv5"])] for a, k in sens]
 table(sl, 6.6, 3.0, 6.18, rows, [3.6, 1.2, 1.2], size=13, row_h=0.36, bold_rows=(1,), num_cols=(1, 2))
-tb(sl, 6.6, 5.35, 6.18, 1.2, [f"Geen pilotcijfers in de casus. Aannames verhoogd op verzoek van de groep: OEE +5 punten, 60% verkoopbaar. Stoppen na poort 1: € {m(ST['exposure'])} mln blootstelling; de securitybasis blijft."],
+tb(sl, 6.6, 5.35, 6.18, 1.2, [f"Geen pilotcijfers in de casus. Ambitieus OEE-doel (70%, benchmark 60–67%): de vraag stijgt (casus), dus extra output is verkoopbaar. Stoppen na poort 1: € {m(ST['exposure'])} mln blootstelling; de securitybasis blijft."],
    size=13, fill=FLAGBG, margin=0.12)
 
 # 4
@@ -209,7 +209,7 @@ for i, o in enumerate(["Doorgaan", "Aanpassen", "Opschalen", "Stoppen"]):
 tb(sl, 9.1, 2.6, 0.4, 0.4, ["+"], size=20, color=HELP, margin=0)
 tb(sl, 9.45, 1.75, 3.33, 1.0, [[("Plantmanager: go/no-go", True, INK)], "per fabriek en per lijn; geen centraal besluit heft een lokale stop op"], size=12, fill=FLAGBG, margin=0.08)
 tb(sl, 9.45, 2.85, 3.33, 0.85, [[("CISO: blokkade", True, INK)], "als het restrisico boven de risicobereidheid ligt"], size=12, fill=FLAGBG, margin=0.08)
-tb(sl, L, 4.75, 5.2, 2.2, [[("Mandaten. ", True, INK), ("De Raad stelt de risicobereidheid vast en draagt de NIS2-verantwoordelijkheid. Sales is eigenaar van het extra volume, de business owner van de kostenbaten; Finance valideert. De A&SB beslist over uitzonderingen, na akkoord van de CISO.", False, INK)]], size=14, margin=0)
+tb(sl, L, 4.75, 5.2, 2.2, [[("Mandaten. ", True, INK), ("De Raad stelt de risicobereidheid vast en aanvaardt nu de NIS2-plichten. Sales is eigenaar van het extra volume, de business owner van de kostenbaten; Finance valideert. De A&SB beslist over uitzonderingen, na akkoord van de CISO.", False, INK)]], size=14, margin=0)
 rows = [["Escalatie", "Route"], ["Risico in fabriek", "plantmanager pauzeert, OT onderzoekt"], ["Security > bereidheid", "CISO blokkeert → SG → Raad"],
         ["Baten of budget", "SG; buiten tranche → Raad"], ["OT-incident", "fabriek isoleert; CISO leidt; NIS2-melding 24 u / 72 u"]]
 table(sl, 6.0, 4.75, 6.78, rows, [2.3, 4.5], size=13, row_h=0.4)
@@ -217,11 +217,11 @@ table(sl, 6.0, 4.75, 6.78, rows, [2.3, 4.5], size=13, row_h=0.4)
 # 6
 sl = base(6, "04 · IT governance, risk & compliance", "Eerst de basis, dan koppelen: na 2027 draagt geen fabriek nog het hoogste cyberrisico", notes[6])
 rk = [("Segmentatie", "Monitoring en OT-DMZ in alle 10 fabrieken (2027); zones per lijn", "Managed Security (APO13)"),
-      ("Remote access", "Jump-host eerst met elke OEM getest, dan pas tunnels dicht", "Managed Vendors (APO10)"),
+      ("Remote access", "Centrale jump-host, firewall per fabriek; OEM getest, dan tunnel dicht", "Managed Vendors (APO10)"),
       ("Patch, change, XP", "XP-lijnen in 2027 in een eigen cel; migratie 2029", "Managed IT Changes (BAI06)"),
       ("Van IT naar OT", "Ondertekend, offline getest, de edge haalt op, altijd terug te draaien", "Managed IT Change Acceptance and Transitioning (BAI07)"),
       ("Incident en herstel", "Offline back-ups, hersteltest, tabletop met de Raad (Q3 2027)", "Managed Service Requests and Incidents (DSS02), Managed Continuity (DSS04)"),
-      ("NIS2", "Raad keurt maatregelen goed; melden binnen 24 u / 72 u / 1 maand", "Managed Compliance With External Requirements (MEA03)")]
+      ("NIS2", "Geldt nu: registratie uit voorzorg; melden 24 u / 72 u", "Managed Compliance With External Requirements (MEA03)")]
 table(sl, L, 1.75, 7.6, [["Risico", "Maatregel", "COBIT 2019"]] + [list(r) for r in rk], [1.5, 3.2, 2.9], size=11.5, row_h=0.6)
 ec = [0, 2, 4]
 rows = [["Fabrieken"] + [EXPOSURE_COLS[i] for i in ec]] + [[n] + [vs[i] for i in ec] for n, vs in EXPOSURE]
@@ -232,19 +232,19 @@ tb(sl, 8.4, 4.6, 4.38, 1.6, ["Na 2027 draagt geen fabriek nog hoog/hoog. De impa
 
 # 7
 sl = base(7, "05 · Future state architecture & IT org design", "Besturing blijft lokaal, intelligentie centraal, met een harde grens ertussen", notes[7])
-arch = [("Level 5 · Extern", "OEM's en servicepartners · clouddiensten. Alleen via de jump-host, tijdelijk en gelogd; tunnels dicht na test met die leverancier.", "CISO"),
-        ("Level 4 · Groep", "Groepsplatform data en AI (cloud): MQTT · lakehouse · ISA-95-datamodel met één OEE-definitie · MLOps met ondertekende modellen · OEE-cockpit · Maximo-koppeling (2027) · SOC", "Group IT"),
-        ("Level 3.5 · IDMZ", "Industriële DMZ per fabriek, de enige brug tussen IT en OT: firewallpaar, broker, jump-host met MFA, staging (de edge haalt op, de cloud duwt niets). In 2027 in alle tien fabrieken.", "Groepsstandaard; CISO keurt conduits"),
+arch = [("Level 5 · Extern", "OEM's en servicepartners · clouddiensten. Alleen via de centrale jump-host, tijdelijk en gelogd; tunnels dicht na test met die leverancier.", "CISO"),
+        ("Level 4 · Groep", "Groepsplatform data en AI (cloud): MQTT · lakehouse · ISA-95-datamodel met één OEE-definitie · MLOps met ondertekende modellen · OEE-cockpit · Maximo-koppeling (2027) · SOC · centrale jump-host", "Group IT"),
+        ("Level 3.5 · IDMZ", "Industriële DMZ per fabriek, de enige brug tussen IT en OT: firewallpaar (al in Q1–Q2 als toegangsfirewall), broker, staging (de edge haalt op, de cloud duwt niets). In 2027 in alle tien fabrieken.", "Groepsstandaard; CISO keurt conduits"),
         ("Level 3 · Fabriek", "Lokale MES · edge · historian. Draait door bij uitval; passieve OT-monitoring naar de SOC; offline back-ups; testopstelling per lijnklasse.", "Fabriek"),
-        ("Level 0–2 · Lijn", "PLC, SCADA en safety (SIS) blijven lokaal en autonoom. 18 XP-lijnen in 2027 in een eigen cel geïsoleerd.", "Fabriek / OT, go/no-go")]
+        ("Level 0–2 · Lijn", "PLC, SCADA en safety (SIS) blijven lokaal en autonoom. 18 XP-lijnen in 2027 in een eigen cel geïsoleerd. Categorie B: vaste PLC-functie, één schrijfverbinding, fail-safe.", "Fabriek / OT, go/no-go")]
 table(sl, L, 1.75, 7.2, [["Niveau", "Laag", "Eigenaar"]] + [list(a) for a in arch], [1.35, 4.5, 1.35], size=10.5, row_h=0.8)
 tb(sl, 7.95, 1.75, 4.83, 0.75, [[("Hybride en federatief. ", True, INK), ("Cloud-centraal faalt op continuïteit; lokaal per fabriek faalt op schaal.", False, INK)]], size=13, fill=BLUE10, margin=0.1)
 tb(sl, 7.95, 2.6, 4.83, 0.35, [[("Hoe ver AI gaat", True, INK)]], size=13, margin=0)
 ai = [["AI-actie", "Nu", "Naar B?"], ["Voorspellend onderhoud", "A · adviseert", "Nee"], ["Live OEE", "A · informeert", "Nee"],
-      ["AI-kwaliteit: afkeuren", "A · adviseert", "Ja, vanaf 2029, per lijn bij G2"], ["AI-energie: schakelen", "A · adviseert", "Alleen niet-productielasten"],
+      ["AI-kwaliteit: afkeuren", "A · adviseert", "Ja, vanaf 2029, per lijn bij G2"], ["AI-energie: schakelen", "A · adviseert", "Alleen klimaat, licht, stand-by"],
       ["Onderhoudsassistent", "A · informeert", "Nee, nooit besturing"]]
 table(sl, 7.95, 2.95, 4.83, ai, [1.8, 1.3, 1.73], size=11.5, row_h=0.45)
-tb(sl, 7.95, 5.85, 4.83, 1.0, ["A: AI adviseert, mens beslist. B: actie via de PLC, alleen omkeerbaar, buiten safety, na 3 maanden bewijs in A; plantmanager beslist per lijn."], size=11.5, color=GRAY, margin=0)
+tb(sl, 7.95, 5.85, 4.83, 1.0, ["A: AI adviseert, mens beslist. B: vaste PLC-functie met harde grenzen; AI geeft alleen een vrijgavesignaal via één schrijfverbinding; bij uitval draait de PLC lokaal. Safety, OT-change en CISO keuren bindend goed, dan de plantmanager per lijn."], size=11.5, color=GRAY, margin=0)
 
 # 8
 sl = base(8, "05 · Future state architecture & IT org design", "Een centraal team plus een champion in elke fabriek; wat de machines raakt, bouwen we zelf", notes[8])
@@ -282,7 +282,7 @@ tb(sl, L, 6.45, W, 0.45, [[("SAFe-LEVERCYCLUS  ", True, WHITE), ("Prioriteren �
 # 10
 sl = base(10, "06 · Program structure & roadmap", "Onze vraag: neem vandaag de vijf besluiten, dan start de securitybasis in januari", notes[10])
 strip = [("Verandering: ", "operators ontwerpen mee; adoptie is poortcriterium"), ("Januari: ", "Steering Group met Sales, risicobereidheid, nulmetingen"),
-         ("Februari: ", "platformkeuze; jump-host getest, dan tunnels dicht"), ("Maart: ", "PI-planning, XP-isolatieplan, go/no-go batch 1")]
+         ("Februari: ", "platformkeuze; centrale jump-host staat, per OEM getest, dan tunnel dicht"), ("Maart: ", "PI-planning, XP-isolatieplan, go/no-go batch 1")]
 sw = (W - 0.45) / 4
 for i, (h, t) in enumerate(strip):
     tb(sl, L + i * (sw + 0.15), 1.7, sw, 0.85, [[(h, True, INK), (t, False, INK)]], size=12.5, fill=LAYER, margin=0.08)

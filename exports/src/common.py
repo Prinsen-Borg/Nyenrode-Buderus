@@ -80,20 +80,20 @@ def arch_diagram():
     return """
 <div class="dg arch">
   <div class="lv"><b>Level 5</b>Extern</div>
-  <div class="ly"><div class="t">OEM's en servicepartners · clouddiensten</div><div class="d">Leveranciers alleen via de jump-host, tijdelijk en gelogd. Tunnels gaan pas dicht als de jump-host met die leverancier getest is.</div></div>
+  <div class="ly"><div class="t">OEM's en servicepartners · clouddiensten</div><div class="d">Leveranciers alleen via de centrale jump-host, tijdelijk en gelogd. Tunnels gaan pas dicht als de jump-host met die leverancier getest is.</div></div>
   <div class="own"><b>CISO</b>toegang en contracten</div>
   <div class="lv"><b>Level 4</b>Groep</div>
   <div class="ly grp"><div class="t">Groepsplatform voor data en AI (cloud)</div>
-    <div class="chips"><span class="chip">ingest MQTT</span><span class="chip">lakehouse en tijdreeksen</span><span class="chip">ISA-95-datamodel, één OEE-definitie</span><span class="chip">MLOps: modellen ondertekend</span><span class="chip">OEE-cockpit</span><span class="chip">Maximo-koppeling (2027) · ERP · MES-sjabloon</span><span class="chip">SOC</span></div></div>
+    <div class="chips"><span class="chip">ingest MQTT</span><span class="chip">lakehouse en tijdreeksen</span><span class="chip">ISA-95-datamodel, één OEE-definitie</span><span class="chip">MLOps: modellen ondertekend</span><span class="chip">OEE-cockpit</span><span class="chip">Maximo-koppeling (2027) · ERP · MES-sjabloon</span><span class="chip">SOC</span><span class="chip">jump-host</span></div></div>
   <div class="own"><b>Group IT</b>bouwt en beheert platform en standaarden</div>
   <div class="lv"><b>Level 3.5</b>IDMZ</div>
-  <div class="ly dmz"><div class="t">Industriële DMZ per fabriek: de enige brug tussen IT en OT</div><div class="d">Firewallpaar, broker, historian-replica, jump-host met MFA, staging voor modellen en patches (de edge haalt op, de cloud duwt niets). Zones en conduits volgens IEC 62443. In 2027 in alle tien fabrieken.</div></div>
+  <div class="ly dmz"><div class="t">Industriële DMZ per fabriek: de enige brug tussen IT en OT</div><div class="d">Firewallpaar (vanaf Q2 toegangsfirewall), broker, historian-replica, staging voor modellen en patches (de edge haalt op, de cloud duwt niets). Zones en conduits volgens IEC 62443. In 2027 in alle tien fabrieken.</div></div>
   <div class="own"><b>Groepsstandaard</b>CISO keurt elke conduit</div>
   <div class="lv"><b>Level 3</b>Fabriek</div>
   <div class="ly plant"><div class="t">Lokale MES-instantie · edge-cluster · lokale historian</div><div class="d">Draait door als de verbinding wegvalt; de edge buffert data. Passieve OT-monitoring naar de SOC; offline back-ups van PLC- en SCADA-configuraties; testopstelling per lijnklasse.</div></div>
   <div class="own"><b>Fabriek</b>beheert binnen de standaard</div>
   <div class="lv"><b>Level 0–2</b>Lijn</div>
-  <div class="ly line"><div class="t">PLC, SCADA en safety (SIS) blijven lokaal en autonoom</div><div class="d">Zones per processtap. De 18 XP-lijnen in 2027 in een eigen cel geïsoleerd. AI adviseert; automatisch handelen via de PLC alleen na aparte goedkeuring (tabel AI-autonomie).</div></div>
+  <div class="ly line"><div class="t">PLC, SCADA en safety (SIS) blijven lokaal en autonoom</div><div class="d">Zones per processtap; de 18 XP-lijnen in 2027 in een eigen cel. AI adviseert; categorie B: vaste PLC-functie, fail-safe.</div></div>
   <div class="own"><b>Fabriek / OT</b>go/no-go plantmanager</div>
 </div>"""
 
@@ -216,14 +216,16 @@ AI_ROWS = [
     ("Voorspellend onderhoud: storingsrisico per machine", "A · adviseert", "Onderhoudsplanner bevestigt of wijst af; een bevestigde melding wordt een werkorder in Maximo; de monteur voert uit in een gepland venster", "Nee: onderhoud doen altijd mensen"),
     ("Live OEE per lijn", "A · informeert", "Ploegleider en plantmanagement handelen erop", "Nee: geen eigen actie"),
     ("AI-kwaliteitscontrole: product afkeuren", "A · adviseert (2028)", "Operator keurt af, herstelt of geeft vrij", "Ja, op zijn vroegst in 2029: automatische afkeurpoort via de PLC, per lijn bij G2"),
-    ("AI-energieoptimalisatie: stand-by en pieken schakelen", "A · adviseert (2029)", "Ploegleider kiest de schakelmomenten", "Ja, alleen voor niet-productielasten (persluchtcompressoren, klimaat, stand-by), nooit voor procesapparatuur; per lijn bij G2"),
+    ("AI-energieoptimalisatie: stand-by en pieken schakelen", "A · adviseert (2029)", "Ploegleider kiest de schakelmomenten", "Ja, alleen voor klimaat, verlichting en stand-by van niet-productie-apparatuur; perslucht is productie en blijft A; per lijn bij G2"),
     ("Onderhoudsassistent (taalmodel op handleidingen en historie)", "A · informeert", "Monteur", "Nee: nooit voor besturing"),
     ("Nieuwe toepassingen (roadmap 2029)", "A · adviseert standaard", "Per toepassing", "Alleen via de route hieronder"),
 ]
-AI_RULE = ("<b>Regel.</b> AI adviseert, een mens beslist en handelt (categorie A). Categorie B (de actie zit in de PLC en loopt automatisch) mag alleen als de actie "
-           "omkeerbaar is, binnen een veiligheidsgrens van OT/Engineering blijft, nooit aan safety-systemen (SIS) raakt en minstens drie maanden in categorie A "
-           "de afgesproken juistheid haalde. De business owner vraagt aan; OT/Engineering, de CISO en de Architecture &amp; Security Board beoordelen; de "
-           "plantmanager beslist per lijn bij G2. Plantmanager of CISO kan een toepassing altijd terugzetten naar A.")
+AI_RULE = ("<b>Regel.</b> AI adviseert, een mens beslist en handelt (categorie A). In categorie B schrijft de AI nooit zelf in de PLC: OT/Engineering bouwt de actie "
+           "als vaste PLC-functie met harde grenzen, en de AI geeft alleen een vrijgavesignaal via één bewaakte schrijfverbinding per lijn (edge, celfirewall, "
+           "enkele vaste tags, dubbel ondertekende modellen). Bij uitval of een waarde buiten de grenzen negeert de PLC het signaal en draait op de lokale instelling. "
+           "Alleen voor omkeerbare acties, nooit aan safety-systemen (SIS), na minstens drie maanden bewijs in categorie A. De business owner vraagt aan; de "
+           "safety-officer, de OT-changeboard en de CISO keuren elk bindend goed (besluit 4); daarna beslist de plantmanager per lijn bij G2, de poort waarop "
+           "een toepassing op die lijn in productie gaat. Plantmanager of CISO kan altijd terug naar A; de PLC-functie gaat dan uit.")
 
 
 def ai_table(cls=""):

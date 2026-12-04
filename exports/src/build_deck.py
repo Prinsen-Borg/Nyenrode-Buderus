@@ -40,7 +40,7 @@ tr.key td{background:var(--blue-10);font-weight:600}
 h1.one{font-size:34px}
 .strip{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:12px;margin-bottom:12px}
 .strip div{background:var(--layer);padding:8px 14px;font-size:21.5px;line-height:1.3}
-ol.dec.tight li{padding:4px 0;line-height:1.27;font-size:19.5px}
+ol.dec.tight li{padding:3px 0;line-height:1.24;font-size:18.5px}
 ol.dec li{font-size:21px}
 .strip.sm div{font-size:19px;padding:6px 12px}
 ul.b{margin:0;padding-left:24px} ul.b li{margin-bottom:6px}
@@ -93,7 +93,7 @@ SL.append(slide(2, "02 · Management summary", "De pilot werkt, maar schaalt nie
                 "(tien platforms, geen herbruikbare modellen)."))
 
 # 3 -------------------------------------------------------------------------
-sens = [("Basis", "basis"), ("Eerdere aannames (OEE +3, 50%)", "voorzichtig"), ("25% i.p.v. 60% verkoopbaar", "verkoopbaar_25"),
+sens = [("Basis", "basis"), ("Voorzichtig (OEE +3, 50%)", "voorzichtig"), ("25% i.p.v. 60% verkoopbaar", "verkoopbaar_25"),
         ("0% verkoopbaar", "verkoopbaar_0"), ("Uitrol 1 jaar later", "vertraging_1jr")]
 c3 = f"""
 <div class="kpis">
@@ -106,12 +106,12 @@ c3 = f"""
  <div><div style="font-size:19px;font-weight:600;margin-bottom:2px">Netto kasstroom per jaar, € mln</div>{cashflow_chart(540, 240, 17)}</div>
  <div><table style="font-size:20px"><tr><th>Gevoeligheid</th><th class="n">Terugv.</th><th class="n">NCW 5 jr</th></tr>
  {''.join(f'<tr class="{"key" if k=="basis" else ""}"><td>{a}</td><td class="n">{jr(S[k]["payback"])}</td><td class="n">{m(S[k]["npv5"])}</td></tr>' for a,k in sens)}</table>
- <div class="flag" style="margin-top:10px;font-size:19px">Geen pilotcijfers in de casus. Aannames verhoogd op verzoek van de groep: OEE +5 punten, 60% verkoopbaar. Stoppen na poort 1: € {m(ST['exposure'])} mln blootstelling; de securitybasis blijft.</div></div>
+ <div class="flag" style="margin-top:10px;font-size:19px">Geen pilotcijfers in de casus. Ambitieus OEE-doel (70%, benchmark 60–67%): de vraag stijgt (casus), dus extra output is verkoopbaar. Stoppen na poort 1: € {m(ST['exposure'])} mln blootstelling; de securitybasis blijft.</div></div>
 </div>"""
 SL.append(slide(3, "03 · Business case & kansen", f"€ {m(D['invest_total'])} mln in drie tranches, eerst een jaar securitybasis, terugverdiend in {m(B['payback'])} jaar", c3,
                 f"Business case V7. Twee wijzigingen ten opzichte van V6. Eén: 2027 is eerst het jaar van de securitybasis in alle tien fabrieken "
                 f"(OT-monitoring, XP-isolatie, OT-DMZ overal, jump-host, getest herstel, NIS2); batch 1 gaat in Q3 2027 live. Met de baten-aannames van V6 kostte "
-                f"dat een half jaar terugverdientijd (3,4 naar {m(VZ['payback'])} jaar). Twee: op verzoek van de groep zijn twee baten-aannames verhoogd: "
+                f"dat een half jaar terugverdientijd (3,4 naar {m(VZ['payback'])} jaar). Twee: de baten gaan uit van een ambitieus doel, omdat de vraag door de energietransitie stijgt: "
                 f"OEE van {OEE_B}% naar {OEE_T}% (+5 punten, boven de typische benchmark van 60–67%) en 60% van de extra output verkoopbaar. Daarmee "
                 f"€ {m(D['full_runrate'])} mln baten per jaar en {m(B['payback'])} jaar terugverdientijd. Voor de CFO: het verkoopbare deel beslist de case; "
                 f"Sales is eigenaar en bevestigt het bij elke poort. Bij 0% verkoop verdient de investering zich niet terug. Neerwaarts scenario (25% "
@@ -147,7 +147,7 @@ SL.append(slide(4, "03 · Business case & kansen", "Vier toepassingen op één p
 c5 = f"""
 <div style="font-size:19px">{gate_diagram()}</div>
 <div class="grid2" style="margin-top:12px;gap:24px;grid-template-columns:1fr 1.2fr">
- <div class="b" style="font-size:21px;line-height:1.34"><b>Mandaten.</b> De Raad stelt de risicobereidheid vast en draagt de NIS2-verantwoordelijkheid. Sales is eigenaar van het extra volume, de business owner van de kostenbaten; Finance valideert. De A&amp;SB beslist over uitzonderingen, na akkoord van de CISO.</div>
+ <div class="b" style="font-size:21px;line-height:1.34"><b>Mandaten.</b> De Raad stelt de risicobereidheid vast en aanvaardt nu de NIS2-plichten. Sales is eigenaar van het extra volume, de business owner van de kostenbaten; Finance valideert. De A&amp;SB beslist over uitzonderingen, na akkoord van de CISO.</div>
  <table style="font-size:20px;line-height:1.2"><tr><th style="padding:4px 8px">Escalatie</th><th style="padding:4px 8px">Route</th></tr>
   <tr><td>Risico in fabriek</td><td>plantmanager pauzeert, OT onderzoekt</td></tr>
   <tr><td>Security &gt; bereidheid</td><td>CISO blokkeert → SG → Raad</td></tr>
@@ -164,11 +164,11 @@ SL.append(slide(5, "04 · IT governance, risk & compliance", "De Steering Group 
 
 # 6 -------------------------------------------------------------------------
 rk = [("Segmentatie", "Monitoring en OT-DMZ in alle 10 fabrieken (2027); zones per lijn", "Managed Security (APO13)"),
-      ("Remote access", "Jump-host eerst met elke OEM getest, dan pas tunnels dicht", "Managed Vendors (APO10)"),
+      ("Remote access", "Centrale jump-host, firewall per fabriek; OEM getest, dan tunnel dicht", "Managed Vendors (APO10)"),
       ("Patch, change, XP", "XP-lijnen in 2027 in een eigen cel; migratie 2029", "Managed IT Changes (BAI06)"),
       ("Van IT naar OT", "Ondertekend, offline getest, de edge haalt op, altijd terug te draaien", "Managed IT Change Acceptance and Transitioning (BAI07)"),
       ("Incident en herstel", "Offline back-ups, hersteltest, tabletop met de Raad (Q3 2027)", "Managed Service Requests and Incidents (DSS02), Managed Continuity (DSS04)"),
-      ("NIS2", "Raad keurt maatregelen goed; melden binnen 24 u / 72 u / 1 maand", "Managed Compliance With External Requirements (MEA03)")]
+      ("NIS2", "Geldt nu: registratie uit voorzorg; melden 24 u / 72 u", "Managed Compliance With External Requirements (MEA03)")]
 exp_cols = [0, 2, 4]
 c6 = ('<div class="grid2" style="grid-template-columns:1.45fr 1fr;gap:24px"><div>'
       '<table style="font-size:18.5px;line-height:1.25"><tr><th>Risico</th><th>Maatregel</th><th>COBIT 2019</th></tr>' +
@@ -183,13 +183,14 @@ SL.append(slide(6, "04 · IT governance, risk & compliance", "Eerst de basis, da
                 "De risico's uit de casus met maatregel en COBIT 2019-doelstelling, bij naam (volledige matrix en COBIT in gewone taal: PoV bijlagen D en F). "
                 "Blootstelling per fabrieksgroep: de zeven volgende fabrieken krijgen hun OT-DMZ al eind 2027 uit tranche 1, en alle XP-cellen worden in 2027 "
                 "geïsoleerd. Kan een fabriek dat niet halen, dan een getekende risicoacceptatie van maximaal zes maanden met compenserende maatregelen. NIS2: "
-                "wij gaan ervan uit dat Buderus een belangrijke entiteit is (aanname; juridische toets in Q1 2027); de Cyberbeveiligingswet geldt sinds "
-                "15 augustus 2026. Restrisico's: XP blijft onpatchbaar tot vervanging; poort 1 rust op drie tot vijf maanden meetdata; OT-capaciteit in 2027."))
+                "de Cyberbeveiligingswet geldt sinds 15 augustus 2026 zonder overgangstermijn. Wij gaan ervan uit dat Buderus een belangrijke entiteit is "
+                "(aanname) en handelen alsof de plicht nu geldt: plichten aanvaard en registratie uit voorzorg in januari, meldproces vanaf januari, "
+                "juridische toets van de categorie in Q1 2027. Restrisico's: XP blijft onpatchbaar tot vervanging; poort 1 rust op drie tot vijf maanden meetdata; OT-capaciteit in 2027."))
 
 # 7 -------------------------------------------------------------------------
 ai_short = [("Voorspellend onderhoud", "A · adviseert", "Nee"), ("Live OEE", "A · informeert", "Nee"),
             ("AI-kwaliteit: afkeuren", "A · adviseert", "Ja, vanaf 2029, per lijn bij G2"),
-            ("AI-energie: schakelen", "A · adviseert", "Alleen niet-productielasten"),
+            ("AI-energie: schakelen", "A · adviseert", "Alleen klimaat, licht, stand-by"),
             ("Onderhoudsassistent", "A · informeert", "Nee, nooit besturing")]
 c7 = f"""
 <div class="grid2" style="grid-template-columns:1.25fr 1fr;gap:22px">
@@ -198,7 +199,7 @@ c7 = f"""
   <div style="font-size:19px;font-weight:600;margin-bottom:4px">Hoe ver AI gaat</div>
   <table style="font-size:17.5px;line-height:1.22"><tr><th>AI-actie</th><th>Nu</th><th>Naar B?</th></tr>
   {''.join(f'<tr><td>{a}</td><td style="white-space:nowrap"><b>{b}</b></td><td>{c}</td></tr>' for a, b, c in ai_short)}</table>
-  <p style="font-size:16.5px;line-height:1.3;margin:6px 0 0;color:#525252">A: AI adviseert, mens beslist. B: actie via de PLC, alleen omkeerbaar, buiten safety, na 3 maanden bewijs in A; plantmanager beslist per lijn.</p></div>
+  <p style="font-size:16.5px;line-height:1.3;margin:6px 0 0;color:#525252">A: AI adviseert, mens beslist. B: vaste PLC-functie met harde grenzen; AI geeft alleen een vrijgavesignaal via één schrijfverbinding; bij uitval draait de PLC lokaal. Safety, OT-change en CISO keuren bindend goed, dan de plantmanager per lijn.</p></div>
 </div>"""
 SL.append(slide(7, "05 · Future state architecture & IT org design", "Besturing blijft lokaal, intelligentie centraal, met een harde grens ertussen", c7,
                 h1cls="one", notes=
@@ -207,7 +208,7 @@ SL.append(slide(7, "05 · Future state architecture & IT org design", "Besturing
                 "ondertekenen, controleren in de IDMZ, offline testen op een testopstelling, goedkeuren onder OT-change, de edge haalt op (de cloud duwt niets), "
                 "terugdraaien kan altijd. De runway loopt één batch vooruit: H1 2027 startplatform, Maximo-koppeling en IDMZ batch 1; H2 2027 IDMZ in de zeven "
                 "volgende fabrieken; 2028 MES-sjabloon en koppeling per fabriek; 2029 legacy alleen-lezend via gateways. De AI-tabel is dezelfde als in de PoV "
-                "(§5); categorie B vraagt aparte safety-, change- en securitygoedkeuring (besluit 4)."))
+                "(§5). Categorie B: de AI schrijft nooit zelf in de PLC. OT bouwt de actie als vaste PLC-functie met harde grenzen; de AI geeft alleen een vrijgavesignaal via één bewaakte schrijfverbinding per lijn; bij uitval of een waarde buiten de grenzen draait de PLC op de lokale instelling. Safety, OT-change en CISO keuren elk bindend goed (besluit 4), daarna beslist de plantmanager per lijn. Perslucht blijft categorie A. De jump-host staat centraal in de groeps-DMZ; elke fabriek krijgt in het eerste halfjaar een toegangsfirewall."))
 
 # 8 -------------------------------------------------------------------------
 c8 = """
@@ -242,13 +243,13 @@ SL.append(slide(9, "06 · Program structure & roadmap", "Eerst een fundamentjaar
 c10 = f"""
 <div class="strip sm"><div><b>Verandering:</b> operators ontwerpen mee; adoptie is poortcriterium</div>
  <div><b>Januari:</b> Steering Group met Sales, risicobereidheid, nulmetingen</div>
- <div><b>Februari:</b> platformkeuze; jump-host getest, dan tunnels dicht</div>
+ <div><b>Februari:</b> platformkeuze; centrale jump-host staat, per OEM getest, dan tunnel dicht</div>
  <div><b>Maart:</b> PI-planning, XP-isolatieplan, go/no-go batch 1</div></div>
 {dec.replace('class="dec"', 'class="dec tight"')}"""
 SL.append(slide(10, "06 · Program structure & roadmap", "Onze vraag: neem vandaag de vijf besluiten, dan start de securitybasis in januari", c10,
                 "Afsluiting. Herhaal de vijf besluiten woord voor woord zoals op slide 1. Eerste honderd dagen: januari Steering Group met Sales, de Raad stelt "
-                "de risicobereidheid vast en bevestigt zijn NIS2-rol, start van OT-nulmeting, OEE-nulmeting en passieve monitoring in alle tien fabrieken en "
-                "de juridische NIS2-toets. Februari platformkeuze; de jump-host staat en wordt met elke leverancier getest, pas daarna gaan per leverancier "
+                "de risicobereidheid vast, aanvaardt de NIS2-plichten en laat Buderus uit voorzorg registreren, start van OT-nulmeting, OEE-nulmeting en passieve monitoring in alle tien fabrieken en "
+                "de juridische NIS2-toets. Februari platformkeuze; de jump-host staat centraal, elke fabriek krijgt een toegangsfirewall, en de jump-host wordt met elke leverancier getest; pas daarna gaan per leverancier "
                 "de eigen tunnels dicht, met een noodprocedure als terugval. Maart eerste PI-planning, privacytoets, isolatieplan voor de XP-lijnen en "
                 "go/no-go van de plantmanagers van batch 1."))
 

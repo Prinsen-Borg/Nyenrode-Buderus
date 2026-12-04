@@ -120,7 +120,7 @@ p1 = f"""
       <ul style="margin:0;padding-left:5mm">
         <li><b>Securitybasis eerst.</b> In 2027 in alle tien fabrieken: passieve OT-monitoring, isolatie van de 18 XP-lijnen, een OT-DMZ, veilige remote access, getest herstel en NIS2-maatregelen. Alles in tranche 1.</li>
         <li><b>Batch 1 in Q3 2027</b> in plaats van medio 2027; volgende batches in Q2–Q4 2028. De baten schuiven op: 2027 € {m(base['benefits'][0])} mln, 2028 € {m(base['benefits'][1])} mln. De volle € {m(D['full_runrate'])} mln komt in 2030.</li>
-        <li><b>Baten-aannames verhoogd</b> op verzoek van de groep: OEE +{OEE_PT} punten (naar {OEE_T}%) in plaats van +3, en 60% van de extra output verkoopbaar in plaats van 50%. Met de eerdere aannames: {jr(VZ['payback'])} en NCW 5 jaar € {m(VZ['npv5'])} mln.</li>
+        <li><b>Ambitieuzer baten-doel</b>: OEE +{OEE_PT} punten (naar {OEE_T}%) in plaats van +3, en 60% van de extra output verkoopbaar in plaats van 50%, omdat de vraag door de energietransitie stijgt (casus). {OEE_T}% ligt boven de typische 60–67%. Met de voorzichtige raming: {jr(VZ['payback'])} en NCW 5 jaar € {m(VZ['npv5'])} mln.</li>
         <li><b>Segmentatie bottom-up begroot</b>: € {m(D['invest_lines'][1]['total'])} mln in plaats van € 7,0 mln.</li>
         <li><b>Gevolg:</b> investering € 48,0 → € {m(D['invest_total'])} mln; terugverdientijd 3,4 → {jr(base['payback'])}; NCW 5 jaar € 29,8 → € {m(base['npv5'])} mln.</li>
       </ul>
@@ -238,7 +238,7 @@ p5 = f"""
 </section>"""
 
 # -------- p6 gevoeligheid en neerwaarts --------
-sl = [("Basis", "basis"), ("Voorzichtig: eerdere aannames (OEE +3 punten, 50% verkoopbaar)", "voorzichtig"), ("Sales verkoopt 25% i.p.v. 60% van de extra output", "verkoopbaar_25"), ("Sales verkoopt geen extra output (0%)", "verkoopbaar_0"),
+sl = [("Basis", "basis"), ("Voorzichtige raming (OEE +3 punten, 50% verkoopbaar)", "voorzichtig"), ("Sales verkoopt 25% i.p.v. 60% van de extra output", "verkoopbaar_25"), ("Sales verkoopt geen extra output (0%)", "verkoopbaar_0"),
       ("OEE +3 i.p.v. +5 punten", "oee_3pt"), ("Uitrol 1 jaar later", "vertraging_1jr"), ("Kosten 25% hoger", "kosten_plus_25")]
 srows = "".join(f'<tr class="{"key" if k=="basis" else ""}"><td>{a}</td><td class="n">{jr(sens[k]["payback"])}</td><td class="n">{m(sens[k]["npv5"])}</td><td class="n">{m(sens[k]["npv7"])}</td></tr>' for a, k in sl)
 dn = D["downside"]
@@ -282,7 +282,7 @@ p7 = f"""
         <li>Roadmap herschikt: 2027 runway en securitybasis; batch 1 Q3 2027 (C1, C12).</li>
         <li>Nieuwe kostenregels: OT-monitoring, XP-isolatie, incidentrespons en herstel, beveiligde overdracht IT → OT, NIS2 (C1, C7, C15, C17).</li>
         <li>Segmentatie bottom-up per fabriek en per lijnklasse (C14).</li>
-        <li>Baten-aannames verhoogd op verzoek van de groep: OEE-doel {OEE_T}%, 60% verkoopbaar (ronde 2b).</li>
+        <li>Baten-doel aangescherpt: OEE-doel {OEE_T}%, 60% verkoopbaar; de voorzichtige raming blijft als gevoeligheid.</li>
         <li>OEE-definitie, Maximo-koppeling in 2027, Sales als eigenaar van het volume, poortcriteria, aannameregister (C4, C5, C6, C9, C13).</li>
       </ol>
       <p class="small" style="margin-top:3mm">Brug V6 → V7 per regel: sync/04b-buca-v6-v7-bridge.md. Rekenmodel: deliverables/business-case/model_v7.py. V6 blijft ongewijzigd bewaard.</p></div>

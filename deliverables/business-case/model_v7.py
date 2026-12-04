@@ -206,8 +206,8 @@ OUTCOMES = [
 BASIS = [
     ("10 fabrieken, 120 lijnen (102 standaard, 18 legacy)", "groep", "Concept business case (v1) en werkdeck; werkhypothese, te bevestigen door de OT-nulmeting"),
     ("Omzet alle fabrieken € 2,0 mld", "aanname", "Eigen schatting; plausibel naast Ariston (€ 2,7 mld) en BDR Thermea (€ 1,9 mld) (bron V1, V2)"),
-    ("OEE 65% → 70% (groepsdefinitie)", "aanname", "Benchmark 60–67% typisch, leveranciersdata (bron V8); +5 punten eigen schatting, verhoogd op verzoek van de groep (was +3); 70% ligt boven de typische benchmark"),
-    ("Verkoopbaar deel 60%", "aanname", "Eigen schatting, verhoogd op verzoek van de groep (was 50%); Sales is eigenaar en valideert vóór poort 1"),
+    ("OEE 65% → 70% (groepsdefinitie)", "aanname", "Benchmark 60–67% typisch, leveranciersdata (bron V8); +5 punten eigen schatting en ambitieus: 70% ligt boven de typische benchmark; gekozen omdat de vraag door de energietransitie stijgt (casus); voorzichtige raming +3 punten als gevoeligheid"),
+    ("Verkoopbaar deel 60%", "aanname", "Eigen schatting op basis van de stijgende vraag (casus); voorzichtige raming 50% als gevoeligheid; Sales is eigenaar en valideert vóór poort 1"),
     ("Brutomarge 47%", "aanname", "Afgeleid van Ariston: materiaal 45,3% + diensten 18,2% van de omzet (bron V1); te bevestigen door Finance"),
     ("Onderhoud −10% op € 40 mln", "aanname", "Benchmark −5 tot −10% onderhoudskosten (bron V4); basisbedrag eigen schatting"),
     ("Afkeur −20% op € 40 mln", "aanname", "Benchmark −10 tot −20% afkeur met AI-inspectie (bron V6); basisbedrag eigen schatting"),

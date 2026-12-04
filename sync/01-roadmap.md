@@ -18,8 +18,8 @@ Round 2 (4 December 2026) changes the roadmap itself (C1): 2027 becomes the runw
 |---|---|---|---|---|
 | 01 | Business & toepassingen | **Pilottoepassingen** · voorspellend onderhoud • live OEE in batch 1 vanaf Q3 | **Bewezen toepassingen opschalen** · AI-kwaliteitscontrole | **AI-energieoptimalisatie** · nieuwe waardegedreven toepassingen |
 | 02 | Architectuur & data | **Startplatform en runway batch 2** · OEE-definitie • Maximo-koppeling | **Standaard platformbouwstenen** · MES- & data-integratie | **Platform optimaliseren** · legacy-integratie |
-| 03 | IT/OT & beveiliging | **Securitybasis in alle fabrieken** · OT-monitoring • XP-lijnen geïsoleerd • IDMZ overal • getest herstel | **Segmentatie per lijn** · veilige uitrol • NIS2-maatregelen | **Legacy-lijnen migreren** · continue bewaking |
-| 04 | Governance & SAFe | **Stuurgroep & agile teams** · risicobereidheid • NIS2-verantwoordelijkheid Raad | **Sturen op de uitrol** · poorten op waarde, risico en gereedheid | **Waardegedreven portfolio** · continu verbeteren |
+| 03 | IT/OT & beveiliging | **Securitybasis in alle fabrieken** · OT-monitoring • XP-lijnen geïsoleerd • IDMZ overal • getest herstel • NIS2-maatregelen | **Segmentatie per lijn** · veilige uitrol • NIS2-toetsing | **Legacy-lijnen migreren** · continue bewaking |
+| 04 | Governance & SAFe | **Stuurgroep & agile teams** · risicobereidheid • NIS2-plichten Raad en registratie | **Sturen op de uitrol** · poorten op waarde, risico en gereedheid | **Waardegedreven portfolio** · continu verbeteren |
 | 05 | Mensen & verandering | **Kennisinventarisatie & ambassadeurs** · operators ontwerpen mee • tabletop-oefening | **Training & kennisdeling** · adoptie per batch | **Vaardigheden borgen** · nieuwe werkwijze verankeren |
 
 ### R2.3 What 2027 delivers (C1, C7, C15, C16, C17)
@@ -31,10 +31,10 @@ In all 10 plants, budgeted in tranche 1:
 | OT baseline assessment (nulmeting) and asset inventory | Q1–Q2 | unchanged from round 1; feeds the OEE baseline and the hypotheses in C9 |
 | **Passive OT monitoring**: asset discovery and network visibility through SPAN/TAP ports, alerts into the SOC; no active scanning or intervention in OT | Q1–Q3 | C1; also the evidence base for "no programme-caused OT incidents" |
 | **Cell isolation of the 18 XP legacy lines**: an industrial cell firewall per line with an allow-list, in planned maintenance windows | Q2–Q3 | C1, C16; isolated now, migrated in the legacy batch (2029) |
-| Secure remote access: redundant jump-host pair, MFA, personal time-bound accounts, session logging; tested with every OEM | Q1–Q2 | C17; tunnels close only after this (see R2.6) |
+| Secure remote access: central redundant jump-host pair in the group DMZ, MFA, personal time-bound accounts, session recording; access firewall per plant (batch 2: firewall pair of the later IDMZ, placed early); tested with every OEM | Q1–Q2 | C17; tunnels close only after this (see R2.6) |
 | **IDMZ in all 10 plants** (3 batch-1 plants + 7 batch-2 plants pre-built) | Q2–Q4 | C12, C16; the IDMZs of batch 2 are runway paid from tranche 1 |
 | **OT incident response and recovery**: offline PLC/HMI/SCADA configuration backups with tested restore, RTO/RPO per line class, incident process with roles and escalation, tabletop with plant management and the board | Q1–Q3; tabletop in Q3, before poort 1 | C7 |
-| NIS2: scope assessment, registration, reporting process (24 h / 72 h / one month), board training | Q1–Q2 | C15 |
+| NIS2 (present duty: the Cbw applies since 15 Aug 2026): board accepts its duties and Buderus registers as a precaution (January); reporting process 24 h / 72 h / one month live from January; legal check of the category in Q1; Art. 21 measures in the baseline; board training | Q1–Q2 | C15, round 2c |
 | Group OEE definition and baseline in all 10 plants | Q1–Q3 | C4 |
 | Starter platform, data model v1, MLOps with signing, staging and test rig | Q1–Q3 | C17 control chain for anything that goes from IT into OT |
 | Minimal Maximo link (platform → Maximo work request, status back) for the batch-1 plants | Q2–Q3 | C13 |
@@ -64,17 +64,19 @@ In all 10 plants, budgeted in tranche 1:
 
 No batch starts on an enabler built in the same period. Per-line segmentation is done line by line just before that line connects; the plant-level enabler (IDMZ, standard, monitoring) is in place a batch earlier.
 
-### R2.6 Sequence for remote access (C17)
+### R2.6 Sequence for remote access (C17; round 2c: works before the IDMZs of batch 2 exist)
+
+The jump host does not wait for the plant IDMZs. It stands **centrally**: a redundant jump-host pair in the group DMZ of the data centre (budgeted once, € 0,6 mln in segmentation). A plant is reached from there through an **access firewall** at the plant's IT/OT boundary. For the 7 batch-2 plants this is the firewall pair of their later IDMZ, placed early in Q1–Q2 (same budget; the rest of the IDMZ follows in H2). So every plant can use the jump host from Q2 2027.
 
 1. Q1 2027: inventory all OEM tunnels during the OT baseline; review supplier contracts.
-2. Q1–Q2: redundant jump-host pair live (MFA, personal time-bound accounts, session logging).
-3. Q2: test with every supplier (at least one real support session per OEM); contracts amended.
-4. Then close tunnels per plant: batch-1 plants Q2–Q3, other plants Q4 2027 once their IDMZ is live. Until then the remaining tunnels are monitored and remote access to the isolated XP cells is off.
-5. Fallback for urgent supplier support: break-glass account on the jump host, activated by the plant's OT on-call engineer within 30 minutes; if the jump host is down, a supervised temporary connection set up and removed by the OT engineer, logged, with the CISO informed the same day.
+2. Q1: central jump-host pair live (MFA, personal time-bound accounts, session recording). Q1–Q2: access firewall in each of the 10 plants (batch 1: part of its IDMZ; batch 2: the early firewall pair).
+3. Q2: test with every supplier per plant (at least one real support session per OEM); contracts amended.
+4. Then close the tunnels of that supplier in that plant, in Q2–Q3 2027 in all 10 plants. Until a tunnel is closed it is **off by default**: the plant's OT engineer switches it on per session, logged, under a signed risk acceptance (plant manager + CISO, max. 6 months). Remote access to the isolated XP cells stays off.
+5. Break-glass for urgent support: a sealed account on the jump host, released by two people (plant OT on-call engineer and the CISO on duty) within 30 minutes; every use is logged, reviewed within 24 h, and the password is changed afterwards. If the jump host is down: a supervised temporary connection set up and removed by the OT engineer, logged, CISO informed the same day.
 
 ### R2.7 First hundred days (replaces round 1)
 
-January: Steering Group installed (with Sales); the board sets the OT risk appetite and confirms the NIS2 role; OT baseline and passive monitoring start in all plants; jump-host build starts. February: platform choice; OEE definition agreed; pilot baseline made checkable; champions appointed; NIS2 registration. March: first PI planning; supplier tests on the jump host; privacy check; XP isolation plan per plant signed by the plant managers. **No OEM tunnel is closed in the first hundred days unless the jump host is tested for that supplier.**
+January: Steering Group installed (with Sales); the board sets the OT risk appetite, accepts its NIS2 duties and Buderus registers as a precaution; OT baseline and passive monitoring start in all plants; central jump host live. February: platform choice; OEE definition agreed; pilot baseline made checkable; champions appointed; legal check of the NIS2 category. March: first PI planning; access firewalls in place; supplier tests on the jump host; privacy check; XP isolation plan per plant signed by the plant managers. **No OEM tunnel is closed in the first hundred days unless the jump host is tested for that supplier.**
 
 ### R2.8 Round-1 wording fixes still apply
 

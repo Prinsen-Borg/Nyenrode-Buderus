@@ -34,7 +34,7 @@ Model figures come from `deliverables/business-case/model_v7.py` → `sync/model
 | Title | Buderus ICT-roadmap 2027–2029 | group input |
 | Outcomes | hogere OEE • minder stilstand • betere kwaliteit • lagere kosten | group input |
 | Phases | **2027 Fundament & bewijzen** (was Bewijzen & leren; OI-R2-01) · 2028 Opschalen & standaardiseren · 2029 Optimaliseren & uitbreiden | group input + C1 |
-| 2027 security baseline (all 10 plants, tranche 1) | Passive OT monitoring; cell isolation of the 18 XP lines; IDMZ in all 10 plants; redundant jump host tested with suppliers, then tunnels closed; offline backups with tested restore; NIS2 measures | C1, C7, C12, C15, C17 |
+| 2027 security baseline (all 10 plants, tranche 1) | Passive OT monitoring; cell isolation of the 18 XP lines; IDMZ in all 10 plants; central redundant jump host with an access firewall per plant from Q2, tested with suppliers, then tunnels closed (Q2–Q3); offline backups with tested restore; NIS2 measures | C1, C7, C12, C15, C17 |
 | Batch 1 | Pilot plant + 2 plants, 30 standard lines; PdM + live OEE; **live Q3 2027** | group input + C1 |
 | Volgende batches | 7 plants, 72 standard lines; **live Q2–Q4 2028** | group input + C1 |
 | Legacy-batch | 18 legacy lines, **isolated 2027, migrated Q2–Q4 2029** | group input + C1, C16 |
@@ -43,7 +43,7 @@ Model figures come from `deliverables/business-case/model_v7.py` → `sync/model
 | SAFe cycle | Prioriteren → PI-plan → Bouwen → Valideren → Meten → Leren → Aanpassen | group input |
 | Use-case sequence | 2027 voorspellend onderhoud + live OEE · 2028 AI-kwaliteitscontrole · 2029 AI-energieoptimalisatie | group input |
 | Runway rule | Runway for batch N+1 delivered while batch N rolls out; batch-2 IDMZs in H2 2027 from tranche 1; Maximo link 2027 | C12, C13 |
-| Remote-access order | Jump host live and tested with suppliers → tunnels closed per plant → break-glass fallback | C17 |
+| Remote-access order | Central jump host live (Q1) → access firewall per plant (Q1–Q2) → tested with each supplier → tunnels closed per plant (Q2–Q3; off by default until then) → break-glass with two people | C17 |
 
 ## 3. Governance and risk (step 2, round 2)
 
@@ -57,11 +57,11 @@ Model figures come from `deliverables/business-case/model_v7.py` → `sync/model
 | Plant manager | Own go/no-go; can pause at once; decides category-B AI per line at G2; time-limited risk acceptance (max. 6 months) for a deferred baseline step | group input + C8, C16 |
 | CISO | Can block above appetite; owns incident process and NIS2 reporting | group input + C7, C15 |
 | Incident reporting (NIS2) | Early warning 24 h, notification 72 h, final report one month | bron N3 |
-| NIS2 scope | Likely an "important entity" (Annex II manufacturing, large enterprise); legal scope check open | assumption with reasoning, bron N1–N2 |
+| NIS2 scope | Likely an "important entity" (Annex II manufacturing, large enterprise); treated as a present duty: board accepts duties and precautionary registration in January 2027, legal check of the category in Q1 | assumption with reasoning, bron N1–N2 |
 | Dutch NIS2 law | Cyberbeveiligingswet in force since 15 August 2026 | bron N4 |
 | RTO / RPO | Critical lines 8 h / 24 h · standard 24 h / 7 days · legacy 48 h / last approved configuration | assumption, own estimate |
 | Tabletop | Q3 2027, before poort 1, with plant management and the board | C7 |
-| AI autonomy | Category A (advises, person decides) by default; category B (PLC-integrated) only for AI quality reject (from 2029) and energy switching of non-production loads, per line at G2, under OT change control | C8 |
+| AI autonomy | Category A (advises, person decides) by default; category B only as a fixed PLC function with hard limits and fail-safe, released by the AI over one write conduit per line, for AI quality reject (from 2029) and switching climate, lighting and standby of non-production equipment (not compressed air); three binding approvals (safety, OT change, CISO), then the plant manager per line at G2 | C8 |
 | Risks | 15 rows (02 §2.6), priority P1–P7 as in round 1 | group input + C7, C15, C17 |
 | COBIT 2019 objectives used | EDM01, EDM02, EDM03, APO05, APO07, APO10, APO12, APO13, APO14, BAI02, BAI03, BAI05, BAI06, BAI07, BAI10, BAI11, DSS01, DSS02, DSS04, DSS05, DSS06, MEA02, MEA03 — always with name and meaning (02 §2.11) | bron F1, C11 |
 | RACI | Working document in `02-governance-risk.md` §2.5; **not in the paper** | C3 |

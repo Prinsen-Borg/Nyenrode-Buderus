@@ -24,7 +24,7 @@ Run `python3 tools/checks/check_round2.py`: **OK, all checks passed** (canonical
 | 1 Architectuur | no | – |
 | 2 Governance | **yes** | Sales added to the Steering Group, "Sales is eigenaar van het extra volume" (C6) |
 | 3 Financiering | **yes** | € 55,3 mln in € 21,1 / 24,4 / 9,8 mln; "tranche 1 legt eerst een securitybasis in alle tien fabrieken"; "poortcriteria" (appendix, C5) |
-| 4 Risicogrenzen | **yes** | Board sets the OT risk appetite and carries the NIS2 duty; "incidenten" added; "automatisch handelen via de besturing alleen na aparte safety-, change- en securitygoedkeuring" (C8, C15) |
+| 4 Risicogrenzen | **yes** (reworded in round 2c: "aanvaardt nu de NIS2-bestuursplichten en laat Buderus uit voorzorg registreren") | Board sets the OT risk appetite and carries the NIS2 duty; "incidenten" added; "automatisch handelen via de besturing alleen na aparte safety-, change- en securitygoedkeuring" (C8, C15) |
 | 5 Mensen | no | – |
 
 ### New open items from phase 1 (consolidated into `exports/review/01-sync-review.md` in phase 3)
