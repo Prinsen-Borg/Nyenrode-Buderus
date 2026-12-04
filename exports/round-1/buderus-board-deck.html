@@ -1,0 +1,207 @@
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=1280">
+<title>Buderus board deck</title><style>
+@font-face{font-family:"IBM Plex Sans";src:url(assets/fonts/IBMPlexSans-Light.woff2) format("woff2");font-weight:300}
+@font-face{font-family:"IBM Plex Sans";src:url(assets/fonts/IBMPlexSans-Regular.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"IBM Plex Sans";src:url(assets/fonts/IBMPlexSans-Italic.woff2) format("woff2");font-weight:400;font-style:italic}
+@font-face{font-family:"IBM Plex Sans";src:url(assets/fonts/IBMPlexSans-Medium.woff2) format("woff2");font-weight:500}
+@font-face{font-family:"IBM Plex Sans";src:url(assets/fonts/IBMPlexSans-SemiBold.woff2) format("woff2");font-weight:600}
+
+:root{--text-primary:#161616;--text-secondary:#525252;--text-helper:#6f6f6f;--border:#e0e0e0;--border-strong:#8d8d8d;
+--layer:#f4f4f4;--layer-2:#e8e8e8;--interactive:#0f62fe;--blue-10:#edf5ff;--blue-20:#d0e2ff;--blue-70:#0043ce;--blue-80:#002d9c;
+--flag:#8e6a00;--flag-bg:#fcf4d6;--neg:#a2191f;color-scheme:light}
+
+.dg{font-family:"IBM Plex Sans",Arial,sans-serif;color:var(--text-primary)}
+.dg *{box-sizing:border-box}
+/* architecture */
+.arch{display:grid;grid-template-columns:7.2em 1fr 8.6em;gap:.35em}
+.arch .lv{font-size:.78em;color:var(--text-secondary);padding:.5em .3em;border-top:1px solid var(--border)}
+.arch .lv b{display:block;color:var(--text-primary);font-weight:600}
+.arch .ly{background:var(--layer);padding:.45em .6em;border-left:3px solid var(--border-strong)}
+.arch .ly.grp{border-left-color:var(--interactive)} .arch .ly.dmz{background:var(--blue-10);border-left-color:var(--blue-80)}
+.arch .ly.plant{border-left-color:#525252} .arch .ly.line{border-left-color:#161616}
+.arch .ly .t{font-weight:600;font-size:.92em} .arch .ly .d{font-size:.8em;color:var(--text-secondary);line-height:1.35}
+.arch .chips{display:flex;flex-wrap:wrap;gap:.25em;margin-top:.3em}
+.arch .chip{font-size:.72em;background:#fff;border:1px solid var(--border);padding:.1em .45em}
+.arch .own{font-size:.75em;padding:.5em .4em;color:var(--text-secondary);border-top:1px solid var(--border)}
+.arch .own b{color:var(--text-primary);display:block}
+/* roadmap */
+.rm{display:grid;grid-template-columns:10.5em repeat(3,1fr);gap:.3em}
+.rm .yh{background:var(--blue-80);color:#fff;padding:.4em .6em;font-weight:600;display:flex;justify-content:space-between;align-items:baseline}
+.rm .yh span{font-size:.72em;letter-spacing:.05em;text-transform:uppercase;font-weight:500;text-align:right}
+.rm .yh.y2{background:var(--blue-70)} .rm .yh.y3{background:#161616}
+.rm .tr{background:var(--layer);padding:.4em .55em;font-size:.82em;font-weight:600;line-height:1.2}
+.rm .tr i{font-style:normal;color:var(--interactive);margin-right:.4em}
+.rm .c{border:1px solid var(--border);padding:.35em .55em;background:#fff}
+.rm .c b{display:block;font-size:.86em;font-weight:600;line-height:1.25} .rm .c span{font-size:.74em;color:var(--text-secondary)}
+.rm .bt{padding:.35em .55em;font-size:.8em;border-top:2px solid var(--interactive);background:var(--blue-10)}
+.rm .bt b{display:block} .rm .bt .g{color:var(--blue-80);font-weight:600;font-size:.9em}
+.rm .safe{grid-column:1/-1;background:#161616;color:#fff;padding:.45em .7em;font-size:.8em;display:flex;justify-content:space-between;gap:1em}
+.rm .safe b{letter-spacing:.04em}
+/* gate flow */
+.gate{display:grid;grid-template-columns:1.25fr .2fr 1fr .2fr 1fr;align-items:stretch;gap:.2em}
+.gate .col{display:flex;flex-direction:column;gap:.3em}
+.gate .bx{background:var(--layer);padding:.4em .55em;font-size:.8em;line-height:1.3;border-left:3px solid var(--border-strong)}
+.gate .bx b{display:block;font-size:1.05em}
+.gate .bx.adv{border-left-color:var(--interactive)} .gate .bx.dec{background:var(--blue-10);border-left-color:var(--blue-80)}
+.gate .bx.veto{background:var(--flag-bg);border-left-color:var(--flag)}
+.gate .ar{display:flex;align-items:center;justify-content:center;color:var(--text-helper);font-size:1.3em}
+.gate .out{display:grid;grid-template-columns:1fr 1fr;gap:.25em}
+.gate .out div{font-size:.75em;background:#fff;border:1px solid var(--border);padding:.25em .4em;text-align:center;font-weight:500}
+/* chart */
+.cf text{font-family:"IBM Plex Sans",Arial,sans-serif}
+
+@page{size:1280px 720px;margin:0}
+html,body{margin:0;background:#fff}
+body{font-family:"IBM Plex Sans",Arial,sans-serif;color:var(--text-primary);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.slide{width:1280px;height:720px;position:relative;overflow:hidden;padding:44px 56px 0;box-sizing:border-box;break-after:page;background:#fff}
+.eyebrow{font-size:16px;letter-spacing:.08em;text-transform:uppercase;color:var(--interactive);font-weight:600}
+h1{font-weight:400;font-size:36px;line-height:1.18;margin:6px 0 22px;max-width:1150px}
+.b{font-size:22px;line-height:1.4}
+.foot{position:absolute;left:56px;right:56px;bottom:18px;display:flex;justify-content:space-between;font-size:14px;color:var(--text-helper);border-top:1px solid var(--border);padding-top:8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{background:var(--layer);padding:16px 20px;border-top:3px solid var(--interactive)}
+.card h3{margin:0 0 6px;font-size:22px;font-weight:600}
+.card p{margin:0;font-size:22px;line-height:1.38}
+.key{background:var(--blue-10);border-left:4px solid var(--interactive);padding:14px 20px;font-size:23px;line-height:1.4}
+.flag{background:var(--flag-bg);border-left:4px solid var(--flag);padding:10px 16px;font-size:20px;line-height:1.35}
+ol.dec{margin:0;padding:0;list-style:none;counter-reset:d}
+ol.dec li{counter-increment:d;display:grid;grid-template-columns:44px 1fr;padding:9px 0;border-bottom:1px solid var(--border);font-size:22px;line-height:1.36}
+ol.dec li::before{content:counter(d);color:var(--interactive);font-weight:600;font-size:26px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:18px}
+.kpi{background:var(--layer);border-top:3px solid var(--interactive);padding:10px 16px}
+.kpi .v{font-size:36px;font-weight:300;line-height:1.1}
+.kpi .l{font-size:18px;color:var(--text-secondary);line-height:1.3}
+table{border-collapse:collapse;width:100%;font-size:21.5px;line-height:1.3}
+th{background:var(--layer-2);text-align:left;font-weight:600;padding:6px 10px}
+td{padding:5px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.key td{background:var(--blue-10);font-weight:600}
+h1.one{font-size:34px}
+.strip{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:12px;margin-bottom:12px}
+.strip div{background:var(--layer);padding:8px 14px;font-size:21.5px;line-height:1.3}
+ol.dec.tight li{padding:5px 0;line-height:1.3}
+ul.b{margin:0;padding-left:24px} ul.b li{margin-bottom:6px}
+.src{font-size:15px;color:var(--text-helper);margin-top:8px}
+.cols5{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.cols5 .card{padding:12px 14px} .cols5 .card h3{font-size:22px} .cols5 .card p{font-size:21.5px;line-height:1.32}
+</style></head><body>
+<section class="slide"><div class="eyebrow">01 · Besluiten gevraagd</div><h1 class="">Wij vragen vandaag vijf besluiten: één digitaal fundament voor de groep, lokale regie in elke fabriek</h1><ol class="dec"><li><span><b>Architectuur.</b> Eén centraal data- en AI-platform voor de groep, met edge en een OT-DMZ in elke fabriek; besturing van machines (PLC/SCADA) en MES blijven lokaal in elke fabriek.</span></li><li><span><b>Governance.</b> Een Digital Operations Steering Group (Operations, Finance, IT, OT, Security, fabrieken) die bij elke poort adviseert; de Raad geeft de financiering vrij. De plantmanager houdt een go/no-go die geen centraal besluit opheft.</span></li><li><span><b>Financiering.</b> € 48 mln in drie tranches (€ 15 / 23 / 10 mln), één per uitrolbatch. Elke tranche wordt pas vrijgegeven als de vorige batch de poort op waarde, risico en gereedheid haalt.</span></li><li><span><b>Risicogrenzen.</b> Veiligheid en continuïteit gaan voor. Vaste spelregels voor OT-koppelingen, remote access, wijzigingen, data-integriteit en AI-advies, ingericht volgens COBIT 2019. AI adviseert, mensen beslissen; terugschrijven naar besturing vraagt aparte safety-, change- en securitygoedkeuring.</span></li><li><span><b>Mensen.</b> Capaciteit en opleiding voor IT/OT-, data- en AI-vaardigheden: een centraal team plus een digital champion per fabriek, met operators die meeontwerpen en testen.</span></li></ol>
+<div class="foot"><span>Buderus · Point of View CIO · Raad van Bestuur, 16 december 2026 · fictieve casus, Groep 3</span><span>1 / 10</span></div></section>
+<section class="slide"><div class="eyebrow">02 · Management summary</div><h1 class="">De pilot werkt, maar schaalt niet vanzelf: de bottleneck is de IT/OT-grens, niet het AI-model</h1>
+<div class="grid3" style="margin-bottom:16px">
+ <div class="card"><h3>Situatie</h3><p>De vraag groeit door de energietransitie. Een pilot in één fabriek toont dat sensordata voorspellend onderhoud en betere kwaliteit mogelijk maakt.</p></div>
+ <div class="card"><h3>Complicatie</h3><p>OT is bedrijfskritisch en per fabriek anders: 120 lijnen, 18 legacy-lijnen op Windows XP, geen OT-DMZ, leveranciers met eigen tunnels en te weinig data- en OT/IT-vaardigheden.</p></div>
+ <div class="card"><h3>Antwoord</h3><p>Standaardiseer het fundament op groepsniveau. Fabrieken passen het toe binnen hun OT-, veiligheids- en continuïteitsgrenzen. Schaal per batch, alleen na bewijs.</p></div>
+</div>
+<div class="key"><b>Kernspanning opgelost met één knip:</b> centraal wat gedeeld kan worden (platform, datamodel, OT-DMZ-patroon, securitystandaarden), lokaal wat moet blijven draaien (besturing, MES, edge, go/no-go van de plantmanager).</div>
+<p class="b" style="margin-top:12px">Resultaat: van één pilot naar 120 gekoppelde lijnen in drie batches; OEE van 65% naar 68%; € 37,9 mln baten per jaar bij volledige uitrol.</p>
+<div class="foot"><span>Buderus · Point of View CIO · Raad van Bestuur, 16 december 2026 · fictieve casus, Groep 3</span><span>2 / 10</span></div></section>
+<section class="slide"><div class="eyebrow">03 · Business case & kansen</div><h1 class="">€ 48 mln in drie tranches, terugverdiend in 3,4 jaar; de poorten begrenzen het verlies</h1>
+<div class="kpis">
+ <div class="kpi"><div class="v">€ 48 mln</div><div class="l">investering in 3 tranches: € 15 / 23 / 10 mln</div></div>
+ <div class="kpi"><div class="v">€ 37,9 mln</div><div class="l">baten per jaar vanaf 2030</div></div>
+ <div class="kpi"><div class="v">3,4 jaar</div><div class="l">terugverdientijd</div></div>
+ <div class="kpi"><div class="v">€ 29,8 mln</div><div class="l">NCW 2027–2031 bij 8%</div></div>
+</div>
+<div class="grid2" style="grid-template-columns:1.05fr 1fr;gap:32px">
+ <div><div style="font-size:19px;font-weight:600;margin-bottom:2px">Netto kasstroom per jaar, € mln</div><svg class="cf" viewBox="0 0 560 250" width="100%" role="img" aria-label="Netto kasstroom per jaar"><rect x="31.9" y="123.4" width="60.9" height="53.6" fill="#8d8d8d" rx="2"/><text x="62.4" y="195.0" font-size="17" text-anchor="middle" fill="#161616" font-weight="600">−16,0</text><text x="62.4" y="223.0" font-size="17" text-anchor="middle" fill="#525252">2027</text><text x="62.4" y="246.0" font-size="16" text-anchor="middle" fill="#525252">cum. −16,0</text><rect x="140.7" y="123.4" width="60.9" height="38.2" fill="#8d8d8d" rx="2"/><text x="171.2" y="179.6" font-size="17" text-anchor="middle" fill="#161616" font-weight="600">−11,4</text><text x="171.2" y="223.0" font-size="17" text-anchor="middle" fill="#525252">2028</text><text x="171.2" y="246.0" font-size="16" text-anchor="middle" fill="#525252">cum. −27,4</text><rect x="249.5" y="69.9" width="60.9" height="53.6" fill="#0f62fe" rx="2"/><text x="280.0" y="65.9" font-size="17" text-anchor="middle" fill="#161616" font-weight="600">16,0</text><text x="280.0" y="223.0" font-size="17" text-anchor="middle" fill="#525252">2029</text><text x="280.0" y="246.0" font-size="16" text-anchor="middle" fill="#525252">cum. −11,4</text><rect x="358.3" y="25.0" width="60.9" height="98.4" fill="#0f62fe" rx="2"/><text x="388.8" y="21.0" font-size="17" text-anchor="middle" fill="#161616" font-weight="600">29,4</text><text x="388.8" y="223.0" font-size="17" text-anchor="middle" fill="#525252">2030</text><text x="388.8" y="246.0" font-size="16" text-anchor="middle" fill="#525252">cum. 18,0</text><rect x="467.1" y="25.0" width="60.9" height="98.4" fill="#0f62fe" rx="2"/><text x="497.6" y="21.0" font-size="17" text-anchor="middle" fill="#161616" font-weight="600">29,4</text><text x="497.6" y="223.0" font-size="17" text-anchor="middle" fill="#525252">2031</text><text x="497.6" y="246.0" font-size="16" text-anchor="middle" fill="#525252">cum. 47,4</text><line x1="8" x2="552" y1="123.4" y2="123.4" stroke="#8d8d8d" stroke-width="1"/></svg></div>
+ <div><table><tr><th>Gevoeligheid</th><th class="n">Terugverdientijd</th><th class="n">NCW 5 jr</th></tr>
+ <tr class="key"><td>Basis</td><td class="n">3,4 jr</td><td class="n">29,8</td></tr><tr class=""><td>25% i.p.v. 50% verkoopbaar</td><td class="n">4,7 jr</td><td class="n">−2,5</td></tr><tr class=""><td>OEE +2 i.p.v. +3 punten</td><td class="n">4,1 jr</td><td class="n">8,3</td></tr><tr class=""><td>Uitrol 1 jaar later</td><td class="n">4,5 jr</td><td class="n">1,8</td></tr></table>
+ <div class="flag" style="margin-top:12px">Stoppen na poort 1 kost hooguit € 16–22 mln. De casus geeft geen pilotcijfers: baten zijn aannames en benchmarks.</div></div>
+</div>
+<div class="foot"><span>Buderus · Point of View CIO · Raad van Bestuur, 16 december 2026 · fictieve casus, Groep 3</span><span>3 / 10</span></div></section>
+<section class="slide"><div class="eyebrow">03 · Business case & kansen</div><h1 class="">Vier toepassingen op één platform; de waarde ontstaat bij onderhoud en productie, niet in IT</h1>
+<div class="grid2" style="grid-template-columns:1.1fr 1fr;gap:32px">
+ <div><table><tr><th>Toepassing</th><th>Live</th><th class="n">€ mln/jaar</th></tr>
+  <tr><td>Voorspellend onderhoud</td><td>2027</td><td class="n">16,9</td></tr>
+  <tr><td>Live OEE per lijn</td><td>2027</td><td class="n">10,6</td></tr>
+  <tr><td>AI-kwaliteitscontrole</td><td>2028</td><td class="n">8,0</td></tr>
+  <tr><td>AI-energieoptimalisatie</td><td>2029</td><td class="n">2,4</td></tr>
+  <tr class="key"><td>Totaal bij volledige uitrol</td><td></td><td class="n">37,9</td></tr></table>
+  <p class="b" style="margin-top:14px"><b>AI Canvas:</b> elke toepassing voorspelt, de mens oordeelt. De monteur beslist over ingrijpen; advies wordt een werkorder in Maximo.</p></div>
+ <div><div style="font-size:22px;font-weight:600;margin-bottom:8px">Gartner-trends 2026: onze top 3</div>
+  <ul class="b" style="font-size:22px">
+   <li><b>Physical AI</b>: conditiebewaking nu; autonoom handelen pas na veiligheidsvalidatie</li>
+   <li><b>AI Security Platforms</b>: modellen op 120 lijnen beveiligen; vult OT-segmentatie aan</li>
+   <li><b>Domain-Specific Language Models</b>: onderhoudskennis voor monteurs, nooit voor besturing</li></ul>
+  <p class="src">Selectie van de groep uit tien trends (Gartner, 2025); motivering per trend in bijlage C van de PoV.</p></div>
+</div>
+<div class="foot"><span>Buderus · Point of View CIO · Raad van Bestuur, 16 december 2026 · fictieve casus, Groep 3</span><span>4 / 10</span></div></section>
+<section class="slide"><div class="eyebrow">04 · IT governance, risk & compliance</div><h1 class="one">De Steering Group adviseert, de Raad geeft vrij, de fabriek houdt een veto</h1>
+<div style="font-size:19px">
+<div class="dg gate">
+  <div class="col">
+    <div class="bx"><b>Waarde</b>Finance valideert gemeten OEE, stilstand en juistheid van AI-meldingen</div>
+    <div class="bx"><b>Risico</b>CISO en OT: geen OT-incidenten door het programma; uitzonderingen binnen de risicobereidheid</div>
+    <div class="bx"><b>Gereedheid</b>Plantmanager: OT-nulmeting, OT-DMZ, opleiding, onderhoudsvensters</div>
+  </div>
+  <div class="ar">→</div>
+  <div class="col">
+    <div class="bx adv"><b>Steering Group adviseert</b>Operations, Finance, IT, OT, Security, fabrieken; maandelijks</div>
+    <div class="bx dec"><b>Raad van Bestuur besluit</b>over de volgende tranche</div>
+    <div class="out"><div>Doorgaan</div><div>Aanpassen</div><div>Opschalen</div><div>Stoppen</div></div>
+  </div>
+  <div class="ar">+</div>
+  <div class="col">
+    <div class="bx veto"><b>Plantmanager: go/no-go</b>per fabriek en per lijn; geen centraal besluit heft een lokale stop op</div>
+    <div class="bx veto"><b>CISO: blokkade</b>als het restrisico boven de risicobereidheid ligt</div>
+  </div>
+</div></div>
+<div class="grid2" style="margin-top:12px;gap:24px;grid-template-columns:1fr 1.2fr">
+ <div class="b" style="font-size:21.5px;line-height:1.36"><b>Mandaten.</b> Architecture &amp; Security Board beheert de standaarden en beslist over tijdgebonden uitzonderingen, na akkoord van de CISO op het restrisico. Business owner is eigenaar van de baten; Finance valideert. OT kan een test pauzeren. Eén register voor besluiten, risico's en uitzonderingen.</div>
+ <table style="font-size:21.5px;line-height:1.2"><tr><th style="padding:4px 8px">Escalatie</th><th style="padding:4px 8px">Route</th></tr>
+  <tr><td>Risico in fabriek</td><td>plantmanager pauzeert, OT onderzoekt</td></tr>
+  <tr><td>Afwijking standaard</td><td>geen uitrol tot A&amp;SB beslist</td></tr>
+  <tr><td>Security &gt; bereidheid</td><td>CISO blokkeert → SG → Raad</td></tr>
+  <tr><td>Baten of budget</td><td>SG; buiten mandaat → Raad</td></tr>
+  <tr><td>Incident meer fabrieken</td><td>COO, CIO, CISO; SG herstel</td></tr></table>
+</div>
+<div class="foot"><span>Buderus · Point of View CIO · Raad van Bestuur, 16 december 2026 · fictieve casus, Groep 3</span><span>5 / 10</span></div></section>
+<section class="slide"><div class="eyebrow">04 · IT governance, risk & compliance</div><h1 class="">De grootste risico's zitten op de IT/OT-grens; elk heeft een maatregel en een COBIT-eigenaar</h1><table><tr><th>Risico uit de casus</th><th>Maatregel</th><th>COBIT 2019</th></tr><tr><td><b>Netwerksegmentatie</b></td><td>OT-DMZ per fabriek; zones en conduits (IEC 62443)</td><td>APO13, DSS05, BAI10</td></tr><tr><td><b>Remote access</b></td><td>Eén jump-host, MFA, tijdelijk, gelogd; OEM-tunnels dicht</td><td>APO10, APO13, DSS05</td></tr><tr><td><b>Machine- en sensorintegratie</b></td><td>OT-beoordeling vooraf; alleen-lezen via edge</td><td>BAI02, BAI03, BAI10</td></tr><tr><td><b>Patch- en changemanagement</b></td><td>OT-changeprocedure, terugvalplan; XP isoleren</td><td>BAI06, BAI10, DSS01</td></tr><tr><td><b>Leveranciersafhankelijkheid</b></td><td>Exit- en data-exporteisen; OPC UA, MQTT</td><td>APO10, APO12, APO05</td></tr><tr><td><b>Data-integriteit</b></td><td>Herkomst, kwaliteitsregels, modelmonitoring</td><td>APO14, BAI10, MEA02</td></tr><tr><td><b>Productiecontinuïteit</b></td><td>Besturing en MES lokaal; edge buffert; go/no-go</td><td>EDM03, DSS01, DSS04</td></tr><tr><td><b>Privacy</b></td><td>Privacytoets vóór cloud-uitwisseling; minimalisatie</td><td>APO14, APO13, MEA03</td></tr></table><p class="b" style="margin-top:12px;font-size:21.5px"><b>Restrisico:</b> XP-lijnen blijven onpatchbaar tot vervanging; poort 1 rust op hooguit zes maanden meetdata.</p>
+<div class="foot"><span>Buderus · Point of View CIO · Raad van Bestuur, 16 december 2026 · fictieve casus, Groep 3</span><span>6 / 10</span></div></section>
+<section class="slide"><div class="eyebrow">05 · Future state architecture & IT org design</div><h1 class="one">Besturing blijft lokaal, intelligentie centraal, met een harde grens ertussen</h1>
+<div class="key" style="font-size:21.5px;padding:8px 18px;margin-bottom:12px"><b>Keuze: hybride en federatief.</b> Cloud-centraal faalt op continuïteit; lokaal per fabriek faalt op schaal.
+<br><b>Groep:</b> platform, datamodel, OT-DMZ-patroon, edge-stack, MES-sjabloon. <b>Fabriek:</b> PLC/SCADA, sensoren, go/no-go.</div>
+<div style="font-size:19px">
+<div class="dg arch">
+  <div class="lv"><b>Level 5</b>Extern</div>
+  <div class="ly"><div class="t">OEM's en servicepartners · clouddiensten</div><div class="d">Leveranciers alleen via de jump-host, tijdelijk en gelogd. Geen eigen tunnels meer.</div></div>
+  <div class="own"><b>CISO</b>toegang en contracten</div>
+  <div class="lv"><b>Level 4</b>Groep</div>
+  <div class="ly grp"><div class="t">Groepsplatform voor data en AI (cloud)</div>
+    <div class="chips"><span class="chip">ingest MQTT</span><span class="chip">lakehouse en tijdreeksen</span><span class="chip">ISA-95-datamodel, één OEE-definitie</span><span class="chip">MLOps</span><span class="chip">OEE-cockpit</span><span class="chip">ERP · PLM · Maximo · MES-sjabloon</span></div></div>
+  <div class="own"><b>Group IT</b>bouwt en beheert platform en standaarden</div>
+  <div class="lv"><b>Level 3.5</b>IDMZ</div>
+  <div class="ly dmz"><div class="t">Industriële DMZ per fabriek: de enige brug tussen IT en OT</div><div class="d">Firewallpaar, broker, historian-replica, jump-host met MFA, patchserver. Zones en conduits volgens IEC 62443.</div></div>
+  <div class="own"><b>Groepsstandaard</b>CISO keurt elke conduit</div>
+  <div class="lv"><b>Level 3</b>Fabriek</div>
+  <div class="ly plant"><div class="t">Lokale MES-instantie · edge-cluster · lokale historian</div><div class="d">Draait door als de verbinding wegvalt; de edge buffert data en draait gevalideerde modellen (camera's).</div></div>
+  <div class="own"><b>Fabriek</b>beheert binnen de standaard</div>
+  <div class="lv"><b>Level 0–2</b>Lijn</div>
+  <div class="ly line"><div class="t">PLC, SCADA en safety (SIS) blijven lokaal en autonoom</div><div class="d">Zones per processtap: assemblage, lektest, end-of-line test, firmware. AI adviseert; nooit automatisch terugschrijven naar besturing.</div></div>
+  <div class="own"><b>Fabriek / OT</b>go/no-go plantmanager</div>
+</div></div>
+<div class="foot"><span>Buderus · Point of View CIO · Raad van Bestuur, 16 december 2026 · fictieve casus, Groep 3</span><span>7 / 10</span></div></section>
+<section class="slide"><div class="eyebrow">05 · Future state architecture & IT org design</div><h1 class="">Een centraal team plus een champion in elke fabriek; wat de machines raakt, bouwen we zelf</h1>
+<div class="grid3" style="margin-bottom:20px">
+ <div class="card"><h3>Zelf bouwen</h3><p>OT/IT-integratie, OT-security, data-engineering en productownership vanuit Operations.</p></div>
+ <div class="card"><h3>Kopen</h3><p>Platform, cloud en edge, sensoren en camera's, standaardtraining.</p></div>
+ <div class="card"><h3>Lenen</h3><p>AI-specialisten en een implementatiepartner, met verplichte kennisoverdracht.</p></div>
+</div>
+<div class="grid2" style="gap:32px">
+ <ul class="b"><li><b>Centraal:</b> één release train "Digital Operations" met productteams per toepassing en platformteams; data- en AI-team van ±15 mensen.</li>
+  <li><b>Per fabriek:</b> een digital champion en een vaste OT-engineer; de plantmanager is eigenaar van adoptie.</li></ul>
+ <ul class="b"><li><b>Leerpad:</b> 2027 meten en meeontwerpen, 2028 training per batch, 2029 borgen in HR.</li>
+  <li><b>Talent:</b> loopbaanpad monteur → OT/IT-integrator, rotatie fabriek ↔ Group IT; € 6 mln plus € 0,5 mln per jaar.</li></ul>
+</div>
+<div class="foot"><span>Buderus · Point of View CIO · Raad van Bestuur, 16 december 2026 · fictieve casus, Groep 3</span><span>8 / 10</span></div></section>
+<section class="slide"><div class="eyebrow">06 · Program structure & roadmap</div><h1 class="one">Drie batches, twee poorten: elke stap bewijst zich vóór de volgende tranche</h1><div style="font-size:18px"><div class="dg rm"><div></div><div class="yh">2027<span>Bewijzen &amp; leren</span></div><div class="yh y2">2028<span>Opschalen &amp; standaardiseren</span></div><div class="yh y3">2029<span>Optimaliseren &amp; uitbreiden</span></div><div class="tr"><i>01</i>Business & toepassingen</div><div class="c"><b>Pilottoepassingen</b><span>Voorspellend onderhoud • live OEE</span></div><div class="c"><b>Bewezen toepassingen opschalen</b><span>AI-kwaliteitscontrole</span></div><div class="c"><b>AI-energieoptimalisatie</b><span>Nieuwe waardegedreven toepassingen</span></div><div class="tr"><i>02</i>Architectuur & data</div><div class="c"><b>Architectuur & ontwerp op hoofdlijnen</b><span>Startplatform • minimale werkende versie</span></div><div class="c"><b>Standaard platformbouwstenen</b><span>MES- & data-integratie</span></div><div class="c"><b>Platform optimaliseren</b><span>Legacy-integratie</span></div><div class="tr"><i>03</i>IT/OT & beveiliging</div><div class="c"><b>OT-nulmeting & segmentatie</b><span>Beveiliging vanaf het ontwerp</span></div><div class="c"><b>Standaarden voor alle fabrieken</b><span>Veilige uitrol</span></div><div class="c"><b>Legacy-lijnen isoleren en moderniseren</b><span>Continue bewaking</span></div><div class="tr"><i>04</i>Governance & SAFe</div><div class="c"><b>Stuurgroep & agile teams</b><span>Backlog • PI-planning • afhankelijkheden</span></div><div class="c"><b>Sturen op de uitrol</b><span>Poorten op waarde, risico en gereedheid</span></div><div class="c"><b>Waardegedreven portfolio</b><span>Continu verbeteren</span></div><div class="tr"><i>05</i>Mensen & verandering</div><div class="c"><b>Kennisinventarisatie & ambassadeurs</b><span>Operators ontwerpen en testen mee</span></div><div class="c"><b>Training & kennisdeling</b><span>Adoptie per batch</span></div><div class="c"><b>Vaardigheden borgen</b><span>Nieuwe werkwijze verankeren</span></div><div class="tr">Uitrol</div><div class="bt"><b>Batch 1 · pilot + 2 fabrieken</b>30 lijnen · tranche € 15 mln<br><span class="g">Besluit Raad 16 dec 2026</span></div><div class="bt"><b>Volgende batches · 7 fabrieken</b>72 standaardlijnen · € 23 mln<br><span class="g">◆ Poort 1 · waarde · risico · gereedheid</span></div><div class="bt"><b>Legacy-batch · 18 lijnen</b>isoleren, migreren · € 10 mln<br><span class="g">◆ Poort 2 · waarde · risico · gereedheid</span></div><div class="safe"><span><b>SAFe-LEVERCYCLUS</b> &nbsp; Prioriteren → PI-plan → Bouwen → Valideren → Meten → Leren → Aanpassen</span><span>Poortuitkomst: doorgaan • aanpassen • opschalen • stoppen</span></div></div></div>
+<div class="foot"><span>Buderus · Point of View CIO · Raad van Bestuur, 16 december 2026 · fictieve casus, Groep 3</span><span>9 / 10</span></div></section>
+<section class="slide"><div class="eyebrow">06 · Program structure & roadmap</div><h1 class="">Onze vraag: neem vandaag de vijf besluiten, dan start batch 1 in januari</h1>
+<div class="strip"><div><b>Verandering:</b> operators ontwerpen mee; adoptie is poortcriterium</div>
+ <div><b>Januari:</b> Steering Group, risicobereidheid, OT-nulmeting</div>
+ <div><b>Februari:</b> platformkeuze, pilotcijfers, champions</div>
+ <div><b>Maart:</b> PI-planning, go/no-go batch 1</div></div>
+<ol class="dec tight"><li><span><b>Architectuur.</b> Eén centraal data- en AI-platform voor de groep, met edge en een OT-DMZ in elke fabriek; besturing van machines (PLC/SCADA) en MES blijven lokaal in elke fabriek.</span></li><li><span><b>Governance.</b> Een Digital Operations Steering Group (Operations, Finance, IT, OT, Security, fabrieken) die bij elke poort adviseert; de Raad geeft de financiering vrij. De plantmanager houdt een go/no-go die geen centraal besluit opheft.</span></li><li><span><b>Financiering.</b> € 48 mln in drie tranches (€ 15 / 23 / 10 mln), één per uitrolbatch. Elke tranche wordt pas vrijgegeven als de vorige batch de poort op waarde, risico en gereedheid haalt.</span></li><li><span><b>Risicogrenzen.</b> Veiligheid en continuïteit gaan voor. Vaste spelregels voor OT-koppelingen, remote access, wijzigingen, data-integriteit en AI-advies, ingericht volgens COBIT 2019. AI adviseert, mensen beslissen; terugschrijven naar besturing vraagt aparte safety-, change- en securitygoedkeuring.</span></li><li><span><b>Mensen.</b> Capaciteit en opleiding voor IT/OT-, data- en AI-vaardigheden: een centraal team plus een digital champion per fabriek, met operators die meeontwerpen en testen.</span></li></ol>
+<div class="foot"><span>Buderus · Point of View CIO · Raad van Bestuur, 16 december 2026 · fictieve casus, Groep 3</span><span>10 / 10</span></div></section></body></html>

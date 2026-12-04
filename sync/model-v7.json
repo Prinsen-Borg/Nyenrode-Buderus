@@ -1,0 +1,707 @@
+{
+ "version": "V7",
+ "years": [
+  2027,
+  2028,
+  2029,
+  2030,
+  2031
+ ],
+ "oee": {
+  "definition": "OEE = beschikbaarheid × prestatie × kwaliteit over de geplande productietijd; geplande stilstand valt buiten de noemer",
+  "base": 0.65,
+  "target": 0.68,
+  "capacity": 0.05,
+  "targets_per_phase": {
+   "2027": "nulmeting in 10 fabrieken; batch 1 ≥ +1 punt",
+   "2028": "batch 1 ≥ +2 punten; volgende batches ≥ +1",
+   "2029": "≥ 67% gemiddeld op live lijnen",
+   "2030": "68% op alle 120 lijnen"
+  }
+ },
+ "levers_full": {
+  "output": 23.5,
+  "onderhoud": 4.0,
+  "kwaliteit": 8.0,
+  "energie": 2.4
+ },
+ "lever_owner": {
+  "output": "Sales (volume) met Operations (capaciteit)",
+  "onderhoud": "Business owner onderhoud (Operations)",
+  "kwaliteit": "Kwaliteitsmanager (Operations)",
+  "energie": "Operations, met facilitair beheer"
+ },
+ "full_runrate": 37.9,
+ "usecase_runrate": {
+  "Voorspellend onderhoud": 16.9,
+  "Live OEE": 10.6,
+  "AI-kwaliteitscontrole": 8.0,
+  "AI-energieoptimalisatie": 2.4
+ },
+ "coverage": {
+  "output": [
+   0.064,
+   0.478,
+   0.906,
+   1.0,
+   1.0
+  ],
+  "onderhoud": [
+   0.064,
+   0.478,
+   0.906,
+   1.0,
+   1.0
+  ],
+  "kwaliteit": [
+   0.0,
+   0.276,
+   0.906,
+   1.0,
+   1.0
+  ],
+  "energie": [
+   0.0,
+   0.0,
+   0.425,
+   1.0,
+   1.0
+  ]
+ },
+ "lever_years": {
+  "output": [
+   1.5,
+   11.24,
+   21.3,
+   23.5,
+   23.5
+  ],
+  "onderhoud": [
+   0.26,
+   1.91,
+   3.62,
+   4.0,
+   4.0
+  ],
+  "kwaliteit": [
+   0.0,
+   2.21,
+   7.25,
+   8.0,
+   8.0
+  ],
+  "energie": [
+   0.0,
+   0.0,
+   1.02,
+   2.4,
+   2.4
+  ]
+ },
+ "seg_unit": {
+  "idmz_plant": 0.252,
+  "line_std": 0.0448,
+  "line_xp": 0.0498,
+  "edge_plant": 0.098
+ },
+ "seg_years": [
+  4.8,
+  3.9,
+  0.0
+ ],
+ "xp_isolation": 0.9,
+ "contrib_hour": 0.00131,
+ "invest_lines": [
+  {
+   "line": "Centraal data- en AI-platform: startplatform, bouwstenen, optimalisatie",
+   "v6": 8.0,
+   "years": [
+    5.0,
+    2.0,
+    1.0
+   ],
+   "total": 8.0,
+   "label": "aanname",
+   "change": "-"
+  },
+  {
+   "line": "IDMZ in 10 fabrieken, segmentatie per lijn, edge en veilige remote access (bottom-up)",
+   "v6": 7.0,
+   "years": [
+    4.8,
+    3.9,
+    0.0
+   ],
+   "total": 8.7,
+   "label": "aanname",
+   "change": "C14, C12, C17"
+  },
+  {
+   "line": "Passieve OT-monitoring in 10 fabrieken (assetinventaris, netwerkzicht, geen actieve ingreep)",
+   "v6": 0.0,
+   "years": [
+    1.5,
+    0.0,
+    0.0
+   ],
+   "total": 1.5,
+   "label": "aanname",
+   "change": "C1"
+  },
+  {
+   "line": "Celisolatie van de 18 XP-legacy-lijnen",
+   "v6": 0.0,
+   "years": [
+    0.9,
+    0.0,
+    0.0
+   ],
+   "total": 0.9,
+   "label": "aanname",
+   "change": "C1, C14, C16"
+  },
+  {
+   "line": "OT-incidentrespons en herstel: offline back-ups, hersteltests, draaiboek, tabletop",
+   "v6": 0.0,
+   "years": [
+    0.8,
+    0.4,
+    0.3
+   ],
+   "total": 1.5,
+   "label": "aanname",
+   "change": "C7"
+  },
+  {
+   "line": "Beveiligde overdracht IT → OT: ondertekening, staging en testopstelling per lijnklasse",
+   "v6": 0.0,
+   "years": [
+    0.4,
+    0.3,
+    0.0
+   ],
+   "total": 0.7,
+   "label": "aanname",
+   "change": "C17"
+  },
+  {
+   "line": "NIS2: nulmeting, meldproces, training van de Raad en het management",
+   "v6": 0.0,
+   "years": [
+    0.3,
+    0.1,
+    0.0
+   ],
+   "total": 0.4,
+   "label": "aanname",
+   "change": "C15"
+  },
+  {
+   "line": "Sensoren en lijnkoppeling (30 / 72 / 18 lijnen, ≈ € 0,1 mln per lijn)",
+   "v6": 12.0,
+   "years": [
+    3.0,
+    7.2,
+    1.8
+   ],
+   "total": 12.0,
+   "label": "aanname",
+   "change": "-"
+  },
+  {
+   "line": "AI-camera's kwaliteit (≈ 60 stations)",
+   "v6": 5.0,
+   "years": [
+    0.0,
+    4.0,
+    1.0
+   ],
+   "total": 5.0,
+   "label": "aanname",
+   "change": "-"
+  },
+  {
+   "line": "Energiemetering, 10 fabrieken",
+   "v6": 2.0,
+   "years": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "total": 2.0,
+   "label": "aanname",
+   "change": "-"
+  },
+  {
+   "line": "Mensen en verandering: training, ambassadeurs, programma",
+   "v6": 6.0,
+   "years": [
+    2.0,
+    2.5,
+    1.5
+   ],
+   "total": 6.0,
+   "label": "aanname",
+   "change": "-"
+  },
+  {
+   "line": "OT-nulmeting en assetinventaris, 10 fabrieken",
+   "v6": 1.0,
+   "years": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "total": 1.0,
+   "label": "aanname",
+   "change": "-"
+  },
+  {
+   "line": "OEE-definitie, nulmeting in 10 fabrieken en batenmeting (Finance)",
+   "v6": 0.5,
+   "years": [
+    0.5,
+    0.2,
+    0.0
+   ],
+   "total": 0.7,
+   "label": "aanname",
+   "change": "C4"
+  },
+  {
+   "line": "Maximo-koppeling (2027) en MES-groepssjabloon met data-integratie (2028)",
+   "v6": 2.0,
+   "years": [
+    0.4,
+    2.0,
+    0.0
+   ],
+   "total": 2.4,
+   "label": "aanname",
+   "change": "C13"
+  },
+  {
+   "line": "Legacy-migratie: alleen-lezende gateways (18 lijnen × € 0,15 mln)",
+   "v6": 2.7,
+   "years": [
+    0.0,
+    0.0,
+    2.7
+   ],
+   "total": 2.7,
+   "label": "aanname",
+   "change": "C16"
+  },
+  {
+   "line": "Security- en continuïteitstests per batch, pentest, privacytoets",
+   "v6": 1.8,
+   "years": [
+    0.5,
+    0.8,
+    0.5
+   ],
+   "total": 1.8,
+   "label": "aanname",
+   "change": "-"
+  }
+ ],
+ "invest_year": [
+  21.1,
+  24.4,
+  9.8
+ ],
+ "invest_total": 55.3,
+ "run_lines": [
+  {
+   "line": "Platform, cloud en licenties",
+   "years": [
+    2.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0
+   ],
+   "change": "-"
+  },
+  {
+   "line": "Data- en AI-team, OT-securitymonitoring (SOC)",
+   "years": [
+    1.5,
+    2.0,
+    2.5,
+    2.5,
+    2.5
+   ],
+   "change": "-"
+  },
+  {
+   "line": "Beheer hardware en modellen",
+   "years": [
+    0.5,
+    1.0,
+    1.5,
+    1.5,
+    1.5
+   ],
+   "change": "-"
+  },
+  {
+   "line": "Governance: RTE, value office, register",
+   "years": [
+    0.3,
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "change": "-"
+  },
+  {
+   "line": "Digital champions (0,5 fte per fabriek)",
+   "years": [
+    0.2,
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "change": "-"
+  },
+  {
+   "line": "Doorlopend leren (na het programma)",
+   "years": [
+    0.0,
+    0.0,
+    0.0,
+    0.5,
+    0.5
+   ],
+   "change": "-"
+  },
+  {
+   "line": "Licenties passieve OT-monitoring, 10 fabrieken",
+   "years": [
+    0.3,
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "change": "C1"
+  },
+  {
+   "line": "Incidentrespons: retainer, jaarlijkse tabletop, hersteltests",
+   "years": [
+    0.2,
+    0.3,
+    0.3,
+    0.3,
+    0.3
+   ],
+   "change": "C7"
+  },
+  {
+   "line": "NIS2-naleving: meldingen, audit, bestuurstraining",
+   "years": [
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1
+   ],
+   "change": "C15"
+  }
+ ],
+ "run_year": [
+  5.1,
+  7.9,
+  8.9,
+  9.4,
+  9.4
+ ],
+ "base": {
+  "benefits": [
+   1.8,
+   15.4,
+   33.2,
+   37.9,
+   37.9
+  ],
+  "invest": [
+   21.1,
+   24.4,
+   9.8,
+   0.0,
+   0.0
+  ],
+  "run": [
+   5.1,
+   7.9,
+   8.9,
+   9.4,
+   9.4
+  ],
+  "net": [
+   -24.4,
+   -16.9,
+   14.5,
+   28.5,
+   28.5
+  ],
+  "cum": [
+   -24.4,
+   -41.4,
+   -26.9,
+   1.6,
+   30.1
+  ],
+  "payback": 3.9,
+  "npv3": -25.7,
+  "npv5": 14.7,
+  "npv7": 14.7
+ },
+ "pl": [
+  {
+   "year": 2027,
+   "benefits": 1.8,
+   "run": -5.1,
+   "ebitda": -3.3,
+   "depr": -4.2,
+   "ebit": -7.6
+  },
+  {
+   "year": 2028,
+   "benefits": 15.4,
+   "run": -7.9,
+   "ebitda": 7.5,
+   "depr": -9.1,
+   "ebit": -1.6
+  },
+  {
+   "year": 2029,
+   "benefits": 33.2,
+   "run": -8.9,
+   "ebitda": 24.3,
+   "depr": -11.1,
+   "ebit": 13.2
+  },
+  {
+   "year": 2030,
+   "benefits": 37.9,
+   "run": -9.4,
+   "ebitda": 28.5,
+   "depr": -11.1,
+   "ebit": 17.4
+  },
+  {
+   "year": 2031,
+   "benefits": 37.9,
+   "run": -9.4,
+   "ebitda": 28.5,
+   "depr": -11.1,
+   "ebit": 17.4
+  }
+ ],
+ "sensitivity": {
+  "basis": {
+   "payback": 3.9,
+   "npv5": 14.7,
+   "npv7": 49.3
+  },
+  "verkoopbaar_25": {
+   "payback": 5.6,
+   "npv5": -15.9,
+   "npv7": 4.4
+  },
+  "verkoopbaar_0": {
+   "payback": null,
+   "npv5": -46.5,
+   "npv7": -40.4
+  },
+  "oee_2pt": {
+   "payback": 4.9,
+   "npv5": -5.7,
+   "npv7": 19.4
+  },
+  "vertraging_1jr": {
+   "payback": 5.1,
+   "npv5": -12.7,
+   "npv7": 21.9
+  },
+  "kosten_plus_25": {
+   "payback": 4.8,
+   "npv5": -5.3,
+   "npv7": 26.4
+  }
+ },
+ "npv7": 49.3,
+ "downside": {
+  "payback": 8.0,
+  "npv5": -45.1,
+  "npv7": -26.4,
+  "cum": [
+   -30.1,
+   -63.1,
+   -73.7,
+   -61.4,
+   -46.0,
+   -30.7,
+   -15.3,
+   0.0
+  ],
+  "desc": "25% verkoopbaar, uitrol 1 jaar later, kosten +15%"
+ },
+ "stop_gate1": {
+  "spent_tranche1": 21.1,
+  "cash_2027": -24.4,
+  "exposure": 24.4,
+  "exposure_downside": 30.1,
+  "batch1_runrate": 7.0,
+  "security_baseline": 7.6,
+  "note": "Bij stop na poort 1 is de blootstelling tranche 1 plus runkosten 2027 min de baten van 2027; batch 1 blijft draaien en de securitybasis in alle tien fabrieken blijft staan."
+ },
+ "incident_illustration": {
+  "revenue_per_plant_day": 0.8,
+  "contribution_per_plant_day": 0.38,
+  "two_weeks_one_plant": 3.8,
+  "note": "10 productiedagen stilstand in één fabriek; omzet € 2,0 mld / 10 fabrieken / 250 dagen × 47% marge. Eigen schatting."
+ },
+ "gates": [
+  {
+   "gate": "Poort 1",
+   "when": "december 2027",
+   "releases": "tranche 2",
+   "amount": 24.4,
+   "batch": "volgende batches (7 fabrieken, 72 lijnen)",
+   "waarde": [
+    "OEE-nulmeting met de groepsdefinitie in alle 10 fabrieken",
+    "Juistheid van onderhoudsmeldingen ≥ 70% over ≥ 3 maanden (batch 1)",
+    "≥ 60% van de bevestigde meldingen wordt een werkorder in Maximo",
+    "OEE batch-1-lijnen ≥ +1 punt t.o.v. nulmeting",
+    "Sales bevestigt het volumeplan 2028 met ≥ 40% verkoopbaar deel; Finance valideert"
+   ],
+   "risico": [
+    "Geen OT-incident veroorzaakt door het programma, aangetoond met OT-monitoring in alle 10 fabrieken",
+    "18 XP-lijnen geïsoleerd, of een getekende tijdgebonden risicoacceptatie met compenserende maatregelen",
+    "IDMZ live in alle 10 fabrieken; OEM-tunnels dicht waar de jump-host getest is",
+    "Herstel van PLC-configuratie getest op ≥ 95% van de batch-1-lijnen binnen de RTO; tabletop gehouden",
+    "Open uitzonderingen binnen de risicobereidheid, elk met einddatum; NIS2-verbeterplan vastgesteld"
+   ],
+   "gereedheid": [
+    "Per fabriek van de volgende batch: OT-nulmeting, IDMZ geaccepteerd door de A&SB, champion benoemd",
+    "Onderhoudsvensters gepland; Maximo-koppeling beschikbaar",
+    "≥ 80% van de batch-1-ploegen getraind",
+    "Go/no-go van elke plantmanager"
+   ]
+  },
+  {
+   "gate": "Poort 2",
+   "when": "december 2028",
+   "releases": "tranche 3",
+   "amount": 9.8,
+   "batch": "legacy-batch (18 lijnen)",
+   "waarde": [
+    "OEE batch-1-lijnen ≥ +2 punten, lijnen van de volgende batches ≥ +1 punt",
+    "Gerealiseerde baten 2028 ≥ 80% van plan (Finance)",
+    "Juistheid AI-kwaliteitsmeldingen ≥ 90%",
+    "Sales bevestigt volumeplan 2029"
+   ],
+   "risico": [
+    "Geen OT-incident door het programma",
+    "Doelbeveiligingsniveau (IEC 62443 SL-T) gehaald in de zones van alle live fabrieken; pentest per fabriek",
+    "OEM-tunnels dicht in alle fabrieken",
+    "Herstel getest op alle live lijnen",
+    "Ontwerp legacy-migratie goedgekeurd door de A&SB"
+   ],
+   "gereedheid": [
+    "Gateway-ontwerp per legacy-lijn getest",
+    "Ploegen van de legacy-lijnen getraind",
+    "Go/no-go per legacy-lijn"
+   ]
+  }
+ ],
+ "gate_outcomes": [
+  [
+   "Opschalen",
+   "Alle drie criteria gehaald",
+   "De Raad geeft de volgende tranche vrij; de volgende batch start"
+  ],
+  [
+   "Doorgaan",
+   "Lopende batch op koers, bewijs nog onvolledig",
+   "Huidige batch loopt door; geen nieuwe tranche; herbeoordeling binnen drie maanden"
+  ],
+  [
+   "Aanpassen",
+   "Eén criterium niet gehaald, oorzaak bekend",
+   "Scope of ontwerp wordt aangepast; nieuw voorstel aan de Raad; tranche blijft dicht"
+  ],
+  [
+   "Stoppen",
+   "Waarde of risico structureel niet gehaald",
+   "Geen nieuwe tranche; lopende batches blijven draaien; uitgegeven tranches zijn verzonken; de securitybasis blijft"
+  ]
+ ],
+ "basis": [
+  [
+   "10 fabrieken, 120 lijnen (102 standaard, 18 legacy)",
+   "groep",
+   "Concept business case (v1) en werkdeck; werkhypothese, te bevestigen door de OT-nulmeting"
+  ],
+  [
+   "Omzet alle fabrieken € 2,0 mld",
+   "aanname",
+   "Eigen schatting; plausibel naast Ariston (€ 2,7 mld) en BDR Thermea (€ 1,9 mld) (bron V1, V2)"
+  ],
+  [
+   "OEE 65% → 68% (groepsdefinitie)",
+   "aanname",
+   "Benchmark 60–67% typisch, leveranciersdata (bron V8); +3 punten eigen schatting"
+  ],
+  [
+   "Verkoopbaar deel 50%",
+   "aanname",
+   "Eigen schatting; Sales is eigenaar en valideert vóór poort 1"
+  ],
+  [
+   "Brutomarge 47%",
+   "aanname",
+   "Afgeleid van Ariston: materiaal 45,3% + diensten 18,2% van de omzet (bron V1); te bevestigen door Finance"
+  ],
+  [
+   "Onderhoud −10% op € 40 mln",
+   "aanname",
+   "Benchmark −5 tot −10% onderhoudskosten (bron V4); basisbedrag eigen schatting"
+  ],
+  [
+   "Afkeur −20% op € 40 mln",
+   "aanname",
+   "Benchmark −10 tot −20% afkeur met AI-inspectie (bron V6); basisbedrag eigen schatting"
+  ],
+  [
+   "Energie −8% op € 30 mln",
+   "aanname",
+   "Benchmark 3–10% (bron V7); basisbedrag eigen schatting"
+  ],
+  [
+   "Discontovoet 8%",
+   "aanname",
+   "WACC-studie KPMG (bron V10)"
+  ],
+  [
+   "Go-live-effecten 25% / 37,5% / 37,5%",
+   "aanname",
+   "Eigen schatting na herplanning C1: batch 1 Q3 2027, volgende batches Q2–Q4 2028, legacy Q2–Q4 2029"
+  ],
+  [
+   "Kosten segmentatie (bottom-up)",
+   "aanname",
+   "Eigen schatting: hardware, € 1.200 per engineeringdag, leverancier, stilstand € 0,0013 mln per lijnuur"
+  ],
+  [
+   "Kosten OT-monitoring, XP-isolatie, IR, overdracht, NIS2",
+   "aanname",
+   "Eigen schatting; geen openbare benchmark gevonden"
+  ]
+ ]
+}
