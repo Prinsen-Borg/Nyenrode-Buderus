@@ -1,46 +1,38 @@
-# 03 · Case objectives scorecard
+# 03 · Case objectives scorecard, round 2
 
-Each requirement from the export prompt (R1–R15) and the central question, checked against the Point of View (`exports/buderus-point-of-view.pdf`) and the board deck (`exports/buderus-board-deck.pdf`).
+Each requirement from the export prompt (R1–R15) and the central question, checked against the round-2 Point of View (`exports/buderus-point-of-view.pdf`, body 8 pages, appendix A–I) and board deck (`exports/buderus-board-deck.pdf`, 10 slides). Round 1 is in `exports/round-1/review/03-case-objectives.md`.
 
-**Reviewers**
-- **A**: IT strategy professor
-- **B**: IT/OT enterprise architect
-- **C**: OT cyber lead
+**Reviewers:** **A** IT strategy professor · **B** IT/OT enterprise architect · **C** OT cyber lead. Full texts and the joint statement: `02-agent-review.md`.
 
-Their full texts are in `02-agent-review.md`.
+**Status:** **met** = covered, no reviewer disputes it · **partly** = covered, but a reviewer found a substantive gap · **missing** = not covered. The status is the editor's judgement after the discussion round. **Movement:** ↑ better status, ↓ worse status, = same status (the text says whether the gap got smaller or larger). The deliverables were **not** changed in response to the reviews.
 
-**Status**
-- **met**: covered, and no reviewer disputes it
-- **partly**: covered, but a reviewer found a substantive gap
-- **missing**: not covered
-
-The status column is the editor's judgement after both review rounds. The deliverables were **not** changed in response to the reviews.
-
-| ID | Requirement | PoV | Deck | Status | Evidence | Reviewer views | Gap |
-|---|---|---|---|---|---|---|---|
-| CQ | Central question: optimise IT/OT governance so that data, AI and IoT become structural in production and maintenance, with grip on safety, continuity and scalability | Thesis box, §1–§8 | 1, 2 | met | One board choice, five decisions, governance + architecture + roadmap answer the question | A: clear position, one cut answers the tension. B, C: architecture sound | Grip on continuity is weakened by the missing incident-response/recovery block (C) |
-| R1 | Updated business case based on the pilot results | §2, App. G | 3 | partly | V6: € 48 mln, payback 3,4 jaar, NPV5 € 29,8 mln, sensitivities, downside, stop cost; V5→V6 bridge | A: honest, reconciles. B: runway/tranche contradiction makes 2028 benefits (€ 18,6 mln) unsafe; segmentation and MES template under-costed. C: OT monitoring/SOC not budgeted | Case has no pilot figures, so benefits are assumptions. Re-sequencing (B, C) would change tranche 1 and payback |
-| R2 | Governance between Operations, Business, Finance, IT and OT | §3, App. E | 5 | partly | Steering Group with all functions; Architecture & Security Board; ART | A: good separation of roles. A, B: Sales (owner of 61% of value) missing from SG and RACI | Sales not in the governance |
-| R3 | Decision-making, mandates and escalation lines | §3, Fig. 2 | 5 | partly | SG advises, board releases tranche, plant go/no-go, CISO block, five escalation lines | All three: gates have no thresholds; plant veto unbounded. C: security disputes must reach the board, not stop at Operations | Quantitative gate criteria; bounded veto with time-limited risk acceptance |
-| R4 | Edge/cloud/hybrid choice and IoT/data/AI platform | §5, Fig. 3 | 7 | met | Hybrid, federated; IDMZ; control and MES local; OPC UA/MQTT; platform review Q1 2027 | B: explicit and sound; slide 7 is the best slide. B: lock-in only at protocol level; OEE location (edge vs cloud) unstated; data volume ignored | Lock-in exit criteria for edge/MLOps/lakehouse; OEE computed at edge/MES |
-| R5 | Roles of Group IT, plant management, engineering/OT, agile teams, security | §3, §7, App. E | 7, 8 | met | RACI with one A per row; owners on the architecture diagram | No reviewer disputes | — |
-| R6 | IT/OT talent management | §7 | 8 | met | Build/buy/borrow, career path technician → OT/IT integrator, rotation | No reviewer disputes | — |
-| R7 | Skills development (data, analytics, AI, OT/IT) | §7 | 8 | partly | Measure first, champions, learning per batch, € 6 mln | A, B, C: "the case mentions a skills gap" is not in the case | Label the skills gap as a hypothesis |
-| R8 | Cyber, privacy, OT and third-party risks (7 topics) | §4, App. F | 6 | partly | All 7 topics + privacy with measure, track and phase | C: no incident response/recovery, no NIS2; risk #1 (high/high) left open in 7 plants until 2028, XP isolation 2029; OEM tunnels closed before the jump-host exists; downward flows (models, patches) unsecured. A, C: works council and worker monitoring by cameras | IR/recovery block; re-sequence security; NIS2 applicability; OR consent |
-| R9 | Measures linked to COBIT 2019 | §4, App. D | 6 | partly | 19 objectives mapped to risks | C: codes without owner, practice or metric ("decorative"); DSS02, APO09, BAI07 missing. A: EDM01 missing, no capability levels | Owner + key practice + KPI per objective |
-| R10 | Business Model & AI Canvas, BAM, Gartner top 3 | App. A–C | 4 | partly | BMC grid, AI Canvas, BAM used for the cut, Gartner top 3 with reasons | A: Gartner weak (condition monitoring is not Physical AI; wavering on #3). A, B: Gartner and use-case value do not belong on one slide. Gartner list not verified at the source (OI-11) | Verify the list; re-motivate or swap #3; tie each trend to a decision |
-| R11 | PoV paper with business case, process/OT impact and change management | Whole paper; §6, §7 | 8, 10 | partly | 7-page body, process/OT impact table, failure modes, change approach | A: no process/OT impact slide; draft text left in ("open voor de groep", build-environment note, V5 history). pov-check: thematic body, no separate conclusion | Remove draft residue; process slide; position-paper shape |
-| R12 | Max. five board decisions | Decisions box | 1, 10 | met | Five decisions, identical in PoV, slide 1 and slide 10 (string check) | B first: slide 10 repetition wastes a slide; final (all three): keep as bookend, condense to one line each, add a dependency view. All: decision 4 should include NIS2 applicability and the OT risk appetite | Decision 3 amount (€ 48 mln vs € 37 mln in the image) still needs group sign-off (OI-03) |
-| R13 | Core tension: group standards vs plant-specific OT limits | Thesis, §5, App. B | 2, 7 | met | One cut: central what can be shared, local what must keep running; BAM; group vs plant table | A, B: strong and well grounded | — |
-| R14 | SAFe and chain integration | §8 | 8, 9 | partly | One ART, PI-planning per quarter, SAFe cycle on the roadmap | A: stops at the ART; no LPM, epics, lean budgets. B: one sentence on tranches as guardrail suffices. B: Maximo integration (chain) arrives a year after the use case that needs it | Portfolio-level sentence; move minimal Maximo link into 2027 |
-| R15 | CFO lens: investment, payback, risk | §2, App. G | 3 | met | Payback, NPV, four sensitivities, downside 6,8 jaar, stop cost € 16–22 mln | A: mature, checks out. A: downside only in speaker notes; Sales should own the sellable-output assumption | Show the downside on slide 3 |
+| ID | Requirement | PoV | Deck | Round 1 | Round 2 | Movement | Evidence now | Remaining gap (reviewer) |
+|---|---|---|---|---|---|---|---|---|
+| CQ | Central question: IT/OT governance so that data, AI and IoT become structural, with grip on safety, continuity and scalability | Thesis, §1–§8 | 1, 2, 10 | met | met | = | One board choice, five decisions; continuity now backed by the security-baseline year and an incident-response block | Isolation authority and RPO missing (C) |
+| R1 | Updated business case based on the pilot results | §2, App. G, H | 3 | partly | partly | = (gap moved) | V7: € 55,3 mln, 2,9 jaar, NPV5 € 66,6 mln; voorzichtig 3,9 jaar; 0% / 25% sellable; downside; stop cost; assumption register | Headline rests on raised assumptions (A-N1, all three); OEE excludes planned downtime (B-N4); 47% margin not derivable (A-N3); € 7,6 mln baseline not traceable (A, C-N13) |
+| R2 | Governance between Operations, Business, Finance, IT and OT | §3, Fig. 2 | 5 | partly | met | ↑ | Sales in the Steering Group and owner of the volume benefit; SG advises, board funds, A&SB, CISO block | Sales "confirms" but has no budget commitment (A-N8) |
+| R3 | Decision-making, mandates and escalation lines | §3, App. E | 5 | partly | partly | = (gap smaller) | Numeric gate criteria and four gate outcomes (closed); six-month risk acceptances | Plant veto unbounded in the decision text; no named authority to isolate a plant (C-N3); acceptance signatory and renewal rule (C-N10) |
+| R4 | Edge/cloud/hybrid choice and IoT/data/AI platform | §5, Fig. 3 | 7 | met | partly | ↓ | Hybrid, federated, IDMZ in all plants by end 2027, one AI autonomy table, signed IT→OT chain | Category B writes to the PLC without a designed conduit (B-N2, high); data volume and lock-in below the protocol layer (B) |
+| R5 | Roles of Group IT, plant management, engineering/OT, agile teams, security | §3, §7 | 5, 8 | met | met | = | Roles in prose (RACI removed from the paper, kept in the sync files) | Incident command: plant manager and CISO both "lead" (C) |
+| R6 | IT/OT talent management | §7 | 8 | met | met | = | Build/buy/borrow, career path, rotation | — |
+| R7 | Skills development (data, analytics, AI, OT/IT) | §7 | 8 | partly | met | ↑ | The skills gap is now labelled a case fact; the reviewers got the full case text and agree | — |
+| R8 | Cyber, privacy, OT and third-party risks | §4, App. F | 6 | partly | partly | = (gap smaller) | Security baseline in all ten plants in 2027; IR/recovery; NIS2 row; exposure table per plant group; jump-host order; IT→OT chain | XP drops to "laag" on a read-only gateway (B-N7, C-N1); NIS2 framed as future project (C-N2); jump host in February before seven IDMZs (C-N4); supplier compromise (C-N8); works council (A, C) |
+| R9 | Measures linked to COBIT 2019 | §4, App. D | 6 | partly | partly | = (gap smaller) | Names in plain language with meaning; DSS02, DSS04, EDM01 added | No owner, practice or metric per objective, although the §4 title promises an owner (A-N10, C) |
+| R10 | Business Model & AI Canvas, BAM, Gartner top 3 | App. A–C | 4 | partly | partly | = | Top 3 decided (Physical AI, AI Security Platforms, DSLM); Gartner names confirmed through the press release | Physical AI a stretch; trends drive no decision; Gartner still shares slide 4 with use-case value (A) |
+| R11 | PoV with business case, process/OT impact and change management | Whole paper; §6, §7 | 4, 10 | partly | partly | = (gap moved) | 8-page body with alternatives in §1; process/OT impact in §6; draft text "open voor de groep" removed | No process/OT impact slide in the deck (A); residue: "versie 6/7", "C1", repository path, "bron V-n" codes (A-N6, B-N11) |
+| R12 | Max. five board decisions | Decisions box | 1, 10 | met | met | = | Five decisions, word-for-word identical (string check; A checked by hand) | Decision 4 NIS2 wording vs *aanname* tag (A-N7; joint wording proposed); slide 10 repetition (B) |
+| R13 | Core tension: group standards vs plant-specific OT limits | Thesis, §5, App. B | 2, 7 | met | met | = | One cut: shared = standard, must-keep-running = local | — |
+| R14 | SAFe and chain integration | §8, §6 | 4, 9 | partly | partly | = (gap moved) | Maximo link in H1 2027; runway one batch ahead for IDMZs | Pilot plant has no Maximo, so a gate-1 criterion cannot be measured there (B-N1, high); MES template just in time (B-N8); no portfolio level (A) |
+| R15 | CFO lens: investment, payback, risk | §2, App. G | 3 | met | partly | ↓ | Full sensitivity table incl. voorzichtig, 0% sellable and downside; stop cost € 23,2 mln | Headline 2,9 jaar not defensible as base (A-N1); gates not tied to the plan (A-N2); stop cost net and downside only in notes (A-N5) |
 
 ## Summary
 
-| Status | Count | IDs |
-|---|---|---|
-| met | 7 | CQ, R4, R5, R6, R12, R13, R15 |
-| partly | 9 | R1, R2, R3, R7, R8, R9, R10, R11, R14 |
-| missing | 0 | — |
+| Status | Round 1 | Round 2 | IDs round 2 |
+|---|---|---|---|
+| met | 7 | 7 | CQ, R2, R5, R6, R7, R12, R13 |
+| partly | 9 | 9 | R1, R3, R4, R8, R9, R10, R11, R14, R15 |
+| missing | 0 | 0 | — |
 
-Cross-cutting gap found by all three reviewers: facts that are not in the case are stated as case facts. This covers 10 plants, 120 lines, 18 XP/Profibus lines, flat networks, OEM tunnels and the skills gap (PoV p.1–2, p.6; slide 2).
+**Movement.** Two objectives moved up (R2 Sales in governance, R7 skills gap as case fact) and two moved down (R4 because of the undesigned category-B write path, R15 because the headline payback now rests on raised assumptions). Inside the "partly" group the gaps got smaller for R3, R8 and R9: the round-1 findings on gate thresholds, risk sequencing, incident response and invented facts are closed. The reviewer scores rose from 6,0–6,5 to 7,0–7,5.
+
+**Cross-cutting gap round 2.** The documents claim slightly more than the plan delivers: a payback on raised assumptions, an XP risk that drops without replacement, recovery "in all ten plants" tested only in batch 1, and a jump host before its IDMZ. All three reviewers say these are fixable in text and tables before 16 December, with no new strategy.
