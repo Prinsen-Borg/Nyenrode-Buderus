@@ -230,7 +230,7 @@ SL.append(slide(8, "05 · Future state architecture & IT org design", "Een centr
                 "€ 6 mln investering plus de champions in de runkosten."))
 
 # 9 -------------------------------------------------------------------------
-SL.append(slide(9, "06 · Program structure & roadmap", "Eerst een fundamentjaar in alle fabrieken, dan twee batches achter poorten",
+SL.append(slide(9, "06 · Program structure & roadmap", "Eerst een fundamentjaar, dan twee batches achter poorten",
                 f'<div style="font-size:17px">{roadmap_diagram()}</div>', h1cls="one", notes=
                 "2027 heet nu 'Fundament & bewijzen': in alle tien fabrieken OT-monitoring, isolatie van de XP-lijnen, OT-DMZ, jump-host, incidentrespons met "
                 "getest herstel en de NIS2-maatregelen, plus de OEE-nulmeting. Batch 1 (pilot + 2 fabrieken, 30 lijnen) gaat in Q3 2027 live. Poort 1 in "
