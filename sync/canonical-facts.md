@@ -1,100 +1,117 @@
-# Canonical facts
+# Canonical facts (round 2)
 
-The single list of agreed values. Every deliverable takes its values from here. Label: **case** (case text), **roadmap** (leading roadmap), **gov** (governance proposal / risk analysis), **BC v6** (business case V6, `deliverables/business-case/model_v6.py`), **bron** (public source in `context/sources.md`), **aanname** (group assumption). Status per step at the bottom.
+The single list of agreed values. Every deliverable takes its values from here. Round 2 (4 December 2026); the round-1 list is in `sync/round-1/canonical-facts.md`.
+
+**Labels (C9):**
+- **case fact**: stated in the case text (`materials/case/case-description-group-3.jpg`).
+- **group input**: provided by the group in the repo (concept, drafts, roadmap, governance proposal, own estimates). Facts about the as-is are *working hypotheses* to be confirmed by the OT baseline.
+- **assumption**: with its basis, either a cited source (code in `context/sources.md`) or "own estimate" with reasoning.
+
+Model figures come from `deliverables/business-case/model_v7.py` → `sync/model-v7.json` (BC V7).
 
 ## 1. Case and people
 
 | Fact | Value | Label |
 |---|---|---|
-| Company | Buderus (fictional), multinational in the energy sector, several production and assembly sites | case |
-| CEO | Bert Smit | case |
-| CFO | Hubert Zwiers | case |
-| CIO (author, presenter) | Louw Fokker | case |
-| Supervisory board | Raad van Commissarissen (RvC); has approved investment budget for IoT, AI/ML, data platforms and training; amount not given | case |
-| Board meeting | 16 december 2026 (directieoverleg) | case |
-| Working model | SAFe | case |
-| Pilot | One site; sensor data to monitor installations and products online; **no figures in the case** | case |
-| Plants / lines | 10 plants, 120 lines, of which 102 standard and 18 legacy | aanname (group concept), used since BC v2 |
-| Revenue all plants | € 2,0 mld | aanname, plausibility check bron V1/V2 |
+| Company | Buderus (fictional), multinational in the energy sector, several production and assembly sites | case fact |
+| Demand and pressure | Demand grew through the energy transition; pressure on production efficiency, quality and operating costs | case fact |
+| Landscape | Mix of legacy applications, industrial systems, sensors and local OT solutions | case fact |
+| Pilot | One site, successful, sensor data to monitor installations and products online; potential for predictive maintenance, higher availability, better quality; **no figures in the case** | case fact |
+| Constraints | OT business-critical; not all equipment easy to integrate; reluctance towards changes that could affect production continuity | case fact |
+| Skills | "Een duidelijke achterstand in data-, analytics-, AI- en OT/IT-integratieskills" | **case fact** (round-1 reviewers wrongly called this invented) |
+| Budget | Supervisory board (RvC) approved investment budget for IoT, AI/ML, data platforms and training; amount not given | case fact |
+| People | CEO Bert Smit; CFO Hubert Zwiers (interested, critical on investment, payback, risk); CIO Louw Fokker (author) | case fact |
+| Board meeting | 16 december 2026 (directieoverleg) | case fact |
+| Working model | SAFe | case fact |
+| Plants / lines | 10 plants, 120 lines, of which 102 standard and 18 legacy | group input (concept v1), working hypothesis |
+| Legacy details | 18 legacy lines on Windows XP/7, S7-300 on Profibus; flat plant networks; OEM tunnels (TeamViewer/VPN); Maximo per plant; pilot on Hydra MES | group input (architecture deck v1), working hypothesis for the OT baseline |
+| Revenue all plants | € 2,0 mld | assumption, own estimate, plausibility check bron V1/V2 |
 
-## 2. Roadmap (step 1)
-
-| Fact | Value | Label |
-|---|---|---|
-| Title | Buderus ICT-roadmap 2027–2029 | roadmap |
-| Outcomes | hogere OEE • minder stilstand • betere kwaliteit • lagere kosten | roadmap |
-| Phases | 2027 Bewijzen & leren · 2028 Opschalen & standaardiseren · 2029 Optimaliseren & uitbreiden | roadmap |
-| Tracks | 01 Business & toepassingen · 02 Architectuur & data · 03 IT/OT & beveiliging · 04 Governance & SAFe · 05 Mensen & verandering | roadmap |
-| Batch 1 (2027) | Pilotfabriek + 2 fabrieken; standaardlijnen; voorspellend onderhoud en live OEE | roadmap |
-| Volgende batches (2028) | Standaardlijnen in de overige 7 fabrieken | roadmap + aanname (7) |
-| Legacy-batch (2029) | 18 legacy-lijnen | roadmap |
-| Gates | Poort 1 (eind 2027), poort 2 (eind 2028); criteria waarde • risico • gereedheid | roadmap |
-| Gate outcomes | Doorgaan • Aanpassen • Opschalen • Stoppen | roadmap |
-| SAFe cycle | Prioriteren → PI-plan → Bouwen → Valideren → Meten → Leren → Aanpassen | roadmap |
-| Use-case sequence | 2027 voorspellend onderhoud + live OEE · 2028 AI-kwaliteitscontrole · 2029 AI-energieoptimalisatie | roadmap |
-
-## 3. Governance and risk (step 2)
+## 2. Roadmap (step 1, round 2)
 
 | Fact | Value | Label |
 |---|---|---|
-| Bodies | Raad van Bestuur · Digital Operations Steering Group · Architecture & Security Board · ART "Digital Operations" | gov |
-| Steering Group members | Operations, Finance, CIO/Group IT, OT/Engineering, CISO/privacy, business owners, fabrieken | gov |
-| Steering Group chair | Voorstel: COO, CIO vicevoorzitter (zoals boarddeck v3); definitief bij instelling in januari | gov + deck v3 (open point 10) |
-| Steering Group role at a gate | Adviseert; de Raad besluit over de tranche | gov |
-| Plant manager | Eigen go/no-go vóór elke test of livegang met productie-impact; kan direct pauzeren; geen centraal besluit heft dit op | gov |
-| CISO | Kan een uitrol blokkeren boven de risicobereidheid | gov |
-| Use-case gates | G0 selectie · G1 ontwerp en investering · G2 plant gereed en test · G3 waardebewijs en opschaling (binnen elke batch) | gov |
-| Cadence | Steering Group maandelijks; PI-planning per kwartaal met de fabrieken; PI-planning neemt geen investerings- of risicobesluiten | gov + deck v3 |
-| Exceptions | Architecture & Security Board beslist over tijdgebonden uitzonderingen, na bevestiging door de CISO dat het restrisico binnen de risicobereidheid blijft; aanvrager beslist niet mee | gov + deck v3 |
-| Benefits ownership | Business owner eigenaar van uitkomst, adoptie en gerealiseerde baten; Finance valideert business case, meetmethode en baten vóór elke poort | gov + deck v3 |
-| Register | Eén centraal register voor besluiten, risico-eigenaren en uitzonderingen | gov + deck v3 |
-| Escalation | Risico in fabriek → plantmanager pauzeert, OT onderzoekt · afwijking standaard → geen uitrol tot A&SB beslist · security boven bereidheid → CISO blokkeert → SG → Raad · baten/budget → SG, buiten mandaat → Raad · incident meer fabrieken → COO, CIO, CISO; SG coördineert herstel | gov + deck v3 |
-| Gate fail | Toepassing wordt aangepast, beperkt, uitgesteld of gestopt; geen automatische groepsbrede uitrol | gov + deck v3 |
-| Write-back to control | Alleen met aparte safety- (OT/Engineering), change- en securitygoedkeuring (CISO) plus go/no-go plantmanager | gov |
-| Risks | 7 prioritised (P1 cyber OT/IT-grens … P7 leveranciersafhankelijkheid) + privacy as release condition | gov (risk slide v2) |
-| COBIT 2019 objectives used | EDM02, EDM03, APO05, APO07, APO10, APO12, APO13, APO14, BAI02, BAI03, BAI05, BAI06, BAI10, DSS01, DSS04, DSS05, DSS06, MEA02, MEA03 | gov + bron F1 |
+| Title | Buderus ICT-roadmap 2027–2029 | group input |
+| Outcomes | hogere OEE • minder stilstand • betere kwaliteit • lagere kosten | group input |
+| Phases | **2027 Fundament & bewijzen** (was Bewijzen & leren; OI-R2-01) · 2028 Opschalen & standaardiseren · 2029 Optimaliseren & uitbreiden | group input + C1 |
+| 2027 security baseline (all 10 plants, tranche 1) | Passive OT monitoring; cell isolation of the 18 XP lines; IDMZ in all 10 plants; redundant jump host tested with suppliers, then tunnels closed; offline backups with tested restore; NIS2 measures | C1, C7, C12, C15, C17 |
+| Batch 1 | Pilot plant + 2 plants, 30 standard lines; PdM + live OEE; **live Q3 2027** | group input + C1 |
+| Volgende batches | 7 plants, 72 standard lines; **live Q2–Q4 2028** | group input + C1 |
+| Legacy-batch | 18 legacy lines, **isolated 2027, migrated Q2–Q4 2029** | group input + C1, C16 |
+| Gates | Poort 1 december 2027 (tranche 2), poort 2 december 2028 (tranche 3); criteria waarde • risico • gereedheid | group input + C5 |
+| Gate outcomes | Opschalen • Doorgaan • Aanpassen • Stoppen | group input + C5 |
+| SAFe cycle | Prioriteren → PI-plan → Bouwen → Valideren → Meten → Leren → Aanpassen | group input |
+| Use-case sequence | 2027 voorspellend onderhoud + live OEE · 2028 AI-kwaliteitscontrole · 2029 AI-energieoptimalisatie | group input |
+| Runway rule | Runway for batch N+1 delivered while batch N rolls out; batch-2 IDMZs in H2 2027 from tranche 1; Maximo link 2027 | C12, C13 |
+| Remote-access order | Jump host live and tested with suppliers → tunnels closed per plant → break-glass fallback | C17 |
 
-## 4. Architecture (step 3)
+## 3. Governance and risk (step 2, round 2)
 
 | Fact | Value | Label |
 |---|---|---|
-| Choice | Hybride en federatief: één groepsplatform (cloud), edge + lokale MES + IDMZ per fabriek, besturing lokaal | sync 03 |
-| Platform product | Open; keuze na eisen- en leveranciersreview in Q1 2027 (Architecture & Security Board) | gov / open point 11 |
-| Protocols | OPC UA, MQTT | sync 03 |
-| MES | Lokaal per fabriek; centraal MES-sjabloon (2028), product open | sync 03 |
-| Capabilities | C1–C12; six shared by all four use cases (C2, C5, C6, C7, C8, C12) | architecture deck v1 |
-| Runway 2027 | Startplatform, datamodel v1, MLOps, edge-stack; OT-nulmeting 10 fabrieken; IDMZ in 3 fabrieken; jump-host | sync 03 |
-| Runway 2028 | Platformbouwstenen, MES-sjabloon en integratie ERP↔MES↔Maximo, vision-edge, submetering; IDMZ in alle 10 | sync 03 |
-| Runway 2029 | Platform optimaliseren; legacy isoleren, read-only gateways Profibus → OPC UA | sync 03 |
+| Bodies | Raad van Bestuur · Digital Operations Steering Group · Architecture & Security Board · ART "Digital Operations" | group input |
+| Steering Group members | Operations, **Sales**, Finance, CIO/Group IT, OT/Engineering, CISO/privacy, business owners, fabrieken | group input + C6 |
+| Steering Group chair | Voorstel: COO, CIO vicevoorzitter; definitief bij instelling in januari | group input |
+| Sales | Eigenaar van het extra volume (sellable share of the output lever, € 23,5 mln of € 37,9 mln); bevestigt vóór elke poort | C6 |
+| Board's own role | Sets OT risk appetite; releases tranches; accountable for NIS2 measures (Art. 20); joins the tabletop | C15 |
+| Plant manager | Own go/no-go; can pause at once; decides category-B AI per line at G2; time-limited risk acceptance (max. 6 months) for a deferred baseline step | group input + C8, C16 |
+| CISO | Can block above appetite; owns incident process and NIS2 reporting | group input + C7, C15 |
+| Incident reporting (NIS2) | Early warning 24 h, notification 72 h, final report one month | bron N3 |
+| NIS2 scope | Likely an "important entity" (Annex II manufacturing, large enterprise); legal scope check open | assumption with reasoning, bron N1–N2 |
+| Dutch NIS2 law | Cyberbeveiligingswet in force since 15 August 2026 | bron N4 |
+| RTO / RPO | Critical lines 8 h / 24 h · standard 24 h / 7 days · legacy 48 h / last approved configuration | assumption, own estimate |
+| Tabletop | Q3 2027, before poort 1, with plant management and the board | C7 |
+| AI autonomy | Category A (advises, person decides) by default; category B (PLC-integrated) only for AI quality reject (from 2029) and energy switching of non-production loads, per line at G2, under OT change control | C8 |
+| Risks | 15 rows (02 §2.6), priority P1–P7 as in round 1 | group input + C7, C15, C17 |
+| COBIT 2019 objectives used | EDM01, EDM02, EDM03, APO05, APO07, APO10, APO12, APO13, APO14, BAI02, BAI03, BAI05, BAI06, BAI07, BAI10, BAI11, DSS01, DSS02, DSS04, DSS05, DSS06, MEA02, MEA03 — always with name and meaning (02 §2.11) | bron F1, C11 |
+| RACI | Working document in `02-governance-risk.md` §2.5; **not in the paper** | C3 |
 
-## 5. Business case V6 (step 4)
+## 4. Architecture (step 3, round 2)
 
 | Fact | Value | Label |
 |---|---|---|
-| Investment | € 48 mln | BC v6 |
-| Tranches | € 15 mln (batch 1, besluit 16 dec 2026) · € 23 mln (volgende batches, poort 1) · € 10 mln (legacy, poort 2) | BC v6 |
-| Run costs | € 4,5 / 7,0 / 8,0 mln (2027–2029); € 8,5 mln per jaar vanaf 2030 | BC v6 |
-| Benefits per year at full roll-out | € 37,9 mln, vanaf 2030 | BC v6 (aannames + bron) |
-| Benefits 2027 / 2028 / 2029 | € 3,5 / 18,6 / 34,0 mln | BC v6 |
-| Per use case at full roll-out | Voorspellend onderhoud € 16,9 · Live OEE € 10,6 · AI-kwaliteitscontrole € 8,0 · AI-energieoptimalisatie € 2,4 mln | BC v6 |
-| Net cash flow 2027–2031 | −16,0 / −11,4 / +16,0 / +29,4 / +29,4 | BC v6 |
-| Payback | 3,4 jaar (voorjaar 2030) | BC v6 |
-| NPV (8%) | € −11,9 mln over 3 jaar; **€ 29,8 mln over 5 jaar** | BC v6 |
-| EBITDA effect | −1,0 / 11,6 / 26,0 / 29,4 / 29,4 | BC v6 |
-| Sensitivities (payback / NPV5) | 25% verkoopbaar 4,7 jr / −2,5 · OEE +2 pt 4,1 jr / 8,3 · 1 jaar later 4,5 jr / 1,8 · kosten +25% 4,0 jr / 12,2 | BC v6 |
-| Downside | 25% verkoopbaar, 1 jaar later, kosten +15%: 6,8 jaar, NPV5 € −30,7 mln | BC v6 |
-| Stop after gate 1 | € 16 mln uitgegeven (neerwaarts € 22 mln); batch 1 levert ≈ € 7,0 mln per jaar | BC v6 |
-| OEE | 65% → 68% (+5% capaciteit) | aanname |
-| Sellable share / margin | 50% / 47% | aanname / bron |
+| Choice | Hybride en federatief: één groepsplatform (cloud), edge + lokale MES + IDMZ per fabriek, besturing lokaal | group input |
+| Platform product | Open; keuze Q1 2027 | group input |
+| OEE computed | At the edge and in the local MES per line; the platform aggregates | C4 |
+| Maximo sequence | Detect (edge) → predict → advise in cockpit → **planner confirms** → work request/order in Maximo (L4) → planned and executed → findings back as labels | C13 |
+| Pilot plant Maximo | None in the as-is (Hydra MES); interim manual work request (OI-R2-07) | group input |
+| IT → OT chain | Sign → integrity check → off-line staging and test → OT change approval → edge pulls from the IDMZ → rollback | C17 |
+| Runway 2027 | Starter platform, data model + OEE definition, MLOps with signing, Maximo link; security baseline in 10 plants; IDMZ ×10 | C1, C12 |
+| Runway 2028 | Building blocks, MES template and ERP↔MES↔Maximo per plant, vision edge, sub-metering, per-line segmentation | C12 |
+| Runway 2029 | Optimise platform; read-only gateways Profibus → OPC UA; legacy migration | C12 |
+
+## 5. Business case V7 (step 4)
+
+| Fact | Value | Label |
+|---|---|---|
+| Investment | **€ 55,3 mln** | BC V7 |
+| Tranches | **€ 21,1 mln** (batch 1 + securitybasis, besluit 16 dec 2026) · **€ 24,4 mln** (volgende batches, poort 1) · **€ 9,8 mln** (legacy, poort 2) | BC V7 |
+| Run costs | € 5,1 / 7,9 / 8,9 mln (2027–2029); € 9,4 mln per jaar vanaf 2030 | BC V7 |
+| Benefits at full roll-out | € 37,9 mln per jaar, vanaf 2030 | BC V7 (assumptions) |
+| Benefits 2027 / 2028 / 2029 | € 1,8 / 15,4 / 33,2 mln | BC V7 |
+| Per use case at full roll-out | Voorspellend onderhoud € 16,9 · Live OEE € 10,6 · AI-kwaliteitscontrole € 8,0 · AI-energieoptimalisatie € 2,4 mln | BC V7 |
+| Net cash flow 2027–2031 | −24,4 / −16,9 / +14,5 / +28,5 / +28,5 | BC V7 |
+| Deepest cumulative position | € −41,4 mln (2028) | BC V7 |
+| Payback | **3,9 jaar (eind 2030)** | BC V7 |
+| NPV (8%) | € −25,7 mln over 3 jaar; **€ 14,7 mln over 5 jaar**; € 49,3 mln over 7 jaar | BC V7 |
+| EBITDA effect | −3,3 / 7,5 / 24,3 / 28,5 / 28,5 | BC V7 |
+| Sensitivities (payback / NPV5) | 25% verkoopbaar 5,6 jr / −15,9 · 0% verkoopbaar > 8 jr / −46,5 · OEE +2 pt 4,9 jr / −5,7 · 1 jaar later 5,1 jr / −12,7 · kosten +25% 4,8 jr / −5,3 | BC V7 |
+| Downside | 25% verkoopbaar, 1 jaar later, kosten +15%: 8,0 jaar, NPV5 € −45,1 mln | BC V7 |
+| Stop after poort 1 | € 24,4 mln blootstelling (neerwaarts € 30,1 mln); batch 1 levert ≈ € 7,0 mln per jaar; € 7,6 mln securitybasis blijft | BC V7 |
+| Segmentation (bottom-up) | € 8,7 mln: IDMZ € 0,25 mln × 10, € 0,045 mln × 102 lines, edge € 0,10 mln × 10, jump host € 0,6 mln; XP isolation € 0,05 mln × 18 = € 0,9 mln | BC V7, C14 (assumption, own estimate) |
+| Incident illustration | 10 days standstill in one plant ≈ € 3,8 mln contribution | own estimate |
+| OEE | **OEE = beschikbaarheid × prestatie × kwaliteit over de geplande productietijd; geplande stilstand valt buiten de noemer.** Baseline 65%, doel 68% in 2030 (+5% capaciteit, afgerond van 4,6%). The +3 points come from beschikbaarheid and prestatie; kwaliteit is valued only as scrap cost | C4; assumption (bron V8) |
+| OEE targets per phase | 2027: nulmeting in 10 fabrieken, batch 1 ≥ +1 punt · 2028: batch 1 ≥ +2, volgende batches ≥ +1 · 2029: ≥ 67% op live lijnen · 2030: 68% op alle 120 lijnen | C4, C5 |
+| Sellable share / margin | 50% (owner Sales) / 47% | assumption, own estimate / derived from bron V1 |
 
 ## 6. People (step 5)
 
 | Fact | Value | Label |
 |---|---|---|
-| Champions | 1 digital champion per fabriek (0,5 fte) | sync 05 |
-| Central data and AI team | ≈ 15 fte | aanname |
-| Target group for training | ≈ 3.000 medewerkers productie, onderhoud, engineering | aanname |
-| People investment | € 6,0 mln (2,0 / 2,5 / 1,5) | BC v6 |
+| Champions | 1 digital champion per fabriek (0,5 fte) | group input |
+| Central data and AI team | ≈ 15 fte | assumption, own estimate |
+| Target group for training | ≈ 3.000 medewerkers productie, onderhoud, engineering | assumption (scale check bron S1) |
+| People investment | € 6,0 mln (2,0 / 2,5 / 1,5) | BC V7 |
 
 ## 7. Glossary of agreed terms
 
@@ -103,17 +120,19 @@ The single list of agreed values. Every deliverable takes its values from here. 
 | batch 1 / volgende batches / legacy-batch | golf 1–3, fase 1–4 |
 | poort 1 / poort 2 (batch gates); G0–G3 (use-case gates) | gate (in Dutch text) |
 | tranche | golf (for money) |
+| securitybasis (2027) | nulmeting (that is the assessment only) |
+| geïsoleerd (2027) vs gemigreerd (2029) for the XP lines | – |
 | Raad van Bestuur / de Raad | directie (except where quoting the case) |
 | IDMZ / OT-DMZ (same thing) | – |
-| AI-energieoptimalisatie | AI-energiesturing (V5) |
-| Voorspellend onderhoud | predictive maintenance (in Dutch text) |
+| COBIT objective name with code in brackets | a bare code |
+| werkhypothese (as-is facts not in the case) | "de case noemt…" |
 
 ## Status
 
 | Step | Status |
 |---|---|
-| 1 Roadmap | done |
-| 2 Governance and risk | done |
-| 3 Architecture | done |
-| 4 Business case V6 | done |
-| 5 People and talent | done; no change to V6 |
+| 1 Roadmap | round 2 done (C1, C12, C16, C17) |
+| 2 Governance and risk | round 2 done (C5, C6, C7, C8, C11, C15, C16, C17) |
+| 3 Architecture | round 2 done (C4, C7, C8, C9, C12, C13, C17) |
+| 4 Business case V7 | done; bridge in `04b-buca-v6-v7-bridge.md` |
+| 5 People and talent | round 2 done; no change to V7 |

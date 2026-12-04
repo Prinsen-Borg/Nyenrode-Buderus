@@ -66,3 +66,14 @@ F1–F3 come from the group's approach document and the programme, not from a fr
 ## Programme material and readings
 
 See [`../literature/README.md`](../literature/README.md) for the readings stored in this repository and the lecturers' presentations on Howspace.
+
+## NIS2 (change round 2, accessed 4 December 2026)
+
+| # | Source | What we take from it | Used in |
+|---|---|---|---|
+| N1 | European Union. (2022). *Directive (EU) 2022/2555 (NIS2)*, Annexes I and II; summarised by the Centre for Cybersecurity Belgium, [*NIS2 scope*](https://ccb.belgium.be/sites/default/files/NIS-2%20Scope%20visual.pdf) | Annex II "Manufacturing" covers NACE C26–C30; Annex I "Energy" covers operators, not equipment makers | `sync/02-governance-risk.md` §2.10, PoV §4 |
+| N2 | Eversheds Sutherland. (n.d.). [*Size of organization under the NIS 2 Directive*](https://www.eversheds-sutherland.com/en/germany/insights/size-of-organization-under-the-nis-2-directive-and-the-sme-recommendation) | Large Annex II entities are "important entities" | same |
+| N3 | ENISA. (n.d.). [*NIS2 incident reporting*](https://enisa.europa.eu/topics/cybersecurity-education/awareness-campaigns/network-and-information-systems-directive-2-nis2/files/enisa_nis2_infogr05_incident-reporting.pdf) | 24 h early warning, 72 h notification, final report within one month; Art. 20 and 21 duties | same |
+| N4 | Rijksoverheid. (2026, 15 August). [*Cyberbeveiligingswet en Wet weerbaarheid kritieke entiteiten vanaf vandaag van kracht*](https://www.rijksoverheid.nl/actueel/nieuws/2026/08/15/cyberbeveiligingswet-en-wet-weerbaarheid-kritieke-entiteiten-vanaf-vandaag-van-kracht) | Dutch NIS2 law in force since 15 August 2026 | same |
+
+Round-2 check of the existing sources (V4–V8, S1, A1–A3): see `sync/round-2-source-check.md`. V5 (WEF) no longer supports the −41% / −28% figures and is no longer cited for numbers.

@@ -1,5 +1,5 @@
 {
-  "_note": "De vijf besluiten, woord voor woord. Bron voor de PoV, slide 1, slide 10 en business case V6. Wijzig alleen hier en bouw daarna opnieuw.",
+  "_note": "De vijf besluiten, woord voor woord. Bron voor de PoV, slide 1, slide 10 en business case V7. Bedragen in besluit 3 komen uit sync/model-v7.json. Wijzig alleen hier en bouw daarna opnieuw. Versie ronde 1: sync/round-1/besluiten.json.",
   "besluiten": [
     {
       "titel": "Architectuur",
@@ -7,15 +7,15 @@
     },
     {
       "titel": "Governance",
-      "tekst": "Een Digital Operations Steering Group (Operations, Finance, IT, OT, Security, fabrieken) die bij elke poort adviseert; de Raad geeft de financiering vrij. De plantmanager houdt een go/no-go die geen centraal besluit opheft."
+      "tekst": "Een Digital Operations Steering Group (Operations, Sales, Finance, IT, OT, Security, fabrieken) die bij elke poort adviseert; de Raad geeft de financiering vrij. Sales is eigenaar van het extra volume. De plantmanager houdt een go/no-go die geen centraal besluit opheft."
     },
     {
       "titel": "Financiering",
-      "tekst": "€ 48 mln in drie tranches (€ 15 / 23 / 10 mln), één per uitrolbatch. Elke tranche wordt pas vrijgegeven als de vorige batch de poort op waarde, risico en gereedheid haalt."
+      "tekst": "€ 55,3 mln in drie tranches (€ 21,1 / 24,4 / 9,8 mln), één per uitrolbatch; tranche 1 legt eerst een securitybasis in alle tien fabrieken. Elke volgende tranche wordt pas vrijgegeven als de vorige batch de poortcriteria op waarde, risico en gereedheid haalt."
     },
     {
       "titel": "Risicogrenzen",
-      "tekst": "Veiligheid en continuïteit gaan voor. Vaste spelregels voor OT-koppelingen, remote access, wijzigingen, data-integriteit en AI-advies, ingericht volgens COBIT 2019. AI adviseert, mensen beslissen; terugschrijven naar besturing vraagt aparte safety-, change- en securitygoedkeuring."
+      "tekst": "Veiligheid en continuïteit gaan voor. De Raad stelt de OT-risicobereidheid vast en draagt de NIS2-verantwoordelijkheid. Vaste spelregels voor OT-koppelingen, remote access, wijzigingen, incidenten, data-integriteit en AI, ingericht volgens COBIT 2019. AI adviseert, mensen beslissen; automatisch handelen via de besturing alleen na aparte safety-, change- en securitygoedkeuring."
     },
     {
       "titel": "Mensen",

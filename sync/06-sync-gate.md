@@ -1,5 +1,51 @@
 # 06 · Sync gate
 
+## Round 2 (4 December 2026)
+
+Run `python3 tools/checks/check_round2.py`: **OK, all checks passed** (canonical facts against `model-v7.json`; tranches identical in the bridge, `besluiten.json` and the gate table; no superseded round-1 values in the round-2 sync files; the AI autonomy table identical in 02 and 03). The same script with `--exports` checks the deliverables in phase 3.
+
+| Check | Result |
+|---|---|
+| Batches, go-live quarters and gates identical in 01 §R2.4, 02 §2.2/§2.7, 03 §3.4, 04b coverage, canonical facts | ✓ batch 1 Q3 2027, poort 1 Dec 2027, next batches Q2–Q4 2028, poort 2 Dec 2028, legacy Q2–Q4 2029 |
+| 2027 security baseline appears as roadmap item (01), risk measure (02 rows 1, 2, 4, 12), runway (03 §3.4) and cost line (V7) | ✓ monitoring, XP isolation, IDMZ ×10, jump host, IR, NIS2 |
+| Tunnel/jump-host order identical in 01 §R2.6, 02 row 2, 03 §3.4 | ✓ jump host tested → tunnels closed → break-glass |
+| Maximo sequence: 03 §3.7, 01 runway (2027 link), V7 cost line, 05 maintenance role | ✓ |
+| IT→OT chain: 02 row 14, 03 §3.9, V7 cost line | ✓ |
+| IR and recovery: 01 track 03, 02 row 12 + §2.9, 03 §3.10, V7 lines, 05 tabletop | ✓ |
+| NIS2: 01 track 03/04, 02 row 13 + §2.10, V7 lines, 05 board training, decision 4 | ✓ |
+| Sales: 02 §2.1, §2.3, §2.5, row 10; V7 lever owner and 0% / 25% scenarios; decision 2 | ✓ |
+| COBIT names with meaning: 02 §2.6 and §2.11 | ✓ (deliverables checked in phase 3) |
+| People costs unchanged (€ 6,0 mln) | ✓ |
+
+### Effect on the five decisions
+
+| Decision | Changed? | What |
+|---|---|---|
+| 1 Architectuur | no | – |
+| 2 Governance | **yes** | Sales added to the Steering Group, "Sales is eigenaar van het extra volume" (C6) |
+| 3 Financiering | **yes** | € 55,3 mln in € 21,1 / 24,4 / 9,8 mln; "tranche 1 legt eerst een securitybasis in alle tien fabrieken"; "poortcriteria" (appendix, C5) |
+| 4 Risicogrenzen | **yes** | Board sets the OT risk appetite and carries the NIS2 duty; "incidenten" added; "automatisch handelen via de besturing alleen na aparte safety-, change- en securitygoedkeuring" (C8, C15) |
+| 5 Mensen | no | – |
+
+### New open items from phase 1 (consolidated into `exports/review/01-sync-review.md` in phase 3)
+
+| # | Item | Severity |
+|---|---|---|
+| OI-R2-01 | Phase label 2027: "Fundament & bewijzen" (proposal) or "Veilige basis & eerste bewijs" | should fix |
+| OI-R2-02 | Poort 1 in December 2027 rests on 3–5 months of batch-1 data; alternative: poort 1 in Q1 2028 (links to OI-16) | should fix |
+| OI-R2-03 | Delivery capacity in 2027 (IDMZ ×10, 18 XP cells, monitoring at once) is the main execution risk of C1 | should fix |
+| OI-R2-04 | NIS2 scope is an assumption ("important entity"); boilers alone (NACE C25.21) fall outside Annex II; legal scope check needed | should fix |
+| OI-R2-05 | C6 reading: Sales owns the growth-related benefits (output lever), not the whole business case. Confirm | cosmetic |
+| OI-R2-06 | +3 OEE points = +4,6% capacity, rounded to 5% since V5 (≈ € 1,9 mln/yr of the output lever). Keep the rounding or use 4,6% | should fix |
+| OI-R2-07 | Pilot plant has no Maximo in the as-is; onboard it in 2027 or keep a manual work request | cosmetic |
+| OI-R2-08 | COBIT names: 15 confirmed verbatim in reproductions, the rest are the standard titles; check against the course material | cosmetic |
+| OI-R2-09 | Decision 3 is now € 55,3 mln (replaces OI-03's € 48 mln question) | **blocks** |
+| OI-R2-10 | Segmentation and baseline costs are own estimates; no public benchmark found | should fix |
+
+---
+
+## Round 1
+
 Consistency check across steps 1–5 against `canonical-facts.md`, before any deliverable is generated. 3 December 2026.
 
 ## Checks on the sync files
