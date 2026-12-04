@@ -1,149 +1,120 @@
-# 01 · Sync review
+# 01 · Sync review, round 2
 
-Editor-in-chief log for the Buderus case export, 3 December 2026. It covers the source sync (phase 0–1), the deliverables (phase 2) and the open items that remain for the group.
+Editor-in-chief log for change round 2 of the Buderus case export, 4 December 2026. Round 1 (3 December) is kept unchanged in `exports/round-1/review/01-sync-review.md`; the baseline commit is `dd0acc7`. V6 (`model_v6.py`, `v6-business-case-board.*`, `sync/model-v6.json`) and the round-1 copies in `exports/round-1/` and `sync/round-1/` are untouched (checked with `git diff dd0acc7 HEAD`: only additions there).
 
-- Branch: `claude/hopeful-babbage-q1ekur`. The prompt asked for `case-export/<date>`, and `AGENTS.md` says push to `main`. This session can only push to the branch above, so all commits are there. Merging to `main` is the group's choice.
-- Language: board-facing deliverables are in Dutch; review files are in English.
-- Hierarchy used for conflicts: roadmap > governance/risk > architecture > business case V6 > people.
+- Branch: commits on `claude/happy-archimedes-w7yidi`, pushed to `main` as well (user instruction: "push to main").
+- Language: board-facing deliverables in Dutch, review files in English.
+- Hierarchy for conflicts: roadmap > governance/risk > architecture > business case > people.
+- Note: pushing the git tag `round-1` failed in this session; the tag exists only locally. The baseline commit `dd0acc7` and the copy folders preserve round 1 instead.
 
 ## 1. What was exported
 
 | Deliverable | File | Check |
 |---|---|---|
-| D1 Point of View | `exports/buderus-point-of-view.pdf` (source `.html`, generator `exports/src/build_pov.py`) | Body 7 A4 pages (limit 6–8), appendix A–H, 12 pages total |
-| D2 Board deck | `exports/buderus-board-deck.pdf`, `.pptx` (image per slide + Dutch speaker notes), `.html` (generator `exports/src/build_deck.py`) | Exactly 10 slides, 1280×720, body text ≥ 21,5 px (≈ 16 pt) |
-| Business case V6 | `deliverables/business-case/v6-business-case-board.pdf` / `.html`, model `model_v6.py`, output `sync/model-v6.json` | 6 pages; V5 untouched |
-| Sync files | `sync/00-inventory.md` … `sync/06-sync-gate.md`, `sync/canonical-facts.md`, `sync/besluiten.json` | See below |
-| Shared visuals | `exports/src/common.py`: architecture (Purdue), roadmap, gate flow, cash-flow chart | One diagram set used by PoV and deck |
+| D1 Point of View | `exports/buderus-point-of-view.pdf` / `.html` (generator `exports/src/build_pov.py`) | Body 8 A4 pages (limit 6–8), appendix A–I, 15 pages in total |
+| D1 Google Doc | [Buderus Point of View – ronde 2 (V7)](https://docs.google.com/document/d/10PIyCDszRKCgQ63gku3zE4HdShX8eRx1G-PUJWRbEgU/edit), from `exports/buderus-point-of-view-google.docx` (`build_google_docx.py`) | PDF export from Drive: 17 pages, appendix starts on page 9, so the body is 8 pages |
+| D2 Board deck | `exports/buderus-board-deck.pdf`, `.pptx` (image per slide with Dutch speaker notes), `.html` (`build_deck.py`) | Exactly 10 slides |
+| D2 Google Slides | [Buderus board deck – ronde 2 (V7)](https://docs.google.com/presentation/d/1ELkJnfYGDn6qLnNpVu7T9BAixzTg7MA18fGX6_AVaf8/edit), from `exports/buderus-board-deck-google.pptx` (`build_google_pptx.py`, native shapes and tables, notes included) | PDF export from Drive: 10 slides, checked visually |
+| Business case V7 | `deliverables/business-case/v7-business-case-board.pdf` / `.html`, model `model_v7.py`, output `sync/model-v7.json` | 7 pages; V6 untouched |
+| Sync files | `sync/01…06`, `sync/04b-buca-v6-v7-bridge.md`, `sync/canonical-facts.md`, `sync/besluiten.json`, `sync/round-2-impact.md`, `sync/round-2-source-check.md` | `tools/checks/check_round2.py --exports`: OK, all checks passed |
 
-## 2. Storyline thread
+## 2. Headline numbers, round 1 → round 2
 
-The same thread runs through every step and both deliverables.
+All figures come from `sync/model-v7.json`; deliverables are generated from it.
 
-| Thread | Roadmap (01) | Governance & risk (02) | Architecture (03) | BC V6 (04) | People (05) | PoV | Deck |
+| Figure | Round 1 (V6) | Round 2 (V7) | Driver |
+|---|---|---|---|
+| Investment | € 48 mln (15 / 23 / 10) | € 55,3 mln (21,1 / 24,4 / 9,8) | C1 security-baseline year, C7, C12, C14, C15, C17 cost lines |
+| Benefits at full roll-out | € 37,9 mln/yr from 2030 | € 57,8 mln/yr from 2030 | Round 2b: OEE target 70%, 60% sellable, exact capacity (+7,7%) |
+| Payback | 3,4 jaar | 2,9 jaar | Round 2b (group request) |
+| NPV 5 yr at 8% | € 29,8 mln | € 66,6 mln | Round 2b |
+| Cautious case (earlier V7 assumptions) | – | 3,9 jaar, NPV5 € 14,7 mln | Kept as sensitivity "voorzichtig" |
+| Downside | 6,8 jaar, NPV5 −30,7 | 6,4 jaar, NPV5 −33,8 | |
+| Stop after poort 1 | € 16–22 mln | € 23,2 mln (downside 30,1) | Baseline year moves spending forward |
+| OEE | 65% → 68% | 65% → 70% (≥ 68% at poort 2029) | Round 2b; above the 60–67% benchmark |
+
+## 3. Storyline thread
+
+| Thread | Roadmap (01) | Governance & risk (02) | Architecture (03) | BC V7 (04b) | People (05) | PoV | Deck |
 |---|---|---|---|---|---|---|---|
-| One board choice: standardise the foundation, plants apply it locally, scale after proof | Subtitle and three phases | Bodies and mandates | Hybrid, federated | Tranches per batch | Central team + champions | Thesis box, decisions | Slides 1, 2 |
-| Three batches, two gates (waarde · risico · gereedheid) | Batch row, poort 1 end 2027, poort 2 end 2028 | Gate table; SG advises, board releases | Runway one batch ahead | € 15 / 23 / 10 mln | Learning per batch | §2, §3, §8 | Slides 3, 5, 9 |
-| Local control stays local | Track 03 | Plant go/no-go, CISO block | PLC/SCADA/MES local, IDMZ | Cost of local MES template | OT-engineer per plant | §4, §5, §6 | Slides 5, 6, 7 |
-| Use-case sequence 2027 PdM + OEE → 2028 quality → 2029 energy | Track 01 | G0–G3 inside batches | Runway features | Coverage per lever | Training per batch | §2, §8 | Slides 4, 9 |
-| CFO lens: payback, NPV, downside, stop cost | Gates | Escalation on budget deviation | — | Sensitivities, downside, stop after poort 1 | € 6 mln people costs | §2, App. G | Slide 3 |
-| Risk with COBIT 2019 | Track 03 | 7 R8 topics + privacy, mapped | Zones and conduits | Security and continuity test costs | Skills as a risk | §4, App. D, F | Slide 6 |
+| One board choice: standardise the foundation, plants apply it locally, scale after proof | Subtitle, phase "Fundament & bewijzen" | Bodies, mandates, Sales added | Hybrid, federated | Tranches | Central team + champions | Thesis, §1, decisions | Slides 1, 2, 10 |
+| First a security baseline in all ten plants, then connect | 2027 track 03, first 100 days | Risk rows 1, 2, 4, 12–15 | Runway 2027, IDMZ ×10 | Tranche 1 € 21,1 mln, baseline € 7,6 mln | Tabletop, board NIS2 training | §2, §4, §5, §8 | Slides 1, 6, 9, 10 |
+| Two batches behind gates with thresholds | Batch 1 Q3 2027, poort 1 Dec 2027, poort 2 Dec 2028 | Gate table with criteria and owners | Runway one batch ahead | Gate table from the model | Learning per batch | §2, §8, App. E | Slides 3, 5, 9 |
+| Local control stays local | Track 03 | Plant go/no-go, CISO block | PLC/SCADA/MES local, IDMZ, AI autonomy table | – | OT engineer per plant | §3, §5 | Slides 5, 7 |
+| CFO lens | Gates | Sales owns volume benefits; escalation | – | Sensitivities incl. 0% / 25% sellable, voorzichtig, downside, stop cost | € 6,0 mln people costs | §2, App. G | Slide 3 |
+| Risk with COBIT in plain language | Track 03 | Names + meaning per objective | Zones, control chain | Cost lines | Skills as a risk | §4, App. D, F | Slide 6 |
 
-## 3. Canonical facts check
+## 4. Change log per C-ID
 
-Checked with a script against `sync/canonical-facts.md` and `sync/model-v6.json` (all deliverable figures are generated from the same model file, so they cannot drift).
-
-| Fact | Canonical | PoV | Deck | V6 PDF |
-|---|---|---|---|---|
-| Investment, tranches | € 48 mln; 15 / 23 / 10 | ✓ | ✓ slides 1, 3, 10 | ✓ |
-| Benefits at full roll-out | € 37,9 mln/yr from 2030 | ✓ | ✓ slides 2, 3, 4 | ✓ |
-| Benefits 2027–2029 | 3,5 / 18,6 / 34,0 | ✓ | not shown (chart shows net) | ✓ |
-| Net cash flow | −16,0 / −11,4 / 16,0 / 29,4 / 29,4 | ✓ | ✓ slide 3 | ✓ |
-| Payback | 3,4 jaar (voorjaar 2030) | ✓ | ✓ slide 3 | ✓ |
-| NPV 5 yr at 8% | € 29,8 mln | ✓ | ✓ slide 3 | ✓ |
-| Sensitivities | 4,7 / 4,1 / 4,5 / 4,0 jaar | ✓ | ✓ first three (cost +25% only in PoV) | ✓ |
-| Downside | 6,8 jaar, NPV5 −30,7 | ✓ | speaker notes slide 3 | ✓ |
-| Stop after poort 1 | € 16–22 mln | ✓ | ✓ slide 3 | ✓ |
-| Per use case | 16,9 / 10,6 / 8,0 / 2,4 | ✓ | ✓ slide 4 | ✓ |
-| OEE | 65% → 68% | ✓ | ✓ slide 2 | ✓ |
-| Lines | 120, of which 18 legacy | ✓ | ✓ | ✓ |
-| Superseded values (€ 37 mln, € 24 mln, 2,5 jaar, "golf", "fase 1", central MES, Solution Train, "SG beslist") | must not appear | 0 hits | 0 hits | — |
-
-**Five decisions.** The text comes from one file, `sync/besluiten.json`. A string comparison confirms that all five are word-for-word identical in the PoV, slide 1 and slide 10.
-
-**Decision 3 amount.** The decisions image (`sync/inputs/vijf-besluiten-crop.png`) and V5 say € 37 mln. V6 says € 48 mln. The higher amount comes from the roadmap ordering and from costs V5 did not include (bridge in `sync/04-buca-v5-v6-bridge.md`). The deliverables use € 48 mln. The image is unchanged.
-
-## 4. Changes made
-
-| Step | Change | Why |
-|---|---|---|
-| 1 Roadmap | Fixed wording on five cells ("Sturen op de uitrol", "Poorten op waarde, risico en gereedheid", "Standaardlijnen in alle fabrieken", "Legacy-lijnen isoleren en moderniseren", "Vaardigheden borgen") | Reviewer note "verify wording phrasing" |
-| 1 Roadmap | Added key-outcome subtitle: "Van één pilot naar 120 gekoppelde lijnen in drie batches: OEE van 65% naar 68%, € 37,9 mln baten per jaar bij volledige uitrol, elke stap achter een poort." | Reviewer note "Add key outcome in subtitle" |
-| 2 Governance | SG advises at a gate; the board releases each tranche; plant go/no-go cannot be overruled; CISO can block | The roadmap gates the money, so the board must hold the tranche decision |
-| 2 Governance | G0–G3 placed inside each batch | Resolves the clash between use-case gates and batch gates |
-| 3 Architecture | MES local from a group template; one ART "Digital Operations" | Continuity (case) and programme size |
-| 4 BC | V5 → V6: € 48 mln, payback 3,4 jaar, NPV5 € 29,8 mln; sensitivities, downside, stop cost | Follows the roadmap sequence and adds € 11 mln of missing costs |
-| 5 People | No change to V6; people costs € 6,0 mln confirmed | Costs already in V6 |
-| Deliverables | Carbon style, IBM Plex Sans (woff2, OFL) in `exports/assets/fonts` | Prompt; DESIGN.md (sober palette, no web fonts) still applies to repository pages |
-
-Process note: `model_v6.py` (the calculator) was committed with phase 0, before step 4. The V6 document and its figures were produced after steps 1–3 were done, so the order of decisions was kept.
-
-## 5. Conflicts resolved
-
-| # | Conflict | Sources | Resolution (by hierarchy) |
+| ID | Change | Files touched | Status |
 |---|---|---|---|
-| C1 | Steering Group "decides" vs board releases money | Deck v2 vs roadmap/governance proposal | SG advises; board decides |
-| C2 | Four phases / three waves / G0–G3 | Deck v2, V5, governance | Three batches, two gates; G0–G3 inside batches |
-| C3 | Energy use case in 2027 or 2028 | V5, architecture deck v1 | 2029 (roadmap) |
-| C4 | Central MES (Amsterdam) | Architecture/OEE deck | MES local from a group template |
-| C5 | Solution Train with 4 ARTs | Architecture/OEE deck | One ART at this scale |
-| C6 | Board composition, COO | Governance proposal; not in case | "Raad van Bestuur"; COO kept as proposal only (open) |
-| C7 | Decision 3: € 37 mln | Decisions image, V5 | € 48 mln (V6) |
-| C8 | Design: DESIGN.md palette vs Carbon/Plex | Repo vs prompt | Prompt wins for exports |
-| C9 | Branch `case-export/<date>` / `main` vs session branch | Prompt, AGENTS.md, harness | `claude/hopeful-babbage-q1ekur` |
-| C10 | Segmentation mapped only to DSS05 | Risk analysis | APO13, DSS05, BAI10 |
-| C11 | "Golven" on the risk slide | Risk slide v2 | Batches |
+| C1 | 2027 is a foundation and security-baseline year; batch 1 in Q3 2027 | `sync/01`, `02`, `03`, `05`, `model_v7.py`, `04b`, `canonical-facts.md`, `besluiten.json` (decision 3), `common.py` (roadmap), PoV §2/§4/§5/§8, deck slides 1, 3, 9, 10, BC V7 PDF | done |
+| C2 | PoV proposals from the attachment | `sync/pov-change-proposal.md` | **not applied**: no attachment received; user decision "laat maar" (4 Dec 2026) |
+| C3 | RACI out of the paper | PoV (old App. E removed; §3 in prose); RACI stays in `sync/02` | done |
+| C4 | One OEE definition (availability × performance × quality, group definition), no double count | `sync/02`, `03`, `model_v7.py`, PoV §2/§6/App. G, deck slides 2–4 | done |
+| C5 | Gate appendix for decision 3 | `sync/02` §2.2, `model_v7.py` gate table, PoV App. E, `common.py` gate diagram | done |
+| C6 | Sales in governance; owner of volume benefits; 0% / 25% sellable scenarios | `sync/02` §2.1/§2.3/§2.5, risk 10, `model_v7.py`, decision 2, PoV §2/§3, deck slides 3, 5 | done |
+| C7 | OT incident response and recovery | `sync/01` track 03, `02` row 12 + §2.9, `03` §3.10, `05` tabletop, V7 cost lines, decision 4, PoV §4/§5, deck slides 6, 9 | done |
+| C8 | One AI autonomy table | `sync/02` §2.8 = `03` §3.8 (checked by script), `common.py` `AI_ROWS`, PoV §5, deck slide 7 | done |
+| C9 | Case facts vs group input vs assumptions | `sync/round-2-source-check.md`, tags *casus / groep / aanname* in PoV and deck, PoV App. H register; skills gap labelled case fact | done |
+| C10 | Remove draft text ("open voor de groep", build notes, V5 history) | PoV, deck (search: 0 hits) | done |
+| C11 | COBIT in plain language | `sync/02` §2.6/§2.11, PoV §4 + App. D, deck slide 6 | done (owner/practice/metric per objective not added) |
+| C12 | Runway one batch ahead | `sync/01`, `03` §3.4, V7 (IDMZs of all plants in tranche 1), PoV §5, deck slides 7, 9 | done |
+| C13 | Maximo and work-order sequence | `sync/03` §3.7, runway 2027, V7 cost line, `05`, PoV §6, deck slide 4 | done |
+| C14 | Bottom-up segmentation costing | `model_v7.py`, `04b`, PoV App. G/H | done |
+| C15 | NIS2 (Art. 20, 21, 23; Cbw) | `sync/01` tracks 03/04, `02` row 13 + §2.10, `05` board training, V7 lines, decision 4, PoV §4, deck slide 6, `context/sources.md` | done |
+| C16 | Exposure windows per plant and year | `sync/02` residual-risk table, `common.py` `exposure_table()`, PoV §4/App. F, deck slide 6 | done |
+| C17 | Jump host tested before tunnels close; IT→OT control chain | `sync/01` §R2.6, `02` rows 2, 4, 14, `03` §3.9, V7 cost line, architecture diagram, PoV §4/§5/§8, deck slides 7, 10 | done |
+| 2b | Benefit assumptions raised to reach 2,9 jaar (user request, 4 Dec 2026) | `model_v7.py`, `model-v7.json`, `04b` (section "Round 2b"), `canonical-facts.md`, `01`, `02`, `06`, `context/sources.md`, BC V7 PDF, PoV, deck | done; earlier assumptions kept as "voorzichtig"; OI-R2-11 open |
 
-## 6. Open items
+**Decisions.** The five decisions come from `sync/besluiten.json` and are word-for-word identical in the PoV, slide 1 and slide 10 (string comparison in `check_round2.py --exports`). Decisions 2, 3 and 4 changed (see `sync/06-sync-gate.md`); 1 and 5 did not.
 
-Severity: **blocks** = must be settled before 16 December; **should fix** = weakens the PoV if left; **cosmetic** = tidy-up.
+**Sources.** The IEA figure was corrected from "3–10%" to the figure in the cited report (≈ 8% energy saving in light industry by 2035). The WEF figures were removed because the WEF source does not support them (`sync/round-2-source-check.md`).
 
-| # | Item | Owner (suggested) | Decision needed | Severity |
-|---|---|---|---|---|
-| OI-01 | Group sign-off on the roadmap wording fixes and subtitle | Group | Accept or change the five cells and the subtitle | should fix |
-| OI-02 | Is the roadmap image itself updated to match? | Roadmap author | Re-export the roadmap from the Google Slides deck | cosmetic |
-| OI-03 | Decision 3 is now € 48 mln, not € 37 mln | Group + "CFO" role | Accept V6, or cut scope back to € 37 mln | **blocks** |
-| OI-04 | RvC-approved budget amount is not in the case | Group | State an assumption; if under € 48 mln, tranche 3 becomes a separate decision | should fix |
-| OI-05 | Steering Group chair (proposal: COO/Operations director, CIO vice-chair) | Group | Choose chair | should fix |
-| OI-06 | Board composition / does Buderus have a COO? | Group | Use "Raad van Bestuur" or name roles | cosmetic |
-| OI-07 | Budget tolerance for escalation (proposal > 10% of a tranche) | Group | Set the threshold | should fix |
-| OI-08 | Platform product open until Q1 2027 review | Group | Accept "pattern now, product later" or name a shortlist | should fix |
-| OI-09 | MES template product (Wonderware / Hydra / other) | Albert / group | Name or leave open | cosmetic |
-| OI-10 | 120 lines / 102 standard / 18 legacy and 10 plants are group assumptions | Group | Confirm or replace | should fix |
-| OI-11 | Gartner 2026 list taken from search results; gartner.com was unreachable from this session | Anyone with browser access | Verify the ten trends and the citation against [the Gartner article](https://www.gartner.com/en/articles/top-technology-trends-2026) and [the press release](https://www.gartner.com/en/newsroom/press-releases/2025-10-20-gartner-identifies-the-top-strategic-technology-trends-for-2026) | **blocks** |
-| OI-12 | Top 3 choice: Physical AI, AI Security Platforms, DSLM (alternative: Preemptive Cybersecurity) | Group | Confirm the three | should fix |
-| OI-13 | Champion capacity 0,5 fte per plant | Group | Confirm | cosmetic |
-| OI-14 | Works council (OR) consultation on training, roles and camera use | Group | Add to the 100-day plan or not | should fix |
-| OI-15 | BAM: is "onderhoud plannen" Common or Specialized? | Group | Decide the classification | cosmetic |
-| OI-16 | Poort 1 rests on at most six months of data from batch 1 | Group | Accept, or move poort 1 to Q1 2028 | should fix |
-| OI-17 | Benefits are assumptions and benchmarks; the case gives no pilot figures | Group | Keep the label; collect pilot baseline in February | should fix |
-| OI-18 | APA details missing for some sources (A1–A3, F1–F3 in `context/sources.md`) | Eric / group | Complete the references | should fix |
-| OI-19 | Older files still show superseded values: V5 (history), deck v2 (€ 24 mln, four phases), architecture deck v1 (energie 2028, 20/12/5), risk slide v2 ("golven"), workpage (four phases), glossary ("golf", 2,5 jaar), architecture/OEE deck (central MES, Solution Train) | Eric, Albert, group | New versions where these are still used | should fix |
-| OI-20 | Export style (Carbon, Plex) differs from DESIGN.md | Group | Keep for the jury, or switch to a Nyenrode template | cosmetic |
-| OI-21 | Session branch instead of `main` / `case-export/<date>` | Repo owner | **Done 3 Dec 2026**: merged to `main` | – |
-| OI-22 | PoV body is thematic (§2–§8), not three named arguments, and has no separate conclusion (pov-check, `01b-pov-check.md`) | Group | Restructure into three arguments + conclusion, or accept the thematic form | should fix |
+## 5. Round-1 open items
 
-Reviewer findings from phase 3 are in `02-agent-review.md` and `03-case-objectives.md`; they are not folded into this list.
-
-## 7. Consistency with board deck v3 (added 3 December 2026)
-
-`deliverables/presentation/v3-board-presentation.pptx` reached `main` after the export was built. It applies the group's governance proposal to deck v2. The exports and sync files now match v3 on governance.
-
-| v3 governance point | Before | Now (PoV §3, App. E, deck slide 5, sync 02, canonical facts) |
+| # | Item | Status after round 2 |
 |---|---|---|
-| Steering Group chair shown as *proposed* (COO) | PoV: "Open voor de groep: … COO of Operations-directeur" | "Voorgesteld: COO voorzitter, CIO vicevoorzitter" (CIO vice-chair from the governance proposal) |
-| Architecture & Security Board rules on time-bound exceptions, after the CISO confirms residual risk is within appetite | Exceptions, without the CISO step | Added |
-| Business owner accountable for outcome, adoption and realised benefits; Finance validates before each gate | RACI: Finance A for benefits, plant A for adoption | RACI gains a business-owner column; business owner A for benefits and adoption, Finance A for validating the case and measurement method |
-| OT/Engineering can pause a test | Not stated | Added |
-| One central register for decisions, risk owners and exceptions | Not stated | Added |
-| Five escalation lines in v3 wording | Slide 5 had four lines; PoV routed plant risk to Operations and the CIO | Five lines, identical in the PoV and slide 5 |
-| PI planning takes no investment or risk decisions | Not stated | Added |
-| A use case that misses its criteria is adjusted, limited, postponed or stopped | Not stated | Added |
-| Decision 4: "safety and continuity lead" | Missing | Decision 4 now opens with "Veiligheid en continuïteit gaan voor." (`sync/besluiten.json`; identical in the PoV, slides 1 and 10, and V6, checked by script) |
+| OI-01 | Roadmap wording and subtitle sign-off | open (group); subtitle updated to V7 |
+| OI-02 | Roadmap image re-export | open (cosmetic) |
+| OI-03 | Decision 3 € 48 mln | replaced by OI-R2-09 (€ 55,3 mln) |
+| OI-04 | RvC budget amount not in the case | open |
+| OI-05 | Steering Group chair | open (shown as proposal) |
+| OI-06 | Board composition | closed: "Raad van Bestuur" used throughout |
+| OI-07 | Budget tolerance for escalation | open |
+| OI-08 | Platform product | open ("pattern now, product later") |
+| OI-09 | MES template product | open |
+| OI-10 | 120 lines / 10 plants | closed for labelling (C9: *groep*, working hypothesis); confirmation still open |
+| OI-11 | Gartner list verification | partly: all ten names confirmed through snippets of the press release (`sync/round-2-source-check.md`); the page itself could not be opened |
+| OI-12 | Gartner top-3 choice | open (group decision; Preemptive Cybersecurity shown as alternative) |
+| OI-13 | Champion capacity 0,5 fte | open |
+| OI-14 | Works council (OR) | open |
+| OI-15 | BAM classification of "onderhoud plannen" | open |
+| OI-16 | Poort 1 on few months of data | open, sharper: now 3–5 months (OI-R2-02) |
+| OI-17 | Benefits are assumptions | closed for labelling (App. H register); pilot baseline still to collect |
+| OI-18 | APA details | partly: new sources complete; older A/F entries unchanged |
+| OI-19 | Older files with superseded values | open (not edited under the version rule) |
+| OI-20 | Export style vs DESIGN.md | open (cosmetic) |
+| OI-21 | Branch | closed: pushed to `main` |
+| OI-22 | Thematic body instead of three arguments | open (accepted form; §1 now gives the alternatives) |
+| OI-23 | Two board decks (v3 and export) | open (blocks) |
 
-**Kept different from v3, by the hierarchy** (roadmap > governance > architecture > business case):
+## 6. New open items (round 2)
 
-| Point | v3 | Exports | Why |
-|---|---|---|---|
-| Business case | € 24 m, ≈ 4,5 years (BC v2) | € 48 m, 3,4 years (BC v6) | V6 follows the leading roadmap |
-| Roadmap | Four phases, gate per phase | Three batches, two gates; G0–G3 inside each batch | The roadmap is the leading source |
-| Decision 3 gate criteria | Financial, technical and safety criteria | Waarde, risico en gereedheid | Roadmap wording; same intent |
-| Language | English | Dutch | Prompt: board-facing output in Dutch |
+Severity: **blocks** = settle before 16 December; **high** = a jury question the group must be able to answer; **should fix**; **cosmetic**.
 
-New open item:
+| # | Item | Severity |
+|---|---|---|
+| OI-R2-01 | Phase label 2027: "Fundament & bewijzen" or "Veilige basis & eerste bewijs" | should fix |
+| OI-R2-02 | Poort 1 in December 2027 rests on 3–5 months of batch-1 data; alternative Q1 2028 | should fix |
+| OI-R2-03 | Delivery capacity in 2027 (IDMZ ×10, 18 XP cells, monitoring) | should fix |
+| OI-R2-04 | NIS2 scope is an assumption ("important entity"); legal scope check needed | should fix |
+| OI-R2-05 | Sales owns the output lever, not the whole case. Confirm | cosmetic |
+| OI-R2-07 | Pilot plant has no Maximo in the as-is | cosmetic |
+| OI-R2-08 | COBIT names: check the remaining titles against the course material | cosmetic |
+| OI-R2-09 | Decision 3 is € 55,3 mln | **blocks** |
+| OI-R2-10 | Segmentation and baseline costs are own estimates | should fix |
+| OI-R2-11 | Raised benefit assumptions (OEE 70% above the 60–67% benchmark, 60% sellable): the group must defend 2,9 jaar and the voorzichtig 3,9 jaar to the CFO | **high** |
+| OI-R2-12 | C2 not applied: if the group still has the PoV proposals, they come in a round 3 | cosmetic |
 
-| # | Item | Owner (suggested) | Decision needed | Severity |
-|---|---|---|---|---|
-| OI-23 | Two board decks exist: v3 (English, BC v2, four phases) and the export (Dutch, V6, three batches). Their governance is now the same | Group / v3 deck owner | Choose one line as presentation v4 | **blocks** |
-
-The agent review (`02`, `03`) was done on the version before this alignment. The governance changes above partly address reviewer remarks (the chair shown as a proposal, security disputes routed through the Steering Group to the board). Gate thresholds and the bounded veto are still open.
+Reviewer findings from phase 4 are in `02-agent-review.md` and `03-case-objectives.md`.
