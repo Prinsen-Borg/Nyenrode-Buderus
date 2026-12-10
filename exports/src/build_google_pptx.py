@@ -98,7 +98,7 @@ def bar(sl, x, y, w, color=BLUE, h=0.04):
     s.fill.solid(); s.fill.fore_color.rgb = color; s.line.fill.background(); s.shadow.inherit = False
 
 
-def table(sl, x, y, w, rows, widths, size=13, row_h=0.36, header=True, bold_rows=(), fills=None, num_cols=(), bold_cols=()):
+def table(sl, x, y, w, rows, widths, size=13, row_h=0.36, header=True, bold_rows=(), fills=None, num_cols=(), bold_cols=(), vmargin=0.03):
     nr, nc = len(rows), len(rows[0])
     gt = sl.shapes.add_table(nr, nc, Inches(x), Inches(y), Inches(w), Inches(row_h * nr)).table
     tot = sum(widths)
@@ -109,7 +109,7 @@ def table(sl, x, y, w, rows, widths, size=13, row_h=0.36, header=True, bold_rows
         for j in range(nc):
             c = gt.cell(i, j)
             c.margin_left = c.margin_right = Inches(0.06)
-            c.margin_top = c.margin_bottom = Inches(0.03)
+            c.margin_top = c.margin_bottom = Inches(vmargin)
             c.fill.solid()
             c.fill.fore_color.rgb = LAYER2 if (header and i == 0) else (fills.get((i, j), WHITE) if fills else WHITE)
             if i in bold_rows and not (header and i == 0):
@@ -387,7 +387,7 @@ sl = base("A6")
 half = (len(GLOSSARY) + 1) // 2
 gw = (W - 0.2) / 2
 for i, part in enumerate((GLOSSARY[:half], GLOSSARY[half:])):
-    table(sl, L + i * (gw + 0.2), 1.75, gw, [["Term", "Meaning"]] + [[plain(a), plain(b)] for a, b in part], [1.05, 4.85], size=8.5, row_h=0.26, bold_cols=(0,))
+    table(sl, L + i * (gw + 0.2), 1.75, gw, [["Term", "Meaning"]] + [[plain(a), plain(b)] for a, b in part], [1.05, 4.85], size=8, row_h=0.25, bold_cols=(0,), vmargin=0.015)
 
 out = os.path.join(EXPORTS, "buderus-board-deck-google.pptx")
 prs.save(out)
