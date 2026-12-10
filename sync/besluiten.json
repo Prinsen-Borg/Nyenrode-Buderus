@@ -3,23 +3,34 @@
   "besluiten": [
     {
       "titel": "Architectuur",
-      "tekst": "Eén centraal data- en AI-platform voor de groep, met edge en een OT-DMZ in elke fabriek; besturing van machines (PLC/SCADA) en MES blijven lokaal in elke fabriek."
+      "tekst": "Eén centraal data- en AI-platform voor de groep, met edge en een OT-DMZ in elke fabriek; besturing van machines (PLC/SCADA) en MES blijven lokaal in elke fabriek.",
+      "title_en": "Architecture",
+      "text_en": "One central data and AI platform for the group, with edge computing and an OT demilitarised zone (OT-DMZ) in every plant; machine control (PLC/SCADA) and MES stay local in every plant."
     },
     {
       "titel": "Governance",
-      "tekst": "Een Digital Operations Steering Group (Operations, Sales, Finance, IT, OT, Security, fabrieken) die bij elke poort adviseert; de Raad geeft de financiering vrij. Sales is eigenaar van het extra volume. De plantmanager houdt een go/no-go die geen centraal besluit opheft."
+      "tekst": "Een Digital Operations Steering Group (Operations, Sales, Finance, IT, OT, Security, fabrieken) die bij elke poort adviseert; de Raad geeft de financiering vrij. Sales is eigenaar van het extra volume. De plantmanager houdt een go/no-go die geen centraal besluit opheft.",
+      "title_en": "Governance",
+      "text_en": "A Digital Operations Steering Group (Operations, Sales, Finance, IT, OT, Security, plants) that advises at every gate; the Executive Board releases the funding. Sales owns the extra volume. The plant manager keeps a go/no-go that no central decision overrides."
     },
     {
       "titel": "Financiering",
-      "tekst": "€ 55,3 mln in drie tranches (€ 21,1 / 24,4 / 9,8 mln), één per uitrolbatch; tranche 1 legt eerst een securitybasis in alle tien fabrieken. Elke volgende tranche wordt pas vrijgegeven als de vorige batch de poortcriteria op waarde, risico en gereedheid haalt."
+      "tekst": "€ 55,3 mln in drie tranches (€ 21,1 / 24,4 / 9,8 mln), één per uitrolbatch; tranche 1 legt eerst een securitybasis in alle tien fabrieken. Elke volgende tranche wordt pas vrijgegeven als de vorige batch de poortcriteria op waarde, risico en gereedheid haalt.",
+      "title_en": "Funding",
+      "text_en": "€55.3m in three tranches (€21.1m / €24.4m / €9.8m), one per rollout batch, paid from the budget the Supervisory Board has approved. Today the Board releases tranche 1, which first builds a security baseline in all ten plants. Tranches 2 and 3 are released only when the previous batch meets the gate criteria on value, risk and readiness."
     },
     {
       "titel": "Risicogrenzen",
-      "tekst": "Veiligheid en continuïteit gaan voor. De Raad stelt de OT-risicobereidheid vast, aanvaardt nu de NIS2-bestuursplichten en laat Buderus uit voorzorg registreren. Vaste spelregels voor OT-koppelingen, remote access, wijzigingen, incidenten, data-integriteit en AI, ingericht volgens COBIT 2019. AI adviseert, mensen beslissen; automatisch handelen via de besturing alleen na aparte safety-, change- en securitygoedkeuring."
+      "tekst": "Veiligheid en continuïteit gaan voor. De Raad stelt de OT-risicobereidheid vast, aanvaardt nu de NIS2-bestuursplichten en laat Buderus uit voorzorg registreren. Vaste spelregels voor OT-koppelingen, remote access, wijzigingen, incidenten, data-integriteit en AI, ingericht volgens COBIT 2019. AI adviseert, mensen beslissen; automatisch handelen via de besturing alleen na aparte safety-, change- en securitygoedkeuring.",
+      "title_en": "Risk limits",
+      "text_en": "Safety and continuity come first. The Board sets the OT risk appetite, accepts its NIS2 duties now and registers Buderus as a precaution. Fixed rules for OT connections, remote access, changes, incidents, data integrity and AI, set up along COBIT 2019. AI advises, people decide; automatic action through machine control only after separate safety, change and security approval."
     },
     {
       "titel": "Mensen",
-      "tekst": "Capaciteit en opleiding voor IT/OT-, data- en AI-vaardigheden: een centraal team plus een digital champion per fabriek, met operators die meeontwerpen en testen."
+      "tekst": "Capaciteit en opleiding voor IT/OT-, data- en AI-vaardigheden: een centraal team plus een digital champion per fabriek, met operators die meeontwerpen en testen.",
+      "title_en": "People",
+      "text_en": "Capacity and training for IT/OT, data and AI skills: a central team plus a digital champion in every plant, with operators who co-design and test."
     }
-  ]
+  ],
+  "_note_en": "Round 4 (10 Dec 2026): the deck and paper are in English; title_en and text_en are the English wording used in the exports. Keep both languages in step."
 }

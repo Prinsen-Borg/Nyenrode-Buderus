@@ -1,4 +1,4 @@
-# Builds exports/buderus-point-of-view-google.docx: a native Word file (real headings, paragraphs and tables, no text in images)
+# Round 4: English. Builds exports/buderus-point-of-view-google.docx: a native Word file (real headings, paragraphs and tables, no text in images)
 # from the same HTML as the PoV PDF, for upload to Google Drive with conversion to a Google Doc.
 # Diagrams become tables. Run after build_pov.py: python3 exports/src/build_google_docx.py
 import os
@@ -226,11 +226,11 @@ def figure(fig):
     dg = fig.find(class_="dg")
     if fig.find("svg"):
         B = MODEL["base"]
-        rows = [["€ mln"] + [str(y) for y in MODEL["years"]], ["Netto kasstroom"] + [m(x) for x in B["net"]], ["Cumulatief"] + [m(x) for x in B["cum"]]]
+        rows = [["€m"] + [str(y) for y in MODEL["years"]], ["Net cash flow"] + [m(x) for x in B["net"]], ["Cumulative"] + [m(x) for x in B["cum"]]]
         rows_table(rows)
     elif dg is not None and "arch" in dg["class"]:
         kids = [k for k in dg.find_all("div", recursive=False)]
-        rows = [["Niveau", "Laag", "Eigenaar"]]
+        rows = [["Level", "Layer", "Owner"]]
         for i in range(0, len(kids), 3):
             lv, ly, own = kids[i:i + 3]
             rows.append([clean(lv.get_text(" ")).strip(), clean(ly.get_text(" · ")).strip(), clean(own.get_text(" ")).strip()])
@@ -238,13 +238,13 @@ def figure(fig):
     elif dg is not None and "rm" in dg["class"]:
         # round 3: program structure table + rollout plan per quarter (from common.py, same data as the figure)
         from common import ROADMAP_YEARS, ROADMAP_CELLS, roadmap_funding, GANTT, GANTT_MILESTONES, SAFE_LINE
-        rows = [["Werkstroom"] + [f"{y} · {t}" for y, t in ROADMAP_YEARS]]
+        rows = [["Workstream"] + [f"{y} · {t}" for y, t in ROADMAP_YEARS]]
         for n_, t, cells in ROADMAP_CELLS:
             rows.append([f"{n_} {t}"] + [f"{a}: {b}" for a, b in cells])
-        rows.append(["Uitrol en financiering"] + [f"{a}: {b}" for a, b in roadmap_funding()])
+        rows.append(["Rollout and funding"] + [f"{a}: {b}" for a, b in roadmap_funding()])
         rows_table(rows, widths=[28, 48, 48, 48], size=8)
         qn = lambda k: f"Q{k % 4 + 1}"
-        g = [["Uitrolplanning", "2027", "2028", "2029"]]
+        g = [["Rollout plan", "2027", "2028", "2029"]]
         for label, bars in GANTT:
             per = ["", "", ""]
             for st, sp, txt, _ in bars:
@@ -256,7 +256,7 @@ def figure(fig):
         p = doc.add_paragraph(); r_ = p.add_run(f"{GANTT_MILESTONES}. {SAFE_LINE[0]}. {SAFE_LINE[1]}."); r_.font.size = Pt(8)
     elif dg is not None and "gate" in dg["class"]:
         cols = dg.find_all(class_="col")
-        rows = [["Criteria", "Advies en besluit", "Eigen stopmandaat"]]
+        rows = [["Criteria", "Advice and decision", "Own stop mandate"]]
         cells = []
         for c in cols:
             parts = []
@@ -264,7 +264,7 @@ def figure(fig):
                 parts.append(clean(bx.get_text(": ", strip=True)))
             out = c.find(class_="out")
             if out:
-                parts.append("Uitkomst: " + " · ".join(d.get_text(strip=True) for d in out.find_all("div")))
+                parts.append("Outcome: " + " · ".join(d.get_text(strip=True) for d in out.find_all("div")))
             cells.append("\n".join(parts))
         rows.append(cells)
         rows_table(rows, widths=[60, 60, 52])
@@ -275,19 +275,19 @@ def figure(fig):
 def canvas(div):
     cells = {clean(d.find("b").get_text()): clean(d.get_text(" ")).replace(clean(d.find("b").get_text()), "", 1).strip() for d in div.find_all("div", recursive=False)}
     k = list(cells)
-    rows = [["Partners", "Kernactiviteiten", "Waardepropositie", "Relatie", "Klantsegmenten"],
-            [cells["Partners"], cells["Kernactiviteiten"] + "\n\nMiddelen: " + cells["Middelen"], cells["Waardepropositie"],
-             cells["Relatie"] + "\n\nKanalen: " + cells["Kanalen"], cells["Klantsegmenten"]],
-            ["Kostenstructuur: " + cells["Kostenstructuur"], "", "Opbrengsten (waarde): " + cells["Opbrengsten (waarde)"], "", ""]]
+    rows = [["Key partners", "Key activities", "Value proposition", "Relationships", "Customer segments"],
+            [cells["Key partners"], cells["Key activities"] + "\n\nKey resources: " + cells["Key resources"], cells["Value proposition"],
+             cells["Relationships"] + "\n\nChannels: " + cells["Channels"], cells["Customer segments"]],
+            ["Cost structure: " + cells["Cost structure"], "", "Revenue streams (value): " + cells["Revenue streams (value)"], "", ""]]
     del k
     rows_table(rows, size=7.5)
 
 
 def bam(div):
     qs = div.find_all(class_="q")
-    rows = [["", "Stabiel", "Responsief"],
-            ["Specifiek", clean(qs[0].get_text(": ", strip=True)), clean(qs[1].get_text(": ", strip=True))],
-            ["Generiek", clean(qs[2].get_text(": ", strip=True)), clean(qs[3].get_text(": ", strip=True))]]
+    rows = [["", "Stable", "Responsive"],
+            ["Specific", clean(qs[0].get_text(": ", strip=True)), clean(qs[1].get_text(": ", strip=True))],
+            ["Generic", clean(qs[2].get_text(": ", strip=True)), clean(qs[3].get_text(": ", strip=True))]]
     rows_table(rows, widths=[22, 75, 75])
 
 
