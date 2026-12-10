@@ -1,0 +1,91 @@
+# Cinematic business case (Buderus, Group 3)
+
+A presentation app for the board session on 16 December 2026. It has five states:
+
+| State | What it is | Length |
+|---|---|---|
+| Lobby | Waiting screen with a slow, looping signal. Any key starts the film. | loop of 24 s |
+| Film | Silent film: signal → tension → answer → money → gates → people → the ask | 90 s |
+| Keynote | Ten slides, headlines identical to the round-4 board deck; the presenter talks | about 12 min |
+| End card | The five board decisions, word for word | stays up during Q&A |
+| Backups | B1 gate criteria · B2 sensitivity · B3 downside · B4 risk and decision 4 · B5 roadmap | on demand |
+
+Everything runs offline from one HTML file. No network, no fonts from a CDN.
+
+## Where things are
+
+| What | Path |
+|---|---|
+| Offline single file (use this on the day) | `dist-single/index.html` (build it, see below) |
+| Normal build | `dist/` |
+| PDF fallback (slides 1–10 and the end card, final builds) | `fallback/keynote.pdf` |
+| Video fallback (the film, 1080p, 25 fps, H.264) | `fallback/film-1080p.mp4` |
+| Storyboard and build list | `STORYBOARD.md` |
+| Every on-screen sentence, with its source | `src/content.en.json` |
+| Numbers (generated, never typed) | `src/data/buca.json`, `src/data/decisions.json` |
+| Checks | `review/number-check.md`, `review/review.md` |
+
+## How to start
+
+```bash
+cd cinematic
+npm install
+npm run all        # data from the model, then dist/ and dist-single/
+```
+
+Open `dist-single/index.html` in Chrome or Edge, press **F** for full screen. Any key starts the film.
+
+During development: `npm run dev`.
+
+### Where the numbers come from
+
+`npm run data` runs `deliverables/business-case/model_v7.py`, checks that the result equals `sync/model-v7.json`, and writes `src/data/buca.json`. The five decisions come from `sync/besluiten.json`. Sentences in `src/content.en.json` hold tokens such as `{{m:invest_total}}`; the app fills them from the model, so no figure is typed into the slides. `python3 scripts/number_check.py` reads every figure that was rendered on screen and checks it against the model, the canonical facts and the deck.
+
+## Presenter cheat sheet
+
+| Key | Does |
+|---|---|
+| → · Space · PageDown · ↓ · click | Next build (in the film: next shot) |
+| ← · PageUp · ↑ · Backspace | Previous build |
+| any key in the lobby | Start the film |
+| F | Full screen on/off |
+| B or . | Black screen on/off (clicker "blank" button) |
+| G | Overview of all scenes; arrows + Enter to jump, Esc to close |
+| 1–9, 0 then Enter | Jump to slide number (11 = end card, 12–16 = backups B1–B5) |
+| R | Replay the current slide's animation |
+| N | Speaker notes on/off (shows on the same screen; use only when you mirror to a laptop you alone see) |
+| S | Safe mode: no background drift, for a slow laptop |
+| H | Rehearse mode: timer and scene/build counter |
+
+A clicker that sends PageUp/PageDown and "." works as is.
+
+From the end card, **next** walks through the backups B1 → B5; **back** from any backup returns to the end card.
+
+### URL options
+
+`index.html?scene=3&step=2` opens slide 3 at build 2. `scene` takes a number (0 = film, 1–10 slides, 11 end card, 12–16 backups) or a key (`lobby`, `film`, `end`). `t=45` opens the film at 45 s. `still=1` skips animations (screenshots), `safe=1` starts in safe mode, `play` starts the film playing.
+
+### Running order on the day
+
+1. Open the file, press F, lobby on screen while the jury settles.
+2. Any key: the film plays 90 s by itself. Do not talk.
+3. Keynote: one key press per build; the builds are listed in `STORYBOARD.md`.
+4. End card stays up for Q&A. Backups are one press away.
+5. If the laptop fails: `fallback/film-1080p.mp4` and `fallback/keynote.pdf` from a USB stick.
+
+## Stack
+
+Vite 5, TypeScript, GSAP 3.15 (SplitText, DrawSVG, CustomEase; all free under the standard GSAP licence), d3-scale and d3-shape for the charts, the IBM Carbon packages for colours, motion and type, and the IBM Plex fonts bundled as woff2. `vite-plugin-singlefile` inlines everything into one file.
+
+**No React.** Every scene is one deterministic GSAP timeline with a fixed start and end time per build. The app only needs to seek those timelines forward and backward, which is simpler and more reliable without a component framework and its re-renders. It also keeps the single file small (about 0.7 MB including all fonts).
+
+## Source versions
+
+| Source | Version |
+|---|---|
+| Business case model | `deliverables/business-case/model_v7.py` = `sync/model-v7.json` (V7) |
+| Canonical facts | `sync/canonical-facts.md` (round 2) |
+| Five decisions | `sync/besluiten.json` |
+| Board deck (headlines and notes) | round 4, English (`exports/buderus-board-deck.*`) |
+| Point of View paper | round 4, English |
+| Case | `CASE.md` |
