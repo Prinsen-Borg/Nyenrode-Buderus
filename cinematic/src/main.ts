@@ -4,7 +4,8 @@ import { Player } from './engine';
 import type { SceneDef } from './engine';
 import { buildFilm } from './film';
 import { SLIDES } from './keynote';
-import { lobby, endcard, bGates, bSens, bDown, bRisk, bRoad } from './extras';
+import { buildNav } from './nav';
+import { lobby, endcard, bGates, bSens, bDown, bRisk, bRoad, bMatrix, bCobit } from './extras';
 
 const stage = document.getElementById('stage')!;
 const q = new URLSearchParams(location.search);
@@ -42,12 +43,13 @@ function grainTile() {
 
 // ---------- scenes ----------
 const slides = K.keynote.slides as any[];
+export const BACKUPS = ['Gates and targets', 'Sensitivity', 'Downside scenario', 'Risk limits', 'Roadmap', 'Risk matrix', 'Risk matrix · COBIT 2019 objectives'];
 const scenes: SceneDef[] = [
   { key: 'lobby', num: null, title: 'Lobby', kind: 'lobby', build: lobby },
   { key: 'film', num: 0, title: 'Film · ' + K.film.seconds + ' s', kind: 'film', build: buildFilm },
   ...SLIDES.map((b, i) => ({ key: 'slide' + (i + 1), num: i + 1, title: slides[i].section.replace(/^\d+ · /, '') + ' · ' + T(slides[i].headline).slice(0, 60) + '…', kind: 'keynote' as const, build: b })),
   { key: 'end', num: 11, title: 'End card · five decisions', kind: 'end', build: endcard },
-  ...[bGates, bSens, bDown, bRisk, bRoad].map((b, i) => ({ key: 'b' + (i + 1), num: 12 + i, title: 'Backup B' + (i + 1) + ' · ' + ['Gates and targets', 'Sensitivity', 'Downside scenario', 'Risk limits', 'Roadmap'][i], kind: 'backup' as const, build: b })),
+  ...[bGates, bSens, bDown, bRisk, bRoad, bMatrix, bCobit].map((b, i) => ({ key: 'b' + (i + 1), num: 12 + i, title: 'Backup B' + (i + 1) + ' · ' + BACKUPS[i], kind: 'backup' as const, build: b })),
 ];
 const seq = ['lobby', 'film', ...SLIDES.map((_, i) => 'slide' + (i + 1)), 'end'];
 
@@ -55,6 +57,7 @@ document.fonts.ready.then(() => {
   const P = new Player(stage, scenes, seq);
   (document.getElementById('grain') as HTMLElement).style.backgroundImage = `url(${grainTile()})`;
   P.buildOverview();
+  const NAV = buildNav(P);
   (window as any).stage = {
     go: (scene: string | number, step = 0, t?: number) => P.go(scene, step, t),
     goTime: (scene: string | number, t: number) => P.goTime(scene, t),
@@ -80,6 +83,9 @@ document.fonts.ready.then(() => {
     const k = e.key;
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     const ovOn = P.overview.classList.contains('on');
+    if ((e.target as HTMLElement).closest?.('#nav') && (k === 'Enter' || k === ' ')) return; // a focused pane button handles it
+    if (k === 'm' || k === 'M') { NAV.toggle(); return; }
+    if (k === 'Escape' && NAV.isOpen()) { NAV.close(); return; }
     if (/^\d$/.test(k)) { P.typed = (P.typed + k).slice(-2); return; }
     if (k === 'Enter') { if (P.typed) { P.jump(Number(P.typed)); P.typed = ''; return; } if (ovOn) { const b = P.overview.querySelectorAll('button')[P.ovSel] as HTMLElement; b.click(); return; } }
     if (k === 'f' || k === 'F') { if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {}); else document.exitFullscreen?.(); return; }

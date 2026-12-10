@@ -27,6 +27,7 @@ export class Player {
   cur = -1; step = 0; drive: gsap.core.Tween | null = null; busy = false;
   wipe!: HTMLElement; black!: HTMLElement; notes!: HTMLElement; overview!: HTMLElement; hud!: HTMLElement; layer!: HTMLElement;
   typed = ''; ovSel = 0;
+  onShow: (() => void) | null = null;
 
   constructor(stage: HTMLElement, scenes: SceneDef[], seq: string[]) {
     this.stage = stage; this.scenes = scenes; this.seq = seq;
@@ -63,6 +64,7 @@ export class Player {
     const e = this.ensure(i);
     e.root.classList.add('on');
     this.renderNotes();
+    this.onShow?.();
     return e;
   }
   kill() { if (this.drive) { this.drive.kill(); this.drive = null; } }
@@ -168,6 +170,19 @@ export class Player {
     this.transition(this.idx(this.seq[q]), dir > 0 ? 'fwd' : 'back');
   }
   replay() { const b = this.built.get(this.scenes[this.cur].key)!.b; this.enter(this.cur, 'fwd'); if (b.auto) return; }
+  /** Navigation pane: open a scene at its start and play its first build. */
+  open(i: number) {
+    if (this.busy || i < 0) return;
+    if (i === this.cur && this.scenes[i].kind !== 'film') { this.enter(i, 'fwd'); return; }
+    this.transition(i, 'fwd');
+  }
+  /** Navigation pane: play the film from a chapter. */
+  filmAt(t: number) {
+    if (this.busy) return;
+    const b = this.ensure(this.idx('film')).b;
+    this.goTime('film', t);
+    this.playTo(b.tl, b.ends[b.ends.length - 1]);
+  }
   jump(n: number) { const i = this.idx(n); if (i >= 0) { this.overview.classList.remove('on'); this.transition(i, i > this.cur ? 'fwd' : 'back'); } }
   state() { const d = this.scenes[this.cur]; const b = this.built.get(d.key)!.b; return { scene: d.key, num: d.num, step: this.step, steps: b.starts.length, t: +b.tl.time().toFixed(3), duration: +b.tl.duration().toFixed(3), busy: this.busy || !!this.drive }; }
   renderNotes() {

@@ -58,3 +58,5 @@ Notes (`N`): the deck has no speaker notes in round 4, because they were removed
 | B3 | Downside | Downside cumulative line (8 years) as a ghost behind the base case; stop-at-gate-1 exposure | model `downside`, `stop_gate1` |
 | B4 | Risk limits | AI category A / B / never | D A5, decision 4 |
 | B5 | Roadmap | Ten plants light up by quarter, gates as markers | D slide 9 |
+| B6 | Risk matrix | 3×3 likelihood × impact grid; ten numbered risks drop into their cells, then the list | D appendix A4 (exports/src/common.py RISKS) |
+| B7 | Risks and COBIT 2019 | Each risk with its two COBIT 2019 objectives by name | D appendix A4 |

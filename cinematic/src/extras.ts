@@ -1,4 +1,5 @@
 // Lobby, end card and backup scenes.
+import risksData from './data/risks.json';
 import { gsap, h, s, D, K, DEC, T, C, pos, withLabel, reveal, countUp, draw, fade, fm, rng } from './lib';
 import { cashChart, plantRow, gateGlyph } from './charts';
 import { Steps } from './engine';
@@ -158,4 +159,73 @@ export function bRoad(root: HTMLElement): Built {
   st.step(t => { lit(row.tiles.slice(S.batch1.plants), t, C.viz2); fade(tl, l2, t, 0.4, 0, 6); return t + 1.2; });
   st.step(t => { lit(legacy, t, C.viz2); fade(tl, l3, t, 0.4, 0, 6); return t + 1.6; });
   return st.done('Batch 1 is the pilot plant plus two, live in Q3 2027. The next seven plants go live in Q2–Q4 2028 after gate 1; the 18 legacy lines are isolated in 2027 and migrated in 2029 after gate 2.');
+}
+
+// ---------------- Backup B6: risk matrix (deck appendix A4) ----------------
+type Risk = { n: string; name: string; likelihood: string; impact: string; measure: string; codes: string[]; objectives: string[] };
+const RL = ['low', 'medium', 'high'];
+const heatOf = (l: string, i: string) => { const sc = RL.indexOf(l) + RL.indexOf(i); return sc >= 4 ? C.neg : sc === 3 ? C.warn : sc === 2 ? C.accentMid : C.text4; };
+export function bMatrix(root: HTMLElement): Built {
+  const c = B('riskmatrix'), st = new Steps(), tl = st.tl;
+  const R = (risksData as any).risks as Risk[];
+  const W = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+  const nHi = R.filter(r => r.impact === 'high').length;
+  const title = c.title.replace('{{N}}', W[R.length][0].toUpperCase() + W[R.length].slice(1)).replace('{{H}}', W[nHi]);
+  const fr = frame(root, 'Backup · risk matrix', title, right(6));
+  const L = ['low', 'medium', 'high'];
+  const gx = 250, gy = 396, cw = 196, chh = 148;  // grid: likelihood left→right, impact bottom→top
+  const cellX = (l: string) => gx + L.indexOf(l) * cw, cellY = (i: string) => gy + (2 - L.indexOf(i)) * chh;
+  const heat = (l: string, i: string) => { const sc = L.indexOf(l) + L.indexOf(i); return sc >= 4 ? C.neg : sc === 3 ? C.warn : sc === 2 ? C.accentMid : C.text4; };
+  const cells: SVGElement[] = [];
+  for (const i of L) for (const l of L) cells.push(s('rect', { x: cellX(l) + 2, y: cellY(i) + 2, width: cw - 4, height: chh - 4, fill: heat(l, i), 'fill-opacity': 0.14, stroke: C.layer3, 'stroke-width': 1 }));
+  const ax: SVGElement[] = [
+    ...L.map(l => s('text', { x: cellX(l) + cw / 2, y: gy + 3 * chh + 40, class: 'chart-label', 'text-anchor': 'middle', text: l })),
+    ...L.map(i => s('text', { x: gx - 18, y: cellY(i) + chh / 2 + 9, class: 'chart-label', 'text-anchor': 'end', text: i })),
+    s('text', { x: gx + 1.5 * cw, y: gy + 3 * chh + 82, class: 'chart-label', 'text-anchor': 'middle', style: `fill:${C.text1}`, text: c.x + ' →' }),
+    s('text', { x: gx - 18, y: gy - 22, class: 'chart-label', 'text-anchor': 'end', style: `fill:${C.text1}`, text: c.y + ' ↑' }),
+  ];
+  // dots: up to three per row inside a cell
+  const seen: Record<string, number> = {};
+  const dots = R.map(r => {
+    const k = r.likelihood + r.impact, j = seen[k] = (seen[k] ?? -1) + 1;
+    const cx = cellX(r.likelihood) + 44 + (j % 3) * 54, cy = cellY(r.impact) + 46 + Math.floor(j / 3) * 56;
+    const g = s('g', {}, s('circle', { cx, cy, r: 23, fill: heat(r.likelihood, r.impact) }), s('text', { x: cx, y: cy + 8, 'text-anchor': 'middle', style: `font:500 24px 'Plex Mono',monospace;fill:#0b0b0b`, text: r.n }));
+    return g;
+  });
+  fr.svg.append(...cells, ...ax, ...dots);
+  gsap.set([...cells, ...ax, ...dots], { autoAlpha: 0 });
+  // list: number, risk, COBIT 2019 objectives
+  const rows = R.map((r, i) => {
+    const e = h('div', { style: { ...pos(880, 400 + i * 54, 912), position: 'absolute', display: 'grid', gridTemplateColumns: '52px 1fr', alignItems: 'baseline', borderTop: `1px solid ${C.layer2}`, paddingTop: '8px' } },
+      h('div', { class: 'mono', text: r.n, style: { fontSize: '24px', color: heat(r.likelihood, r.impact) } }),
+      h('div', { text: r.name, style: { fontSize: '26px', color: C.text1, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' } }));
+    root.append(e); gsap.set(e, { autoAlpha: 0 }); return e;
+  });
+  const hdr = h('div', { class: 'caption', style: { ...pos(880, 352, 912), display: 'flex', justifyContent: 'space-between', fontSize: '24px', color: C.text3 } }, h('span', { text: 'Risk' }), h('span', { text: 'COBIT 2019 objectives: next screen' }));
+  const src = h('div', { class: 'caption', style: { ...pos(128, 976), fontSize: '22px', color: C.text3 } }); src.append(withLabel(c.source, c.label));
+  root.append(hdr, src); gsap.set([hdr, src], { autoAlpha: 0 });
+  st.step(t => { const e = opening(tl, fr, t); fade(tl, cells, t + 0.5, 0.4, 0.03, 0); fade(tl, [...ax, src], t + 0.7, 0.4, 0, 0); return e; });
+  st.step(t => { tl.fromTo(dots, { autoAlpha: 0, scale: 0, transformOrigin: '50% 50%' }, { autoAlpha: 1, scale: 1, duration: 0.5, ease: 'back.out(2)', stagger: 0.08 }, t); return t + 0.5 + 0.08 * dots.length; });
+  st.step(t => { fade(tl, hdr, t, 0.3, 0, 0); return fade(tl, rows, t + 0.1, 0.4, 0.07, 10) + 0.2; });
+  return st.done(R.map(r => `${r.n}. ${r.name} (likelihood ${r.likelihood}, impact ${r.impact}): ${r.measure}.`).join(' ') + ' Likelihood and impact are the group\'s assessment before measures.');
+}
+
+// ---------------- Backup B7: the COBIT 2019 objectives per risk, by name ----------------
+export function bCobit(root: HTMLElement): Built {
+  const c = B('riskcobit'), st = new Steps(), tl = st.tl;
+  const R = (risksData as any).risks as Risk[];
+  const fr = frame(root, 'Backup · risk matrix and COBIT 2019', c.title, right(7));
+  const wrap = h('div', { style: { ...pos(128, 356, 1664), position: 'absolute' } });
+  const hdr = h('div', { style: { display: 'grid', gridTemplateColumns: '52px 620px 1fr', columnGap: '24px', fontFamily: 'Plex Mono', fontSize: '24px', color: C.text3, paddingBottom: '10px' } },
+    h('span', { text: '#' }), h('span', { text: 'Risk' }), h('span', { text: 'COBIT 2019 objectives' }));
+  const rows = R.map(r => h('div', { style: { display: 'grid', gridTemplateColumns: '52px 620px 1fr', columnGap: '24px', alignItems: 'baseline', borderTop: `1px solid ${C.layer2}`, padding: '6px 0' } },
+    h('div', { class: 'mono', text: r.n, style: { fontSize: '24px', color: heatOf(r.likelihood, r.impact) } }),
+    h('div', { text: r.name, style: { fontSize: '26px', color: C.text1 } }),
+    h('div', { text: r.objectives.join(' · '), style: { fontSize: '26px', color: C.text2 } })));
+  wrap.append(hdr, ...rows); root.append(wrap);
+  const src = h('div', { class: 'caption', style: { ...pos(128, 976), fontSize: '22px', color: C.text3 } }); src.append(withLabel(c.source, c.label));
+  root.append(src); gsap.set([hdr, ...rows, src], { autoAlpha: 0 });
+  st.step(t => { const e = opening(tl, fr, t); fade(tl, [hdr, src], t + 0.5, 0.4, 0, 0); return e; });
+  st.step(t => fade(tl, rows, t, 0.4, 0.07, 10) + 0.2);
+  return st.done(R.map(r => `${r.n}. ${r.name}: ${r.measure}; anchored in ${r.objectives.join(' and ')}.`).join(' '));
 }

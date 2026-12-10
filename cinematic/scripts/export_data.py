@@ -70,3 +70,14 @@ titles = [re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", t))).strip() 
 (OUT / "review").mkdir(exist_ok=True)
 (OUT / "review/deck-ref.json").write_text(json.dumps(dict(_source="exports/buderus-board-deck.html (round 4)", titles=titles), indent=1, ensure_ascii=False) + "\n")
 print("buca.json, decisions.json, deck-ref.json written;", len(titles), "deck titles")
+
+# risk matrix (deck appendix A4 = PoV appendix F), read as a literal from exports/src/common.py without running it
+import ast
+src = (ROOT / "exports/src/common.py").read_text()
+node = next(n for n in ast.parse(src).body if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", "") == "RISKS")
+risks = [dict(n=a, name=b, likelihood=c, impact=d, measure=e, cobit=f, codes=re.findall(r"\(([A-Z]{3}\d{2})\)", f), objectives=[x.strip() for x in re.findall(r"([^,(]+)\s\([A-Z]{3}\d{2}\)", f)])
+         for a, b, c, d, e, f in ast.literal_eval(node.value)]
+(OUT / "src/data/risks.json").write_text(json.dumps(
+    dict(_source="exports/src/common.py RISKS (deck appendix A4, PoV appendix F); likelihood and impact are the group's assessment before measures",
+         risks=risks), indent=1, ensure_ascii=False) + "\n")
+print("risks.json written;", len(risks), "risks")

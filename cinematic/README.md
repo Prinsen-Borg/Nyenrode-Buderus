@@ -8,7 +8,7 @@ A presentation app for the board session on 16 December 2026. It has five states
 | Film | Silent film: signal → tension → answer → money → gates → people → the ask | 90 s |
 | Keynote | Ten slides, headlines identical to the round-4 board deck; the presenter talks | about 12 min |
 | End card | The five board decisions, word for word | stays up during Q&A |
-| Backups | B1 gate criteria · B2 sensitivity · B3 downside · B4 risk and decision 4 · B5 roadmap | on demand |
+| Backups | B1 gate criteria · B2 sensitivity · B3 downside · B4 risk limits and decision 4 · B5 roadmap · B6 risk matrix · B7 risks with their COBIT 2019 objectives | on demand |
 
 Everything runs offline from one HTML file. No network, no fonts from a CDN.
 
@@ -51,8 +51,9 @@ During development: `npm run dev`.
 | any key in the lobby | Start the film |
 | F | Full screen on/off |
 | B or . | Black screen on/off (clicker "blank" button) |
+| M or the **Sections** button (top left, shows when the mouse moves) | Navigation pane: jump to any section, film chapter, slide or backup; back and next buttons; Esc closes |
 | G | Overview of all scenes; arrows + Enter to jump, Esc to close |
-| 1–9, 0 then Enter | Jump to slide number (11 = end card, 12–16 = backups B1–B5) |
+| 1–9, 0 then Enter | Jump to slide number (11 = end card, 12–18 = backups B1–B7) |
 | R | Replay the current slide's animation |
 | N | Speaker notes on/off (shows on the same screen; use only when you mirror to a laptop you alone see) |
 | S | Safe mode: no background drift, for a slow laptop |
@@ -60,11 +61,11 @@ During development: `npm run dev`.
 
 A clicker that sends PageUp/PageDown and "." works as is.
 
-From the end card, **next** walks through the backups B1 → B5; **back** from any backup returns to the end card.
+From the end card, **next** walks through the backups B1 → B7; **back** from any backup returns to the end card.
 
 ### URL options
 
-`index.html?scene=3&step=2` opens slide 3 at build 2. `scene` takes a number (0 = film, 1–10 slides, 11 end card, 12–16 backups) or a key (`lobby`, `film`, `end`). `t=45` opens the film at 45 s. `still=1` skips animations (screenshots), `safe=1` starts in safe mode, `play` starts the film playing.
+`index.html?scene=3&step=2` opens slide 3 at build 2. `scene` takes a number (0 = film, 1–10 slides, 11 end card, 12–18 backups) or a key (`lobby`, `film`, `end`). `t=45` opens the film at 45 s. `still=1` skips animations (screenshots), `safe=1` starts in safe mode, `play` starts the film playing.
 
 ### Running order on the day
 

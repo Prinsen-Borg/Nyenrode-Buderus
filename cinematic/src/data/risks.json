@@ -1,0 +1,165 @@
+{
+ "_source": "exports/src/common.py RISKS (deck appendix A4, PoV appendix F); likelihood and impact are the group's assessment before measures",
+ "risks": [
+  {
+   "n": "1",
+   "name": "Cyber attack via the IT/OT boundary",
+   "likelihood": "high",
+   "impact": "high",
+   "measure": "Security baseline 2027: monitoring, OT-DMZ, jump host, XP cells",
+   "cobit": "Managed Security (APO13), Managed Security Services (DSS05)",
+   "codes": [
+    "APO13",
+    "DSS05"
+   ],
+   "objectives": [
+    "Managed Security",
+    "Managed Security Services"
+   ]
+  },
+  {
+   "n": "2",
+   "name": "Production stop caused by a connection or change",
+   "likelihood": "medium",
+   "impact": "high",
+   "measure": "Local control, test per zone, go/no-go, IT→OT chain",
+   "cobit": "Managed Operations (DSS01), Managed IT Changes (BAI06)",
+   "codes": [
+    "DSS01",
+    "BAI06"
+   ],
+   "objectives": [
+    "Managed Operations",
+    "Managed IT Changes"
+   ]
+  },
+  {
+   "n": "3",
+   "name": "Benefits not provable or volume not sold",
+   "likelihood": "medium",
+   "impact": "high",
+   "measure": "Gates; Sales confirms the sellable share",
+   "cobit": "Ensured Benefits Delivery (EDM02), Managed Portfolio (APO05)",
+   "codes": [
+    "EDM02",
+    "APO05"
+   ],
+   "objectives": [
+    "Ensured Benefits Delivery",
+    "Managed Portfolio"
+   ]
+  },
+  {
+   "n": "4",
+   "name": "Legacy lines cannot be connected safely",
+   "likelihood": "high",
+   "impact": "medium",
+   "measure": "Isolate in 2027, migrate in 2029 through read-only gateways",
+   "cobit": "Managed Requirements Definition (BAI02), Managed IT Changes (BAI06)",
+   "codes": [
+    "BAI02",
+    "BAI06"
+   ],
+   "objectives": [
+    "Managed Requirements Definition",
+    "Managed IT Changes"
+   ]
+  },
+  {
+   "n": "5",
+   "name": "OT incident without a tested way back",
+   "likelihood": "medium",
+   "impact": "high",
+   "measure": "Offline backups, recovery tests, incident process, tabletop",
+   "cobit": "Managed Service Requests and Incidents (DSS02), Managed Continuity (DSS04)",
+   "codes": [
+    "DSS02",
+    "DSS04"
+   ],
+   "objectives": [
+    "Managed Service Requests and Incidents",
+    "Managed Continuity"
+   ]
+  },
+  {
+   "n": "6",
+   "name": "Too few skills, no adoption",
+   "likelihood": "medium",
+   "impact": "medium",
+   "measure": "Champions, learning path per batch, operators co-design",
+   "cobit": "Managed Human Resources (APO07), Managed Organizational Change (BAI05)",
+   "codes": [
+    "APO07",
+    "BAI05"
+   ],
+   "objectives": [
+    "Managed Human Resources",
+    "Managed Organizational Change"
+   ]
+  },
+  {
+   "n": "7",
+   "name": "Unreliable data or AI action",
+   "likelihood": "medium",
+   "impact": "medium",
+   "measure": "Data quality, accuracy as a gate criterion, AI autonomy table",
+   "cobit": "Managed Data (APO14), Managed Business Process Controls (DSS06)",
+   "codes": [
+    "APO14",
+    "DSS06"
+   ],
+   "objectives": [
+    "Managed Data",
+    "Managed Business Process Controls"
+   ]
+  },
+  {
+   "n": "8",
+   "name": "NIS2 duties not met, or met too late",
+   "likelihood": "medium",
+   "impact": "high",
+   "measure": "Duties accepted now, precautionary registration, reporting process from January, category check in Q1, Board training",
+   "cobit": "Ensured Governance Framework Setting and Maintenance (EDM01), Managed Compliance With External Requirements (MEA03)",
+   "codes": [
+    "EDM01",
+    "MEA03"
+   ],
+   "objectives": [
+    "Ensured Governance Framework Setting and Maintenance",
+    "Managed Compliance With External Requirements"
+   ]
+  },
+  {
+   "n": "9",
+   "name": "Too little OT capacity in 2027",
+   "likelihood": "high",
+   "impact": "medium",
+   "measure": "Planning per plant, partner capacity contracted in Q1, time-bound risk acceptance",
+   "cobit": "Managed Portfolio (APO05), Managed Projects (BAI11)",
+   "codes": [
+    "APO05",
+    "BAI11"
+   ],
+   "objectives": [
+    "Managed Portfolio",
+    "Managed Projects"
+   ]
+  },
+  {
+   "n": "10",
+   "name": "Dependence on one platform supplier",
+   "likelihood": "low",
+   "impact": "medium",
+   "measure": "Open standards, own data model, exit requirements",
+   "cobit": "Managed Vendors (APO10), Managed Risk (APO12)",
+   "codes": [
+    "APO10",
+    "APO12"
+   ],
+   "objectives": [
+    "Managed Vendors",
+    "Managed Risk"
+   ]
+  }
+ ]
+}

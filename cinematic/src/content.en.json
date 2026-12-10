@@ -96,6 +96,8 @@
     "src": "D appendix A3" },
   { "id": "sensitivity", "title": "The sellable share of the extra output decides whether the case pays", "src": "D slide 3 sensitivity, appendix A2; model V7 sensitivity" },
   { "id": "downside", "title": "In the downside the line stays below zero for {{y:downside.payback}}; a stop at gate 1 exposes {{m:stop_gate1.exposure}}", "ghost": "{{s:downside.name}}", "base": "Base case", "stop": "= tranche 1 {{m:stop_gate1.spent_tranche1}} + running costs {{m:run_year.0}} − benefits {{m:benefits.0}} in 2027. Batch 1 keeps running; the security baseline ({{m:stop_gate1.security_baseline}}) stays.", "label": "assumption", "src": "model V7 downside, stop_gate1; P appendix G" },
+  { "id": "riskmatrix", "title": "{{N}} programme risks each have a measure and a COBIT 2019 objective; {{H}} have a high impact", "x": "Likelihood", "y": "Impact", "source": "Likelihood and impact: the group's assessment before measures · deck appendix A4", "label": "assumption", "src": "exports/src/common.py RISKS = deck A4, PoV appendix F" },
+  { "id": "riskcobit", "title": "Each of the ten risks is anchored in two COBIT 2019 objectives", "source": "Objectives named as in the ISACA core model (ISACA, 2018) · deck appendix A4", "label": "", "src": "exports/src/common.py RISKS = deck A4" },
   { "id": "risklimits", "title": "AI advises in every use case; only rejecting products and switching energy may become automatic after proof",
     "items": [ { "k": "Category A", "t": "AI advises, a person acts" }, { "k": "Category B", "t": "After proof, a fixed PLC function acts" }, { "k": "Never automatic", "t": "Safety systems; maintenance actions" } ],
     "src": "D appendix A5; sync/besluiten.json decision 4" },
