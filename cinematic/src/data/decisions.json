@@ -1,0 +1,25 @@
+{
+ "_source": "sync/besluiten.json (title_en, text_en), word for word",
+ "decisions": [
+  {
+   "title": "Architecture",
+   "text": "One central data and AI platform for the group, with edge computing and an OT demilitarised zone (OT-DMZ) in every plant; machine control (PLC/SCADA) and MES stay local in every plant."
+  },
+  {
+   "title": "Governance",
+   "text": "A Digital Operations Steering Group (Operations, Sales, Finance, IT, OT, Security, plants) that advises at every gate; the Executive Board releases the funding. Sales owns the extra volume. The plant manager keeps a go/no-go that no central decision overrides."
+  },
+  {
+   "title": "Funding",
+   "text": "€55.3m in three tranches (€21.1m / €24.4m / €9.8m), one per rollout batch, paid from the budget the Supervisory Board has approved. Today the Board releases tranche 1, which first builds a security baseline in all ten plants. Tranches 2 and 3 are released only when the previous batch meets the gate criteria on value, risk and readiness."
+  },
+  {
+   "title": "Risk limits",
+   "text": "Safety and continuity come first. The Board sets the OT risk appetite, accepts its NIS2 duties now and registers Buderus as a precaution. Fixed rules for OT connections, remote access, changes, incidents, data integrity and AI, set up along COBIT 2019. AI advises, people decide; automatic action through machine control only after separate safety, change and security approval."
+  },
+  {
+   "title": "People",
+   "text": "Capacity and training for IT/OT, data and AI skills: a central team plus a digital champion in every plant, with operators who co-design and test."
+  }
+ ]
+}
