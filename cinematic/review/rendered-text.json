@@ -109,7 +109,7 @@
    "items": [
     "Standardise for the group. Respect every plant.",
     "10 plants · 120 lines",
-    "group"
+    "assumption"
    ]
   },
   {
@@ -118,7 +118,7 @@
    "items": [
     "Standardise for the group. Respect every plant.",
     "10 plants · 120 lines",
-    "group"
+    "assumption"
    ]
   },
   {
@@ -127,7 +127,7 @@
    "items": [
     "Standardise for the group. Respect every plant.",
     "10 plants · 120 lines",
-    "group"
+    "assumption"
    ]
   },
   {
@@ -136,7 +136,7 @@
    "items": [
     "Standardise for the group. Respect every plant.",
     "10 plants · 120 lines",
-    "group"
+    "assumption"
    ]
   },
   {
@@ -148,14 +148,14 @@
    "scene": "film",
    "step": 18,
    "items": [
-    "The pilot proved what sensor data can do."
+    "The pilot showed what sensor data can do."
    ]
   },
   {
    "scene": "film",
    "step": 19,
    "items": [
-    "The pilot proved what sensor data can do.",
+    "The pilot showed what sensor data can do.",
     "Predictive maintenance · availability · quality",
     "case"
    ]
@@ -164,7 +164,7 @@
    "scene": "film",
    "step": 20,
    "items": [
-    "The pilot proved what sensor data can do.",
+    "The pilot showed what sensor data can do.",
     "Predictive maintenance · availability · quality",
     "case"
    ]
@@ -173,7 +173,7 @@
    "scene": "film",
    "step": 21,
    "items": [
-    "The pilot proved what sensor data can do.",
+    "The pilot showed what sensor data can do.",
     "Predictive maintenance · availability · quality",
     "case",
     "Alert",
@@ -184,7 +184,7 @@
    "scene": "film",
    "step": 22,
    "items": [
-    "The pilot proved what sensor data can do.",
+    "The pilot showed what sensor data can do.",
     "Predictive maintenance · availability · quality",
     "case",
     "Alert",
@@ -201,7 +201,9 @@
    "scene": "film",
    "step": 24,
    "items": [
-    "But it does not scale by itself."
+    "But it does not scale by itself.",
+    "Flat networks · supplier tunnels · 18 lines on Windows XP",
+    "assumption"
    ]
   },
   {
@@ -210,7 +212,7 @@
    "items": [
     "But it does not scale by itself.",
     "Flat networks · supplier tunnels · 18 lines on Windows XP",
-    "group"
+    "assumption"
    ]
   },
   {
@@ -219,7 +221,7 @@
    "items": [
     "But it does not scale by itself.",
     "Flat networks · supplier tunnels · 18 lines on Windows XP",
-    "group"
+    "assumption"
    ]
   },
   {
@@ -228,13 +230,17 @@
    "items": [
     "But it does not scale by itself.",
     "Flat networks · supplier tunnels · 18 lines on Windows XP",
-    "group"
+    "assumption"
    ]
   },
   {
    "scene": "film",
    "step": 28,
-   "items": []
+   "items": [
+    "But it does not scale by itself.",
+    "Flat networks · supplier tunnels · 18 lines on Windows XP",
+    "assumption"
+   ]
   },
   {
    "scene": "film",
@@ -521,7 +527,7 @@
     "Legacy batch",
     "Deepest point −€30.6m",
     "Payback",
-    "Payback in 2.8 years.",
+    "Payback in 2.9 years.",
     "Cumulative net cash flow, €m, incl. running costs",
     "assumption"
    ]
@@ -668,9 +674,6 @@
     "€98.8m by 2031",
     "Cumulative net cash flow, €m, incl. running costs",
     "assumption",
-    "€14.8m",
-    "benefits per year from 2030",
-    "assumption",
     "Only if Sales sells the extra volume."
    ]
   },
@@ -692,13 +695,9 @@
     "€98.8m by 2031",
     "Cumulative net cash flow, €m, incl. running costs",
     "assumption",
-    "€57.7m",
-    "benefits per year from 2030",
-    "assumption",
-    "€64.4m",
-    "NPV 2027–2031 at 8%",
-    "assumption",
-    "Only if Sales sells the extra volume."
+    "Only if Sales sells the extra volume.",
+    "Base case: 60% of the extra output sold · NPV €66.6m at 8%",
+    "assumption"
    ]
   },
   {
@@ -719,13 +718,9 @@
     "€98.8m by 2031",
     "Cumulative net cash flow, €m, incl. running costs",
     "assumption",
-    "€57.8m",
-    "benefits per year from 2030",
-    "assumption",
-    "€66.6m",
-    "NPV 2027–2031 at 8%",
-    "assumption",
-    "Only if Sales sells the extra volume."
+    "Only if Sales sells the extra volume.",
+    "Base case: 60% of the extra output sold · NPV €66.6m at 8%",
+    "assumption"
    ]
   },
   {
@@ -746,46 +741,22 @@
     "€98.8m by 2031",
     "Cumulative net cash flow, €m, incl. running costs",
     "assumption",
-    "€57.8m",
-    "benefits per year from 2030",
-    "assumption",
-    "€66.6m",
-    "NPV 2027–2031 at 8%",
-    "assumption",
-    "Only if Sales sells the extra volume."
+    "Only if Sales sells the extra volume.",
+    "Base case: 60% of the extra output sold · NPV €66.6m at 8%",
+    "assumption"
    ]
   },
   {
    "scene": "film",
    "step": 61,
-   "items": [
-    "0",
-    "2027",
-    "2028",
-    "2029",
-    "2030",
-    "2031",
-    "Batch 1 live",
-    "Next batches",
-    "Legacy batch",
-    "Deepest point −€30.6m",
-    "Payback",
-    "€98.8m by 2031",
-    "Cumulative net cash flow, €m, incl. running costs",
-    "assumption",
-    "€57.8m",
-    "benefits per year from 2030",
-    "assumption",
-    "€66.6m",
-    "NPV 2027–2031 at 8%",
-    "assumption",
-    "Only if Sales sells the extra volume."
-   ]
+   "items": []
   },
   {
    "scene": "film",
    "step": 62,
-   "items": []
+   "items": [
+    "2027: a security baseline in all ten plants."
+   ]
   },
   {
    "scene": "film",
@@ -798,7 +769,8 @@
    "scene": "film",
    "step": 64,
    "items": [
-    "2027: a security baseline in all ten plants."
+    "2027: a security baseline in all ten plants.",
+    "Cyber risk: high / high today · low / medium by end 2029"
    ]
   },
   {
@@ -820,23 +792,26 @@
   {
    "scene": "film",
    "step": 67,
-   "items": [
-    "2027: a security baseline in all ten plants.",
-    "Cyber risk: high / high today · low / medium by end 2029"
-   ]
+   "items": []
   },
   {
    "scene": "film",
    "step": 68,
-   "items": []
+   "items": [
+    "Value, risk, readiness. The plant keeps a veto.",
+    "Value",
+    "Risk"
+   ]
   },
   {
    "scene": "film",
    "step": 69,
    "items": [
+    "Gate",
     "Value, risk, readiness. The plant keeps a veto.",
     "Value",
-    "Risk"
+    "Risk",
+    "Readiness"
    ]
   },
   {
@@ -858,7 +833,8 @@
     "Value, risk, readiness. The plant keeps a veto.",
     "Value",
     "Risk",
-    "Readiness"
+    "Readiness",
+    "Plant manager: go/no-go"
    ]
   },
   {
@@ -1146,7 +1122,7 @@
     "case",
     "Complication",
     "OT is business-critical; plant networks are flat; 18 lines run on Windows XP",
-    "group"
+    "assumption"
    ],
    "headline": "The pilot shows what sensor data can do; to scale it safely across ten plants, Buderus first needs one secure foundation"
   },
@@ -1164,7 +1140,7 @@
     "case",
     "Complication",
     "OT is business-critical; plant networks are flat; 18 lines run on Windows XP",
-    "group",
+    "assumption",
     "Recommendation",
     "One group foundation; plants apply it within their own limits"
    ],
@@ -1193,13 +1169,16 @@
     "2 / 10",
     "€55.3m",
     "investment in 3 tranches",
+    "assumption",
     "€57.8m",
-    "benefits per year from 2030",
+    "benefits a year from 2030",
     "assumption",
     "2.9 years",
-    "payback",
+    "payback at 60% sold",
+    "assumption",
     "120 lines",
-    "in 10 plants by end 2029"
+    "in 10 plants by 2029",
+    "assumption"
    ],
    "headline": "We ask five decisions that release €55.3m in three tranches: a security baseline in all ten plants first, then scale per batch after proof"
   },
@@ -1214,13 +1193,16 @@
     "2 / 10",
     "€55.3m",
     "investment in 3 tranches",
+    "assumption",
     "€57.8m",
-    "benefits per year from 2030",
+    "benefits a year from 2030",
     "assumption",
     "2.9 years",
-    "payback",
+    "payback at 60% sold",
+    "assumption",
     "120 lines",
-    "in 10 plants by end 2029",
+    "in 10 plants by 2029",
+    "assumption",
     "1",
     "Architecture",
     "2",
@@ -1252,7 +1234,9 @@
     "03 · Business case & opportunities",
     "€55.3m pays back in 2.9 years, but only if Sales actually sells the extra volume",
     "Buderus · CIO Point of View · Executive Board, 16 December 2026",
-    "3 / 10"
+    "3 / 10",
+    "Cumulative net cash flow, €m, after running costs (€9.4m a year from 2030) · bars: tranches",
+    "assumption"
    ],
    "headline": "€55.3m pays back in 2.9 years, but only if Sales actually sells the extra volume"
   },
@@ -1272,7 +1256,9 @@
     "03 · Business case & opportunities",
     "€55.3m pays back in 2.9 years, but only if Sales actually sells the extra volume",
     "Buderus · CIO Point of View · Executive Board, 16 December 2026",
-    "3 / 10"
+    "3 / 10",
+    "Cumulative net cash flow, €m, after running costs (€9.4m a year from 2030) · bars: tranches",
+    "assumption"
    ],
    "headline": "€55.3m pays back in 2.9 years, but only if Sales actually sells the extra volume"
   },
@@ -1293,7 +1279,9 @@
     "03 · Business case & opportunities",
     "€55.3m pays back in 2.9 years, but only if Sales actually sells the extra volume",
     "Buderus · CIO Point of View · Executive Board, 16 December 2026",
-    "3 / 10"
+    "3 / 10",
+    "Cumulative net cash flow, €m, after running costs (€9.4m a year from 2030) · bars: tranches",
+    "assumption"
    ],
    "headline": "€55.3m pays back in 2.9 years, but only if Sales actually sells the extra volume"
   },
@@ -1321,6 +1309,10 @@
     "€55.3m pays back in 2.9 years, but only if Sales actually sells the extra volume",
     "Buderus · CIO Point of View · Executive Board, 16 December 2026",
     "3 / 10",
+    "Cumulative net cash flow, €m, after running costs (€9.4m a year from 2030) · bars: tranches",
+    "assumption",
+    "NPV €66.6m at 60% sold",
+    "assumption",
     "Sellable share of extra output → payback"
    ],
    "headline": "€55.3m pays back in 2.9 years, but only if Sales actually sells the extra volume"
@@ -1806,6 +1798,7 @@
     "Build",
     "Live · 3 plants · 30 lines",
     "7 plants · 72 lines",
+    "Live",
     "Isolated",
     "Migrated · 18 lines",
     "06 · Program structure & roadmap",
@@ -1887,7 +1880,7 @@
     "February",
     "Platform choice; central jump host live",
     "March",
-    "PI planning, XP isolation plan, go/no-go batch 1"
+    "PI planning, XP isolation plan, go/no‑go batch 1"
    ],
    "headline": "With five decisions today, the security baseline starts in January and batch 1 is ready for go/no-go in March"
   },
@@ -2049,6 +2042,12 @@
     "2032",
     "2033",
     "2034",
+    "−50",
+    "50",
+    "100",
+    "150",
+    "200",
+    "€m",
     "Backup · downside scenario",
     "In the downside the line stays below zero for 6.4 years; a stop at gate 1 exposes €23.2m",
     "Buderus · CIO Point of View · Executive Board, 16 December 2026",
@@ -2072,6 +2071,13 @@
     "2032",
     "2033",
     "2034",
+    "Downside low −€70.2m (2029)",
+    "−50",
+    "50",
+    "100",
+    "150",
+    "200",
+    "€m",
     "Backup · downside scenario",
     "In the downside the line stays below zero for 6.4 years; a stop at gate 1 exposes €23.2m",
     "Buderus · CIO Point of View · Executive Board, 16 December 2026",
@@ -2095,6 +2101,13 @@
     "2032",
     "2033",
     "2034",
+    "Downside low −€70.2m (2029)",
+    "−50",
+    "50",
+    "100",
+    "150",
+    "200",
+    "€m",
     "Backup · downside scenario",
     "In the downside the line stays below zero for 6.4 years; a stop at gate 1 exposes €23.2m",
     "Buderus · CIO Point of View · Executive Board, 16 December 2026",
@@ -2102,9 +2115,9 @@
     "— Base case",
     "- - 25% sellable, rollout 1 year later, costs +15%",
     "€23.2m",
-    "Exposure if we stop at gate 1",
+    "If we stop at gate 1",
     "assumption",
-    "The security baseline (€7.6m) stays"
+    "= tranche 1 €21.1m + running costs €5.1m − benefits €3.0m in 2027. Batch 1 keeps running; the security baseline (€7.6m) stays."
    ],
    "headline": "In the downside the line stays below zero for 6.4 years; a stop at gate 1 exposes €23.2m"
   },
@@ -2163,8 +2176,8 @@
     "AI advises, a person acts",
     "Category B",
     "After proof, a fixed PLC function acts",
-    "Never",
-    "On safety systems, or for maintenance"
+    "Never automatic",
+    "Safety systems; maintenance actions"
    ],
    "headline": "AI advises in every use case; only rejecting products and switching energy may become automatic after proof"
   },
@@ -2181,8 +2194,8 @@
     "AI advises, a person acts",
     "Category B",
     "After proof, a fixed PLC function acts",
-    "Never",
-    "On safety systems, or for maintenance",
+    "Never automatic",
+    "Safety systems; maintenance actions",
     "Decision 4 · Safety and continuity come first. The Board sets the OT risk appetite, accepts its NIS2 duties now and registers Buderus as a precaution. Fixed rules for OT connections, remote access, changes, incidents, data integrity and AI, set up along COBIT 2019. AI advises, people decide; automatic action through machine control only after separate safety, change and security approval."
    ],
    "headline": "AI advises in every use case; only rejecting products and switching energy may become automatic after proof"
@@ -2471,7 +2484,7 @@
    "num": 6,
    "step": 0,
    "steps": 4,
-   "t": 0.3,
+   "t": 0.294,
    "duration": 3.79,
    "busy": true
   }

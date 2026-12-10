@@ -58,12 +58,12 @@ function s2(root: HTMLElement): Built {
   const vals = [D.invest_total, D.full_runrate, D.payback, D.structure.lines];
   const fmts = [(v: number) => fm(v), (v: number) => fm(v), (v: number) => v.toFixed(1) + ' years', (v: number) => Math.round(v) + ' lines'];
   const tiles = c.kpis.map((k: any, i: number) => {
-    const e = el('tile', 128 + i * 424, 470, 392);
+    const e = el('tile', 128 + i * 424, 410, 392, 280);
     e.append(h('div', { class: 'v', style: { fontSize: '54px' } }), h('div', { class: 'l' }, withLabel(k.l, k.label)));
     root.append(e); gsap.set(e, { autoAlpha: 0 }); return e;
   });
-  const lbl = h('div', { class: 'caption', style: pos(128, 760), text: 'Five decisions we ask today' });
-  const chips = DEC.map((d, i) => { const e = h('div', { class: 'card', style: pos(128 + i * 339, 820, 315, 120) }, h('div', { class: 'n', text: String(i + 1) }), h('div', { class: 'k', text: d.title, style: { marginTop: '4px' } })); root.append(e); gsap.set(e, { autoAlpha: 0 }); return e; });
+  const lbl = h('div', { class: 'caption', style: pos(128, 726), text: 'Five decisions we ask today' });
+  const chips = DEC.map((d, i) => { const e = h('div', { class: 'card', style: pos(128 + i * 339, 780, 315, 150) }, h('div', { class: 'n', text: String(i + 1) }), h('div', { class: 'k', text: d.title, style: { marginTop: '4px' } })); root.append(e); gsap.set(e, { autoAlpha: 0 }); return e; });
   root.append(lbl); gsap.set(lbl, { autoAlpha: 0 });
   st.step(t => opening(tl, fr, t));
   st.step(t => { spring(tl, tiles, t, 0.12); tiles.forEach((e: HTMLElement, i: number) => countUp(tl, e.querySelector('.v')!, vals[i], fmts[i], t + 0.1 + i * 0.12, 1.3)); return t + 1.8; });
@@ -89,6 +89,10 @@ function s3(root: HTMLElement): Built {
   const endL = s('text', { x: ch.x(5) - 8, y: ch.y(D.cum[4]) - 24, class: 'chart-label', 'text-anchor': 'end', style: `fill:${C.text1}`, text: fm(D.cum[4]) });
   g.append(pline, pdot, plabel, deep, endL);
   gsap.set([pline, pdot, plabel, deep, endL], { autoAlpha: 0 });
+  const cap3 = h('div', { class: 'caption', style: pos(128, 404) });
+  cap3.append(withLabel(T(c.chart_caption), 'assumption')); root.append(cap3); gsap.set(cap3, { autoAlpha: 0 });
+  const npvN = h('div', { class: 'caption', style: { ...pos(1370, 900), color: C.text1 } });
+  npvN.append(withLabel(T(c.npv_note), 'assumption')); root.append(npvN); gsap.set(npvN, { autoAlpha: 0 });
   // sellable share -> payback
   const sens = [[0.6, D.sensitivity.find((x: any) => x.key === 'basis').payback], [0.25, D.sensitivity.find((x: any) => x.key === 'verkoopbaar_25').payback], [0, null]] as [number, number | null][];
   const sx = 1370, sw = 420, maxY = 8;
@@ -105,10 +109,10 @@ function s3(root: HTMLElement): Built {
     gsap.set([lab, val], { autoAlpha: 0 });
     return { lab, bar, val };
   });
-  st.step(t => { const e = opening(tl, fr, t); springBar(tl, bars, t + 0.6, '50% 0%', 0.15); fade(tl, bl, t + 0.8, 0.4, 0.15, 6); return Math.max(e, t + 1.6); });
+  st.step(t => { const e = opening(tl, fr, t); springBar(tl, bars, t + 0.6, '50% 0%', 0.15); fade(tl, bl, t + 0.8, 0.4, 0.15, 6); fade(tl, cap3, t + 1.0, 0.4, 0, 6); return Math.max(e, t + 1.6); });
   st.step(t => { tl.to(bars, { autoAlpha: 0.22, duration: 0.5 }, t); tl.to(bl, { autoAlpha: 0, duration: 0.4 }, t); const e = ch.reveal(tl, t + 0.2, 3.2, 0, 1, 'none'); fade(tl, deep, ch.tAt(ch.x(2), t + 0.2, 3.2), 0.4, 0, 6); fade(tl, endL, e - 0.2, 0.4, 0, 6); return e + 0.3; });
   st.step(t => { tl.fromTo(pdot, { autoAlpha: 0, scale: 0, transformOrigin: '50% 50%' }, { autoAlpha: 1, scale: 1, duration: 0.8, ease: 'back.out(2.2)' }, t); tl.fromTo(pline, { autoAlpha: 1, drawSVG: '0%' }, { drawSVG: '100%', duration: 0.6, ease: 'enter' }, t + 0.1); fade(tl, plabel, t + 0.2, 0.3, 0, 0); return countUp(tl, plabel, D.payback, v => v.toFixed(1) + ' years', t + 0.2, 1.3); });
-  st.step(t => { fade(tl, sh, t, 0.4, 0, 6); rows.forEach((r, i) => { springBar(tl, r.bar, t + 0.2 + i * 0.25, '0% 50%', 0, 0.8); tl.fromTo(r.bar, { scaleY: 1 }, { scaleY: 1 }, t); tl.fromTo(r.bar, { scaleX: 0, transformOrigin: '0% 50%' }, { scaleX: 1, duration: 0.8, ease: 'back.out(1.3)' }, t + 0.2 + i * 0.25); fade(tl, [r.lab, r.val], t + 0.4 + i * 0.25, 0.4, 0, 6); }); return t + 1.6; });
+  st.step(t => { fade(tl, sh, t, 0.4, 0, 6); rows.forEach((r, i) => { springBar(tl, r.bar, t + 0.2 + i * 0.25, '0% 50%', 0, 0.8); tl.fromTo(r.bar, { scaleY: 1 }, { scaleY: 1 }, t); tl.fromTo(r.bar, { scaleX: 0, transformOrigin: '0% 50%' }, { scaleX: 1, duration: 0.8, ease: 'back.out(1.3)' }, t + 0.2 + i * 0.25); fade(tl, [r.lab, r.val], t + 0.4 + i * 0.25, 0.4, 0, 6); }); fade(tl, npvN, t + 1.2, 0.4, 0, 6); return t + 1.8; });
   return st.done(T(c.notes));
 }
 
@@ -155,11 +159,11 @@ function s4(root: HTMLElement): Built {
 function s5(root: HTMLElement): Built {
   const c = SL()[4], st = new Steps(), tl = st.tl, fr = frame(root, c.section, c.headline, n10(5));
   const inY = [470, 600, 730];
-  const ins = c.gate.map((g: any, i: number) => { const e = el('card', 128, inY[i], 360, 104); e.style.borderTopColor = C.layer3; e.append(h('div', { class: 'k', text: g.k, style: { marginTop: '0', fontSize: '34px' } }), h('div', { class: 'n', text: g.t, style: { color: C.text2, marginTop: '4px' } })); root.append(e); gsap.set(e, { autoAlpha: 0 }); return e; });
+  const ins = c.gate.map((g: any, i: number) => { const e = el('card', 128, inY[i], 360, 122); e.style.borderTopColor = C.layer3; e.style.padding = '20px 28px'; e.append(h('div', { class: 'k', text: g.k, style: { marginTop: '0', fontSize: '34px' } }), h('div', { class: 'n', text: g.t, style: { color: C.text2, marginTop: '4px' } })); root.append(e); gsap.set(e, { autoAlpha: 0 }); return e; });
   const gx = 640, gy = 652;
   const flows = inY.map(y => s('path', { d: `M488,${y + 52} C570,${y + 52} 570,${gy} ${gx - 22},${gy}`, fill: 'none', stroke: C.text3, 'stroke-width': 2 }));
   const gate = gateGlyph(gx, gy, 110);
-  const route = c.route.map((r: string, i: number) => { const e = el('card', 720 + i * 400, 600, 360, 104); e.append(h('div', { class: 'k', text: r, style: { marginTop: '6px', fontSize: '32px' } })); root.append(e); gsap.set(e, { autoAlpha: 0 }); return e; });
+  const route = c.route.map((r: string, i: number) => { const e = el('card', 720 + i * 400, 584, 360, 136); e.style.padding = '22px 28px'; e.append(h('div', { class: 'k', text: r, style: { marginTop: '0', fontSize: '32px', lineHeight: '1.3' } })); root.append(e); gsap.set(e, { autoAlpha: 0 }); return e; });
   const arrows = [s('path', { d: `M${gx + 22},${gy} L716,${gy}`, stroke: C.accentLight, 'stroke-width': 3, fill: 'none' }), s('path', { d: `M1084,${gy} L1116,${gy}`, stroke: C.accentLight, 'stroke-width': 3, fill: 'none' })];
   const outs = c.outcomes.map((o: string, i: number) => { const e = h('div', { class: 'caption', style: { ...pos(1560, 488 + i * 62), fontSize: '30px', color: C.text1 } }); e.textContent = o; root.append(e); gsap.set(e, { autoAlpha: 0 }); return e; });
   const fan = c.outcomes.map((_: string, i: number) => s('path', { d: `M1480,${gy} C1515,${gy} 1515,${508 + i * 62} 1548,${508 + i * 62}`, fill: 'none', stroke: C.text3, 'stroke-width': 1.6 }));
@@ -180,7 +184,7 @@ function s6(root: HTMLElement): Built {
   const head = m.cols.map((t: string, j: number) => { const e = h('div', { class: 'caption', style: { ...pos(cx[j], y0 - 64, cw), textAlign: 'left' } }); e.textContent = t; root.append(e); gsap.set(e, { autoAlpha: 0 }); return e; });
   const rows = m.rows.map((r: any, i: number) => { const e = h('div', { class: 'item', style: { ...pos(128, y0 + i * (rh + 16) + 26, 540), position: 'absolute' } }, h('div', { class: 't', text: r.k, style: { fontSize: '34px' } })); root.append(e); gsap.set(e, { autoAlpha: 0 }); return e; });
   const lvl = (v: string) => (v.match(/high/g) || []).length;
-  const bars = [C.accentLight, C.viz4, C.warn];
+  const bars = [C.pos, C.warn, C.neg];  // by risk level: no high, one high, high/high
   const cols = m.cols.map((_: string, j: number) => m.rows.map((r: any, i: number) => {
     const v = r.v[j], L = lvl(v);
     const e = h('div', { style: { ...pos(cx[j], y0 + i * (rh + 16), cw, rh), position: 'absolute', background: L === 2 ? C.layer3 : L === 1 ? C.layer2 : C.layer1, borderLeft: `8px solid ${bars[L]}`, fontFamily: 'Plex Mono', fontSize: '32px', padding: '36px 28px', color: C.text1 } });
@@ -260,29 +264,30 @@ function s9(root: HTMLElement): Built {
   const rm = roadmap(root, fr.svg, 580, c.rows);
   const S = D.structure;
   const base = rm.bar(0, 0, 4, C.accentMid, 1, 'All ' + S.plants + ' plants');
-  const b1a = rm.bar(1, 0, 2, C.layer3, 1, 'Build');
+  const b1a = rm.bar(1, 1, 2, C.layer3, 1, 'Build');  // after the go/no-go in March
   const b1b = rm.bar(1, 2, 12, C.pos, 0.85, `Live · ${S.batch1.plants} plants · ${S.batch1.lines} lines`);
   const nb = rm.bar(2, 5, 8, C.viz2, 0.9, `${S.next.plants} plants · ${S.next.lines} lines`);
+  const nbL = rm.bar(2, 8, 12, C.pos, 0.85, 'Live');
   const lgA = rm.bar(3, 0, 4, C.layer2, 1, 'Isolated');
   const lgB = rm.bar(3, 9, 12, C.viz2, 0.9, `Migrated · ${S.legacy.lines} lines`);
-  const all = [...base, ...b1a, ...b1b, ...nb, ...lgA, ...lgB, ...rm.gl, ...rm.gg.map(g => g.g), ...rm.gt];
+  const all = [...base, ...b1a, ...b1b, ...nb, ...nbL, ...lgA, ...lgB, ...rm.gl, ...rm.gg.map(g => g.g), ...rm.gt];
   gsap.set([...all, ...rm.labs, ...rm.grid], { autoAlpha: 0 });
   const grow = (els: SVGElement[], t: number, d = 0.9) => { tl.fromTo(els[0], { autoAlpha: 1, scaleX: 0, transformOrigin: '0% 50%' }, { scaleX: 1, duration: d, ease: 'std' }, t); fade(tl, els[1], t + d * 0.6, 0.35, 0, 0); return t + d; };
   st.step(t => { const e = opening(tl, fr, t); fade(tl, [...rm.grid, ...rm.labs], t + 0.5, 0.5, 0.01, 0); return e; });
   st.step(t => grow(base, t, 1.2) + 0.2);
   st.step(t => { grow(b1a, t, 0.5); return grow(b1b, t + 0.5, 1.4) + 0.1; });
-  st.step(t => { grow(lgA, t, 0.6); fade(tl, [rm.gl[0], rm.gg[0].g, rm.gt[0]], t + 0.4, 0.3, 0, 0); rm.gg[0].open(tl, t + 0.8); grow(nb, t + 1.0, 0.9); fade(tl, [rm.gl[1], rm.gg[1].g, rm.gt[1]], t + 1.6, 0.3, 0, 0); rm.gg[1].open(tl, t + 2.0); return grow(lgB, t + 2.2, 0.8) + 0.2; });
+  st.step(t => { grow(lgA, t, 0.6); fade(tl, [rm.gl[0], rm.gg[0].g, rm.gt[0]], t + 0.4, 0.3, 0, 0); rm.gg[0].open(tl, t + 0.8); grow(nb, t + 1.0, 0.9); grow(nbL, t + 1.9, 0.6); fade(tl, [rm.gl[1], rm.gg[1].g, rm.gt[1]], t + 1.6, 0.3, 0, 0); rm.gg[1].open(tl, t + 2.0); return grow(lgB, t + 2.4, 0.8) + 0.2; });
   return st.done(T(c.notes));
 }
 
 // ---------------- 10 Decisions & next steps ----------------
 function s10(root: HTMLElement): Built {
   const c = SL()[9], st = new Steps(), tl = st.tl, fr = frame(root, c.section, c.headline, n10(10));
-  const cards = DEC.map((d, i) => { const e = h('div', { style: { ...pos(128, 440 + i * 74, 1664, 64), position: 'absolute', display: 'grid', gridTemplateColumns: '56px 290px 1fr', alignItems: 'baseline', borderTop: `1px solid ${C.layer3}`, paddingTop: '12px' } }, h('div', { class: 'mono', text: String(i + 1), style: { fontSize: '28px', color: C.accentLight } }), h('div', { text: d.title, style: { fontSize: '36px', color: C.text1, fontWeight: '400' } }), h('div', { text: T(K.short_decisions[i]), style: { fontSize: '32px', color: C.text2, whiteSpace: 'nowrap' } })); root.append(e); gsap.set(e, { autoAlpha: 0 }); return e; });
-  const line = s('line', { x1: 128, x2: 1792, y1: 846, y2: 846, stroke: C.text3, 'stroke-width': 2 });
+  const cards = DEC.map((d, i) => { const e = h('div', { style: { ...pos(128, 416 + i * 70, 1664, 62), position: 'absolute', display: 'grid', gridTemplateColumns: '56px 290px 1fr', alignItems: 'baseline', borderTop: `1px solid ${C.layer3}`, paddingTop: '12px' } }, h('div', { class: 'mono', text: String(i + 1), style: { fontSize: '28px', color: C.accentLight } }), h('div', { text: d.title, style: { fontSize: '36px', color: C.text1, fontWeight: '400' } }), h('div', { text: T(K.short_decisions[i]), style: { fontSize: '32px', color: C.text2, whiteSpace: 'nowrap' } })); root.append(e); gsap.set(e, { autoAlpha: 0 }); return e; });
+  const line = s('line', { x1: 128, x2: 1792, y1: 800, y2: 800, stroke: C.text3, 'stroke-width': 2 });
   fr.svg.append(line);
-  const nx = c.next.map((n: any, i: number) => { const e = h('div', { class: 'item', style: { ...pos(128 + i * 568, 870, 530), position: 'absolute' } }, h('div', { class: 'k', text: n.k }), h('div', { class: 't', text: n.t, style: { fontSize: '32px' } })); root.append(e); gsap.set(e, { autoAlpha: 0 }); return e; });
-  const ticks = c.next.map((_: any, i: number) => s('circle', { cx: 134 + i * 568, cy: 846, r: 8, fill: C.accentLight }));
+  const nx = c.next.map((n: any, i: number) => { const e = h('div', { class: 'item', style: { ...pos(128 + i * 568, 822, 530), position: 'absolute' } }, h('div', { class: 'k', text: n.k }), h('div', { class: 't', text: n.t.replace(/-/g, '\u2011'), style: { fontSize: '32px' } })); root.append(e); gsap.set(e, { autoAlpha: 0 }); return e; });
+  const ticks = c.next.map((_: any, i: number) => s('circle', { cx: 134 + i * 568, cy: 800, r: 8, fill: C.accentLight }));
   fr.svg.append(...ticks); gsap.set(ticks, { autoAlpha: 0 });
   st.step(t => opening(tl, fr, t));
   st.step(t => spring(tl, cards, t, 0.16, 0.8) + 0.6);

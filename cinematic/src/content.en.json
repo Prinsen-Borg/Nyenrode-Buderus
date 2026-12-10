@@ -7,7 +7,7 @@
   "group": "Group 3 · Advanced IT no. 15 · Nyenrode",
   "fiction": "Fictional case for teaching purposes",
   "start": "Press any key",
-  "labels": { "case": "case", "group": "group", "assumption": "assumption" },
+  "labels": { "case": "case", "group": "assumption", "assumption": "assumption" },
   "src": "D slide 0 (title); CASE §People"
  },
  "film": {
@@ -15,15 +15,15 @@
   "shots": [
    { "id": "signal", "start": 0, "dur": 5, "text": "It began with one signal.", "caption": "Pilot plant · sensor data · online", "label": "case", "src": "CASE §Situation (pilot); D slide 1" },
    { "id": "title", "start": 5, "dur": 6, "text": "One digital foundation, local control", "caption": "CIO Point of View · Executive Board, 16 December 2026", "src": "D slide 0" },
-   { "id": "tension", "start": 11, "dur": 6, "text": "Standardise for the group. Respect every plant.", "caption": "{{i:structure.plants}} plants · {{i:structure.lines}} lines", "label": "group", "src": "CASE §The question (core tension); CF §1 plants/lines" },
-   { "id": "stake", "start": 17, "dur": 6, "text": "The pilot proved what sensor data can do.", "caption": "Predictive maintenance · availability · quality", "steps": ["Alert", "Planner confirms", "Work order"], "label": "case", "src": "CASE §Situation; D slide 1 Situation; CF §4 Maximo sequence" },
-   { "id": "complication", "start": 23, "dur": 5, "text": "But it does not scale by itself.", "caption": "Flat networks · supplier tunnels · {{i:structure.legacy_lines}} lines on Windows XP", "label": "group", "src": "D slide 1 Complication" },
+   { "id": "tension", "start": 11, "dur": 6, "text": "Standardise for the group. Respect every plant.", "caption": "{{i:structure.plants}} plants · {{i:structure.lines}} lines", "label": "assumption", "src": "CASE §The question (core tension); CF §1 plants/lines" },
+   { "id": "stake", "start": 17, "dur": 6, "text": "The pilot showed what sensor data can do.", "caption": "Predictive maintenance · availability · quality", "steps": ["Alert", "Planner confirms", "Work order"], "label": "case", "src": "CASE §Situation; D slide 1 Situation; CF §4 Maximo sequence" },
+   { "id": "complication", "start": 23, "dur": 5, "text": "But it does not scale by itself.", "caption": "Flat networks · supplier tunnels · {{i:structure.legacy_lines}} lines on Windows XP", "label": "assumption", "src": "D slide 1 Complication" },
    { "id": "answer", "start": 28, "dur": 8, "text": "Shared foundation. Local control.", "parts": ["Group data and AI platform", "OT-DMZ in every plant", "Machine control stays local"], "src": "D slide 7; sync/besluiten.json decision 1" },
    { "id": "tranches", "start": 36, "dur": 9, "text": "{{m:invest_total}}. Three tranches. Each behind a gate.", "bars": ["Today", "Gate 1 · Dec 2027", "Gate 2 · Dec 2028"], "src": "D slide 3, slide 10 decision 3; model V7 invest_year" },
    { "id": "payback", "start": 45, "dur": 11, "text": "Payback in {{y:payback}}.", "caption": "Cumulative net cash flow, €m, incl. running costs", "deepest": "Deepest point {{m:peak_exposure}}", "end": "{{m:cum.4}} by 2031", "events": ["Batch 1 live", "Next batches", "Legacy batch"], "label": "assumption", "src": "D slide 3; model V7 base.cum, payback" },
-   { "id": "value", "start": 56, "dur": 6, "text": "Only if Sales sells the extra volume.", "kpis": [ { "v": "{{m:full_runrate}}", "l": "benefits per year from 2030" }, { "v": "{{m:npv5}}", "l": "NPV 2027–2031 at 8%" } ], "label": "assumption", "src": "D slide 3 title and KPIs" },
-   { "id": "baseline", "start": 62, "dur": 6, "text": "2027: a security baseline in all ten plants.", "caption": "Cyber risk: high / high today · low / medium by end 2029", "src": "D slide 6, slide 9" },
-   { "id": "governance", "start": 68, "dur": 5, "text": "Value, risk, readiness. The plant keeps a veto.", "parts": ["Value", "Risk", "Readiness", "Gate", "Plant manager: go/no-go"], "src": "D slide 5" },
+   { "id": "value", "start": 56, "dur": 5, "text": "Only if Sales sells the extra volume.", "callout": "Base case: {{p:sellable}} of the extra output sold · NPV {{m:npv5}} at 8%", "label": "assumption", "src": "D slide 3 title and KPIs" },
+   { "id": "baseline", "start": 61, "dur": 6, "text": "2027: a security baseline in all ten plants.", "caption": "Cyber risk: high / high today · low / medium by end 2029", "src": "D slide 6, slide 9" },
+   { "id": "governance", "start": 67, "dur": 6, "text": "Value, risk, readiness. The plant keeps a veto.", "parts": ["Value", "Risk", "Readiness", "Gate", "Plant manager: go/no-go"], "src": "D slide 5" },
    { "id": "people", "start": 73, "dur": 5, "text": "What touches the machines, we build ourselves.", "caption": "A central team plus a champion in every plant", "src": "D slide 8" },
    { "id": "ask", "start": 78, "dur": 12, "text": "Five decisions today.", "caption": "{{m:invest_year.0}} released today", "src": "sync/besluiten.json (title_en); D slide 2" }
   ]
@@ -34,15 +34,17 @@
    { "n": 1, "section": "01 · Situation", "headline": "The pilot shows what sensor data can do; to scale it safely across ten plants, Buderus first needs one secure foundation",
      "items": [
       { "k": "Situation", "t": "A pilot at one plant monitors installations and products online", "label": "case" },
-      { "k": "Complication", "t": "OT is business-critical; plant networks are flat; 18 lines run on Windows XP", "label": "group" },
+      { "k": "Complication", "t": "OT is business-critical; plant networks are flat; 18 lines run on Windows XP", "label": "assumption" },
       { "k": "Recommendation", "t": "One group foundation; plants apply it within their own limits" } ],
      "notes": "The CEO asked how Buderus should govern IT and OT so that data, AI and IoT become a structural part of production and maintenance. The pilot showed potential for predictive maintenance, higher availability and better quality, but the case gives no figures. It does not scale by itself: OT is business-critical, networks are flat, suppliers use their own tunnels. Our answer: standardise the foundation at group level, plants apply it within their own OT, safety and continuity limits, and we scale only after proof.",
      "src": "D slide 1" },
    { "n": 2, "section": "02 · Management summary", "headline": "We ask five decisions that release {{m:invest_total}} in three tranches: a security baseline in all ten plants first, then scale per batch after proof",
-     "kpis": [ { "v": "{{m:invest_total}}", "l": "investment in 3 tranches" }, { "v": "{{m:full_runrate}}", "l": "benefits per year from 2030", "label": "assumption" }, { "v": "{{y:payback}}", "l": "payback" }, { "v": "{{i:structure.lines}} lines", "l": "in {{i:structure.plants}} plants by end 2029" } ],
+     "kpis": [ { "v": "{{m:invest_total}}", "l": "investment in 3 tranches", "label": "assumption" }, { "v": "{{m:full_runrate}}", "l": "benefits a year from 2030", "label": "assumption" }, { "v": "{{y:payback}}", "l": "payback at {{p:sellable}} sold", "label": "assumption" }, { "v": "{{i:structure.lines}} lines", "l": "in {{i:structure.plants}} plants by 2029", "label": "assumption" } ],
      "notes": "Four numbers: {{m:invest_total}} in three tranches, {{m:invest_year.0}} of it today; {{m:full_runrate}} benefits a year from 2030, all assumptions; payback {{y:payback}}, NPV {{m:npv5}} at 8%; 120 lines in 10 plants connected by end 2029. Why: the bottleneck is not the AI model but the boundary between IT and OT. What: central what can be shared, local what must keep running. How: a security baseline in 2027, then two batches behind gates.",
      "src": "D slide 2" },
    { "n": 3, "section": "03 · Business case & opportunities", "headline": "{{m:invest_total}} pays back in {{y:payback}}, but only if Sales actually sells the extra volume",
+     "chart_caption": "Cumulative net cash flow, €m, after running costs ({{m:run_year.3}} a year from 2030) · bars: tranches",
+     "npv_note": "NPV {{m:npv5}} at {{p:sellable}} sold",
      "notes": "Cash flow includes running costs: {{m:run_year.0}} in 2027, {{m:run_year.3}} a year from 2030. The deepest point is {{m:peak_exposure}} in 2028; the line turns positive in 2029. How the {{m:full_runrate}} is built: OEE from {{p:oee.base}} to {{p:oee.target}} adds {{p1:oee.capacity}} capacity; {{p:sellable}} of it sold at {{p:margin}} margin is {{m:levers_full.output}}, plus maintenance, scrap and energy. The sellable share decides everything: at 25% payback is {{y:sensitivity.1.payback}}, at 0% more than 8.",
      "src": "D slide 3" },
    { "n": 4, "section": "03 · Business case & opportunities", "headline": "Predictive maintenance ({{m:usecases.0.value}}) and live OEE ({{m:usecases.1.value}}) carry the case and go live first, in Q3 2027",
@@ -93,9 +95,9 @@
               { "k": "Gate 2 · December 2028 · tranche 3 {{m:invest_year.2}}", "items": [ "Realised 2028 benefits ≥ 80% of plan", "OEM tunnels closed in all plants", "Go/no-go per legacy line" ] } ],
     "src": "D appendix A3" },
   { "id": "sensitivity", "title": "The sellable share of the extra output decides whether the case pays", "src": "D slide 3 sensitivity, appendix A2; model V7 sensitivity" },
-  { "id": "downside", "title": "In the downside the line stays below zero for {{y:downside.payback}}; a stop at gate 1 exposes {{m:stop_gate1.exposure}}", "ghost": "{{s:downside.name}}", "base": "Base case", "stop": "The security baseline ({{m:stop_gate1.security_baseline}}) stays", "label": "assumption", "src": "model V7 downside, stop_gate1; P appendix G" },
+  { "id": "downside", "title": "In the downside the line stays below zero for {{y:downside.payback}}; a stop at gate 1 exposes {{m:stop_gate1.exposure}}", "ghost": "{{s:downside.name}}", "base": "Base case", "stop": "= tranche 1 {{m:stop_gate1.spent_tranche1}} + running costs {{m:run_year.0}} − benefits {{m:benefits.0}} in 2027. Batch 1 keeps running; the security baseline ({{m:stop_gate1.security_baseline}}) stays.", "label": "assumption", "src": "model V7 downside, stop_gate1; P appendix G" },
   { "id": "risklimits", "title": "AI advises in every use case; only rejecting products and switching energy may become automatic after proof",
-    "items": [ { "k": "Category A", "t": "AI advises, a person acts" }, { "k": "Category B", "t": "After proof, a fixed PLC function acts" }, { "k": "Never", "t": "On safety systems, or for maintenance" } ],
+    "items": [ { "k": "Category A", "t": "AI advises, a person acts" }, { "k": "Category B", "t": "After proof, a fixed PLC function acts" }, { "k": "Never automatic", "t": "Safety systems; maintenance actions" } ],
     "src": "D appendix A5; sync/besluiten.json decision 4" },
   { "id": "roadmap", "title": "Ten plants go live in three batches; the second and third only after a gate", "src": "D slide 9 rollout plan; CF §2" }
  ]

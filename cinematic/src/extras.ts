@@ -41,17 +41,17 @@ export function lobby(root: HTMLElement): Built {
 // ---------------- End card: the five decisions, word for word ----------------
 export function endcard(root: HTMLElement): Built {
   const st = new Steps(), tl = st.tl;
-  const hd = h('div', { class: 'headline', style: { top: '84px' }, text: K.endcard.headline });
+  const hd = h('div', { class: 'headline', style: { top: '64px' }, text: K.endcard.headline });
   root.append(hd);
-  const rows: HTMLElement[] = [];
-  let y = 214;
-  const tops = [206, 352, 532, 752, 972];
-  DEC.forEach((d, i) => {
-    const r = h('div', { style: { ...pos(128, tops[i], 1664), position: 'absolute', display: 'grid', gridTemplateColumns: '64px 300px 1fr', columnGap: '24px', borderTop: `1px solid ${C.layer3}`, paddingTop: '14px' } },
+  // the five decisions word for word; rows flow in one column so the text always fits above the bottom margin
+  const wrap = h('div', { style: { ...pos(128, 180, 1664), position: 'absolute' } });
+  root.append(wrap);
+  const rows: HTMLElement[] = DEC.map((d, i) => {
+    const r = h('div', { style: { display: 'grid', gridTemplateColumns: '48px 250px 1fr', columnGap: '20px', borderTop: `1px solid ${C.layer3}`, padding: '14px 0 20px' } },
       h('div', { class: 'mono', text: String(i + 1), style: { fontSize: '30px', color: C.accentLight, paddingTop: '4px' } }),
       h('div', { text: d.title, style: { fontSize: '38px', color: C.text1, fontWeight: '400' } }),
-      h('div', { text: d.text, style: { fontSize: '30px', lineHeight: '1.3', color: C.text2 } }));
-    root.append(r); gsap.set(r, { autoAlpha: 0 }); rows.push(r); y += 0;
+      h('div', { text: d.text, style: { fontSize: '30px', lineHeight: '1.3', color: C.text1 } }));
+    wrap.append(r); gsap.set(r, { autoAlpha: 0 }); return r;
   });
   st.step(t => { const e = reveal(tl, hd, t); tl.fromTo(rows, { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.8, ease: 'back.out(1.4)', stagger: 0.16 }, t + 0.5); return Math.max(e, t + 0.5 + 0.8 + 0.64); });
   return st.done('Hold this during Q&A. G opens the backup scenes.');
@@ -96,7 +96,7 @@ export function bSens(root: HTMLElement): Built {
     fr.svg.append(bar, lab, val, npv); gsap.set([lab, val, npv], { autoAlpha: 0 });
     return { bar, lab, val, npv };
   });
-  const note = h('div', { class: 'caption', style: { ...pos(128, 980), fontSize: '22px', color: C.text3 } }); note.append(withLabel('Business case V7 sensitivities; all inputs are assumptions', 'assumption')); root.append(note); gsap.set([note, axis, axL, hdr], { autoAlpha: 0 });
+  const note = h('div', { class: 'caption', style: { ...pos(128, 980), fontSize: '22px', color: C.text3 } }); note.append(withLabel('Business case sensitivities; all inputs are assumptions', 'assumption')); root.append(note); gsap.set([note, axis, axL, hdr], { autoAlpha: 0 });
   st.step(t => { const e = opening(tl, fr, t); fade(tl, [axis, axL, hdr, note], t + 0.5, 0.4, 0.05, 0); return e; });
   st.step(t => { els.forEach((e, i) => { tl.fromTo(e.bar, { scaleX: 0, transformOrigin: '0% 50%' }, { scaleX: 1, duration: 0.8, ease: 'std' }, t + i * 0.1); fade(tl, [e.lab, e.val, e.npv], t + i * 0.1 + 0.2, 0.35, 0, 0); }); return t + els.length * 0.1 + 1; });
   const s25 = (D.sensitivity as any[]).find(r => r.key === 'verkoopbaar_25');
@@ -106,17 +106,25 @@ export function bSens(root: HTMLElement): Built {
 export function bDown(root: HTMLElement): Built {
   const c = B('downside'), st = new Steps(), tl = st.tl, fr = frame(root, 'Backup · downside scenario', c.title, right(3));
   const g = s('g', {}); fr.svg.append(g);
-  const ch = cashChart(g, { x: 200, y: 470, w: 1180, h: 440, cum: D.base8.cum, ymin: -80, ymax: 250, years: 8, ghost: D.downside.cum });
+  const ch = cashChart(g, { x: 200, y: 450, w: 1100, h: 470, cum: D.base8.cum, ymin: -110, ymax: 250, years: 8, ghost: D.downside.cum });
   gsap.set([ch.head, ch.halo], { autoAlpha: 0 });
-  // the ghost draws behind the base case
-  const lg = h('div', { class: 'caption', style: { ...pos(1440, 480), whiteSpace: 'normal', width: '352px', lineHeight: '1.35' } });
+  // value axis in €m, and the deepest point of the downside
+  const ticks = [-50, 50, 100, 150, 200].map(v => s('text', { x: 186, y: ch.y(v) + 9, class: 'chart-label', 'text-anchor': 'end', text: (v < 0 ? '−' : '') + Math.abs(v) }));
+  const grid = [-50, 50, 100, 150, 200].map(v => s('line', { x1: 200, x2: 1300, y1: ch.y(v), y2: ch.y(v), stroke: C.layer2, 'stroke-width': 1 }));
+  const unit = s('text', { x: 186, y: 430, class: 'chart-label', 'text-anchor': 'end', text: '€m' });
+  g.insertBefore(s('g', {}, ...grid), g.firstChild);
+  fr.svg.append(...ticks, unit);
+  const lowI = D.downside.cum.indexOf(Math.min(...D.downside.cum));
+  const low = s('text', { x: ch.x(lowI + 1) + 22, y: ch.y(D.downside.cum[lowI]) + 40, class: 'chart-label', style: `fill:${C.text1}`, text: 'Downside low ' + fm(D.downside.cum[lowI]) + ' (' + (D.years[0] + lowI) + ')' });
+  g.append(low); gsap.set([low, ...ticks, unit], { autoAlpha: 0 });
+  const lg = h('div', { class: 'caption', style: { ...pos(240, 452), whiteSpace: 'normal', width: '620px', lineHeight: '1.35' } });
   lg.append(h('div', { text: '— ' + c.base, style: { color: C.pos } }), h('div', { text: '- - ' + T(c.ghost), style: { color: C.text2, marginTop: '10px' } }));
-  const k1 = h('div', { class: 'tile', style: pos(1440, 700, 352) }, h('div', { class: 'v', style: { fontSize: '48px' } }), h('div', { class: 'l' }, withLabel('Exposure if we stop at gate 1', c.label)));
-  const k2 = h('div', { class: 'caption', style: { ...pos(1440, 920), whiteSpace: 'normal', width: '352px', color: C.text1 } }); k2.textContent = T(c.stop);
-  root.append(lg, k1, k2); gsap.set([lg, k1, k2, ch.ghost!], { autoAlpha: 0 });
+  const k2 = h('div', { style: { fontFamily: 'Plex Mono', fontSize: '24px', lineHeight: '1.3', color: C.text1, marginTop: '16px' } }); k2.textContent = T(c.stop);
+  const k1 = h('div', { class: 'tile', style: pos(1360, 452, 432) }, h('div', { class: 'v', style: { fontSize: '48px' } }), h('div', { class: 'l' }, withLabel('If we stop at gate\u00a01', c.label)), k2);
+  root.append(lg, k1); gsap.set([lg, k1, k2, ch.ghost!], { autoAlpha: 0 });
   st.step(t => opening(tl, fr, t));
-  st.step(t => { fade(tl, lg, t, 0.4, 0, 0); return ch.reveal(tl, t, 2.6, 0, 1, 'none'); });
-  st.step(t => { tl.fromTo(ch.ghost!, { autoAlpha: 1, drawSVG: '0%' }, { drawSVG: '100%', duration: 2.4, ease: 'none' }, t); return t + 2.5; });
+  st.step(t => { fade(tl, [lg, ...ticks, unit], t, 0.4, 0, 0); return ch.reveal(tl, t, 2.6, 0, 1, 'none'); });
+  st.step(t => { tl.fromTo(ch.ghost!, { autoAlpha: 0 }, { autoAlpha: 1, duration: 1.0, ease: 'std' }, t); fade(tl, low, t + 0.8, 0.4, 0, 6); return t + 1.4; });
   st.step(t => { fade(tl, k1, t); countUp(tl, k1.querySelector('.v')!, D.stop_gate1.exposure, v => fm(v), t + 0.1, 1.2); return fade(tl, k2, t + 0.5) + 0.8; });
   return st.done('Downside: 25% sellable, rollout one year later, costs +15%: payback 6.4 years, NPV over five years −€33.8m. If the Board stops at gate 1, the exposure is €23.2m, and the security baseline in all ten plants stays.'.replace('6.4', D.downside.payback.toFixed(1)).replace('−€33.8m', fm(D.downside.npv5)).replace('€23.2m', fm(D.stop_gate1.exposure)));
 }

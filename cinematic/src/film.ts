@@ -119,9 +119,9 @@ export function buildFilm(root: HTMLElement): Built {
   svg.insertBefore(mesh, plants.g);
   fade(tl, plants.tiles, 23.0, 0.4, 0.05);
   draw(tl, Array.from(mesh.children), 23.6, 1.1, 'prod', 0.012);
-  reveal(tl, t5, 23.4);
-  fade(tl, c5, 24.4);
-  unreveal(tl, t5, 27.4); out(tl, [c5, mesh], 27.4, 0.5);
+  reveal(tl, t5, 23.1);
+  fade(tl, c5, 23.8);
+  unreveal(tl, t5, 27.9); out(tl, [c5, mesh], 27.9, 0.4);
 
   // ---------- 6 answer (28–36): shared foundation, local control ----------
   const s6 = shot('answer');
@@ -144,7 +144,7 @@ export function buildFilm(root: HTMLElement): Built {
   fade(tl, lab[1], 30.0);
   fade(tl, lab[0], 29.4);
   draw(tl, wires, 30.6, 1.2, 'std', 0.04);
-  reveal(tl, t6, 28.6);
+  reveal(tl, t6, 28.3);
   unreveal(tl, t6, 35.3); out(tl, [plat, ...dmz, ...wires, ...lab, ...target.tiles], 35.3, 0.5);
 
   // ---------- 7 tranches (36–45) and 8 payback (45–56): the line again ----------
@@ -216,10 +216,7 @@ export function buildFilm(root: HTMLElement): Built {
   tl.fromTo(pline, { autoAlpha: 1, drawSVG: '0%' }, { drawSVG: '100%', duration: 0.6, ease: 'enter' }, tCross + 0.1);
   fade(tl, plabel, tCross + 0.3, 0.4, 0, 6);
   const t8 = txt(s8.text, 128, 112);
-  const numTxt = D.payback.toFixed(1);
-  t8.innerHTML = t8.textContent!.replace(numTxt, `<span class="cu">${numTxt}</span>`);
   reveal(tl, t8, tCross + 0.1);
-  countUp(tl, t8.querySelector('.cu')!, D.payback, v => v.toFixed(1), tCross + 0.2, 1.4);
   sweep(tl, t8, tCross + 1.6, 1.4);
   const c8 = cap(s8.caption, 128, 1000, s8.label);
   fade(tl, c8, 45.6);
@@ -228,21 +225,16 @@ export function buildFilm(root: HTMLElement): Built {
   fade(tl, endL, R0 + RD - 0.1, 0.5, 0, 8);
   unreveal(tl, t8, 55.4);
 
-  // ---------- 9 value (56–62): KPI tiles beside the curve ----------
+  // ---------- 9 value (56–61): the condition behind the curve ----------
   const s9 = shot('value');
-  tl.to(cg, { x: -40, scale: 0.68, transformOrigin: '0% 70%', duration: 1.0, ease: 'std' }, 55.6);
-  const tiles = (s9.kpis as any[]).map((k, i) => {
-    const e = h('div', { class: 'tile', style: pos(1240, 400 + i * 250, 552) }, h('div', { class: 'v' }), h('div', { class: 'l' }, withLabel(k.l, s9.label)));
-    root.append(e); gsap.set(e, { autoAlpha: 0 }); return e;
-  });
   const t9 = txt(s9.text, 128, 112);
-  reveal(tl, t9, 56.4);
-  spring(tl, tiles, 56.8, 0.3);
-  countUp(tl, tiles[0].querySelector('.v')!, D.full_runrate, v => fm(v), 56.9, 1.4);
-  countUp(tl, tiles[1].querySelector('.v')!, D.npv5, v => fm(v), 57.2, 1.4);
-  unreveal(tl, t9, 61.4); out(tl, [...tiles, cg, c8], 61.4, 0.5);
+  const c9 = h('div', { class: 'caption', style: { ...pos(128, 262), fontSize: '34px', color: C.text1 } });
+  c9.append(withLabel(s9.callout, s9.label)); root.append(c9); gsap.set(c9, { autoAlpha: 0 });
+  reveal(tl, t9, 56.2);
+  fade(tl, c9, 57.0);
+  unreveal(tl, t9, 60.4); out(tl, [c9, cg, c8], 60.4, 0.5);
 
-  // ---------- 10 baseline (62–68): an OT-DMZ in every plant ----------
+  // ---------- 10 baseline (61–67): an OT-DMZ in every plant ----------
   const s10 = shot('baseline');
   const t10 = txt(s10.text, 128, 112);
   const c10 = cap(s10.caption, 128, 968);
@@ -250,13 +242,13 @@ export function buildFilm(root: HTMLElement): Built {
   gsap.set(row.tiles, { autoAlpha: 0 });
   const shields = row.cx.map(cx => s('rect', { x: cx - 76, y: 560 - 20, width: 152, height: 152, fill: 'none', stroke: C.accentLight, 'stroke-width': 2.5 }));
   svg.append(...shields);
-  fade(tl, row.tiles, 62.2, 0.4, 0.04, 0);
-  reveal(tl, t10, 62.4);
-  draw(tl, shields, 63.4, 0.7, 'std', 0.18);
-  fade(tl, c10, 64.6);
-  unreveal(tl, t10, 67.4); out(tl, [c10, ...shields], 67.4);
+  fade(tl, row.tiles, 61.2, 0.4, 0.04, 0);
+  reveal(tl, t10, 61.4);
+  draw(tl, shields, 62.4, 0.7, 'std', 0.18);
+  fade(tl, c10, 63.6);
+  unreveal(tl, t10, 66.4); out(tl, [c10, ...shields], 66.4);
 
-  // ---------- 11 governance (68–73) ----------
+  // ---------- 11 governance (67–73) ----------
   const s11 = shot('governance');
   const t11 = txt(s11.text, 128, 112);
   const parts = s11.parts as string[];
@@ -271,14 +263,14 @@ export function buildFilm(root: HTMLElement): Built {
   gsap.set([gate.g, gateL], { autoAlpha: 0 });
   const veto = h('div', { class: 'tile', style: pos(1240, 720, 552) }, h('div', { class: 'l', style: { marginTop: '0', color: C.text1, fontSize: '34px' } }, parts[4]));
   root.append(veto); gsap.set(veto, { autoAlpha: 0 });
-  tl.to(row.tiles, { autoAlpha: 0, duration: 0.4 }, 67.6);
-  reveal(tl, t11, 68.4);
-  fade(tl, ins, 68.6, 0.4, 0.15);
-  draw(tl, flows, 69.0, 0.9, 'std', 0.1);
-  fade(tl, [gate.g, gateL], 69.6, 0.3, 0, 0);
-  gate.open(tl, 70.3);
-  draw(tl, fwd, 70.4, 0.6, 'std');
-  fade(tl, veto, 70.9);
+  tl.to(row.tiles, { autoAlpha: 0, duration: 0.4 }, 66.6);
+  reveal(tl, t11, 67.3);
+  fade(tl, ins, 67.6, 0.4, 0.15);
+  draw(tl, flows, 68.1, 0.9, 'std', 0.1);
+  fade(tl, [gate.g, gateL], 68.8, 0.3, 0, 0);
+  gate.open(tl, 69.4);
+  draw(tl, fwd, 69.5, 0.6, 'std');
+  fade(tl, veto, 70.0);
   unreveal(tl, t11, 72.4); out(tl, [...ins, ...flows, gate.g, gateL, fwd, veto], 72.4);
 
   // ---------- 12 people (73–78) ----------

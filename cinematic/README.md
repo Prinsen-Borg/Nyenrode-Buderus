@@ -16,7 +16,8 @@ Everything runs offline from one HTML file. No network, no fonts from a CDN.
 
 | What | Path |
 |---|---|
-| Offline single file (use this on the day) | `dist-single/index.html` (build it, see below) |
+| Online, to view and share | Claude artifact: https://claude.ai/artifact/63pY6huQFPh9gSyHat9SMF (private until the owner shares it with **Share**) |
+| Offline single file (use this on the day) | `buderus-cinematic.html`: download it and open it in Chrome or Edge; it is the same file as `dist-single/index.html` |
 | Normal build | `dist/` |
 | PDF fallback (slides 1–10 and the end card, final builds) | `fallback/keynote.pdf` |
 | Video fallback (the film, 1080p, 25 fps, H.264) | `fallback/film-1080p.mp4` |
@@ -89,3 +90,20 @@ Vite 5, TypeScript, GSAP 3.15 (SplitText, DrawSVG, CustomEase; all free under th
 | Board deck (headlines and notes) | round 4, English (`exports/buderus-board-deck.*`) |
 | Point of View paper | round 4, English |
 | Case | `CASE.md` |
+
+## Decisions taken without asking
+
+| Decision | Why |
+|---|---|
+| English on screen, English number format (€55.3m), content in `content.en.json` | LANGUAGE = English |
+| Keynote paced for 12 minutes | KEYNOTE_MINUTES was left open; 15-minute slot minus the 90 s film and buffer |
+| REVIEW_STOP treated as "no" | Left unfilled; reviews ran and their must-fixes were applied |
+| Speaker notes written in English from the round-4 deck | The round-4 deck has no notes |
+| End card text at 30 px instead of 32 px | The five decisions word for word must fit on one screen |
+| Source lines on backups at 22 px | They are references, not content |
+| "group" input tagged as "assumption" | AGENTS.md allows case / public source / assumption; reviewers found "group" ambiguous |
+| Carbon data-viz order from memory, hex values from `@carbon/colors` | The package exports colours, not the palette order |
+| Payback number static in the film headline | A count-up showed wrong values mid-count |
+| Branch `cinematic/2026-12-10` | The branch pattern in the prompt |
+
+Reviews and what was changed: `review/review.md`.
