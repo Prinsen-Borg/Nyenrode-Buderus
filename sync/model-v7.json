@@ -660,7 +660,7 @@
   [
    "OEE 65% → 70% (groepsdefinitie)",
    "aanname",
-   "Benchmark 60–67% typisch, leveranciersdata (bron V8); +5 punten eigen schatting en ambitieus: 70% ligt boven de typische benchmark; gekozen omdat de vraag door de energietransitie stijgt (casus); voorzichtige raming +3 punten als gevoeligheid"
+   "Gemiddelde OEE ≈ 67% in discrete productie, wereldklasse 85%, leveranciersdata (bron V8); +5 punten eigen schatting en ambitieus: 70% ligt boven het gemiddelde; gekozen omdat de vraag door de energietransitie stijgt (casus); voorzichtige raming +3 punten als gevoeligheid"
   ],
   [
    "Verkoopbaar deel 60%",
@@ -685,12 +685,12 @@
   [
    "Energie −8% op € 30 mln",
    "aanname",
-   "IEA (2025): ≈ 8% energiebesparing door AI in de lichte industrie in 2035 (bron V7); basisbedrag eigen schatting"
+   "IEA (2025): tot ≈ 8% energiebesparing door AI in de lichte industrie in 2035, in het scenario van brede adoptie (bron V7); basisbedrag eigen schatting"
   ],
   [
    "Discontovoet 8%",
    "aanname",
-   "WACC-studie KPMG (bron V10)"
+   "Gemiddelde WACC 7,9%, KPMG Cost of capital study 2026, DACH-steekproef (bron V10)"
   ],
   [
    "Go-live-effecten 25% / 37,5% / 37,5%",

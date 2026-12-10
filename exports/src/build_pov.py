@@ -5,7 +5,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import (MODEL, FONTFACE, TOKENS, DIAGRAM_CSS, EXPORTS, m, arch_diagram, roadmap_diagram,  # noqa: E402
-                    gate_diagram, cashflow_chart, besluiten_html, render_pdf, ai_table, AI_RULE, exposure_table)
+                    gate_diagram, cashflow_chart, besluiten_html, render_pdf, ai_table, AI_RULE, exposure_table, RISKS)
 
 D = MODEL
 B = D["base"]
@@ -31,13 +31,21 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 tr.tot td{font-weight:600;border-top:1px solid var(--border-strong)}
 figure{margin:3mm 0 4mm;break-inside:avoid}
 figcaption{font-size:8.3pt;color:var(--text-secondary);margin-top:1.5mm}
-.fig-arch{font-size:9.6pt} .fig-rm{font-size:7.3pt} .fig-gate{font-size:9.4pt}
+.fig-arch{font-size:9.6pt} .fig-rm{font-size:7pt} .fig-gate{font-size:9.4pt}
 ol.dec{margin:1mm 0 3mm;padding:0;list-style:none;counter-reset:d}
 ol.dec li{counter-increment:d;display:grid;grid-template-columns:7mm 1fr;padding:1.4mm 0;border-bottom:1px solid var(--border);font-size:9.6pt}
 ol.dec li::before{content:counter(d);color:var(--interactive);font-weight:600}
 .cite{color:var(--text-secondary)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
 .brk{break-before:page}
+.cover{height:257mm;display:flex;flex-direction:column;break-after:page;position:relative}
+.cover .band{background:var(--blue-80);color:#fff;margin:0 -19mm;padding:30mm 19mm 14mm}
+.cover .band .k{font-size:9pt;letter-spacing:.1em;text-transform:uppercase;color:var(--blue-20)}
+.cover .band h1{font-size:30pt;font-weight:300;line-height:1.1;margin:5mm 0 4mm;color:#fff}
+.cover .band p{font-size:13pt;line-height:1.4;margin:0;color:#fff;max-width:150mm}
+.cover .grid{display:grid;grid-template-columns:38mm 1fr;gap:2.5mm 6mm;margin-top:14mm;font-size:10.5pt}
+.cover .grid div:nth-child(odd){color:var(--text-secondary);font-size:9pt;text-transform:uppercase;letter-spacing:.06em;padding-top:.6mm}
+.cover .foot{margin-top:auto;font-size:8.5pt;color:var(--text-secondary);border-top:1px solid var(--border);padding-top:2mm}
 .appx h2{font-size:12pt}
 .appx table{font-size:8.2pt}
 .label{font-size:7.8pt;color:var(--text-secondary);white-space:nowrap}
@@ -79,6 +87,22 @@ def jaar(x):
     return "geen terugverdientijd binnen 8 jaar" if x is None else f"{m(x)} jaar"
 
 
+# ----------------------------------------------------------------------------- COVER (round 3, outside the page count)
+cover = f"""
+<section class="cover">
+<div class="band"><div class="k">Point of View · Casus 3 · Digitale transformatie bij Buderus</div>
+<h1>Eén digitaal fundament, lokale regie</h1>
+<p>Hoe Buderus de IT/OT-governance inricht zodat data-analyse, AI en IoT structureel deel worden van productie en onderhoud, met grip op veiligheid, continuïteit en schaalbaarheid</p></div>
+<div class="grid">
+<div>Aan</div><div>Bert Smit (CEO) en de Raad van Bestuur, met Hubert Zwiers (CFO); ter info: Raad van Commissarissen</div>
+<div>Van</div><div>Louw Fokker, CIO</div>
+<div>Opgesteld door</div><div>Groep 3 · Advanced IT Program no. 15 · Nyenrode Business University</div>
+<div>Ter besluitvorming</div><div>Directieoverleg van 16 december 2026: vijf besluiten en € {m(D['invest_total'])} mln in drie tranches</div>
+<div>Business case</div><div>Versie 7 · terugverdientijd {jaar(B['payback'])} · netto contante waarde 2027–2031 € {m(B['npv5'])} mln bij 8%</div>
+</div>
+<div class="foot">Fictieve casus voor onderwijsdoeleinden. Buderus, de personen en alle bedrijfsgegevens zijn fictief; openbare cijfers dienen alleen als plausibiliteitstoets en staan met bron in bijlage I.</div>
+</section>"""
+
 # ----------------------------------------------------------------------------- BODY
 body = f"""
 <div class="eyebrow">Point of View · CIO · ter besluitvorming in het directieoverleg van 16 december 2026</div>
@@ -99,7 +123,7 @@ body = f"""
 <h2><span class="no">2</span>Business case: € {m(D['invest_total'])} mln, eerst een jaar securitybasis, terugverdiend in {jaar(B['payback'])}</h2>
 <p>De business case (versie 7) rekent met waarde, niet met omzet. Vier toepassingen op één platform leveren bij volledige uitrol € {m(D['full_runrate'])} mln per jaar op {A}: voorspellend onderhoud € {m(U['Voorspellend onderhoud'])} mln, live OEE € {m(U['Live OEE'])} mln, AI-kwaliteitscontrole € {m(U['AI-kwaliteitscontrole'])} mln en AI-energieoptimalisatie € {m(U['AI-energieoptimalisatie'])} mln. De grootste post is extra verkoopbare output: de OEE stijgt van {OEE_B}% naar {OEE_T}% {A}, goed voor {pct(CAP,1)} extra capaciteit, waarvan we 60% verkoopbaar achten {A} tegen 47% brutomarge {A}.</p>
 <p><b>Eén OEE-definitie.</b> OEE is beschikbaarheid × prestatie × kwaliteit over de geplande productietijd; geplande stilstand telt niet mee. De +{OEE_PT} punten komen uit beschikbaarheid (voorspellend onderhoud) en prestatie (live OEE). Minder afkeur telt alleen als bespaarde afkeurkosten, zodat niets dubbel wordt geteld. In 2027 meten we de nulwaarde met deze definitie in alle tien fabrieken; wijkt die af van 65%, dan schuift het doel mee, niet de verbetering.</p>
-<div class="flag"><b>De casus bevat geen pilotcijfers.</b> Alle baten zijn aannames. Het OEE-doel van {OEE_T}% is ambitieus: het ligt boven de typische 60–67% <span class="cite">(WorkTrek, 2025)</span>. We kiezen het omdat de vraag door de energietransitie stijgt {C}, zodat extra capaciteit te verkopen is; om dezelfde reden achten we 60% van de extra output verkoopbaar. Met een voorzichtige raming (OEE +3 punten, 50% verkoopbaar) is de terugverdientijd {jaar(VZ['payback'])} en de NCW over vijf jaar € {m(VZ['npv5'])} mln. De kostenhefbomen liggen al aan de bovenkant van openbare bandbreedtes <span class="cite">(Deloitte, 2024; International Energy Agency, 2025; Manufacturing Digital, 2024)</span>. Batch 1 levert de eerste gemeten waarden; poort 1 toetst ze.</div>
+<div class="flag"><b>De casus bevat geen pilotcijfers.</b> Alle baten zijn aannames. Het OEE-doel van {OEE_T}% is ambitieus: het ligt boven het gemiddelde van ≈ 67% in discrete productie <span class="cite">(WorkTrek, 2025)</span>. We kiezen het omdat de vraag door de energietransitie stijgt {C}, zodat extra capaciteit te verkopen is; om dezelfde reden achten we 60% van de extra output verkoopbaar. Met een voorzichtige raming (OEE +3 punten, 50% verkoopbaar) is de terugverdientijd {jaar(VZ['payback'])} en de NCW over vijf jaar € {m(VZ['npv5'])} mln. De kostenhefbomen liggen al aan de bovenkant van openbare bandbreedtes <span class="cite">(Deloitte, 2024; International Energy Agency, 2025; Manufacturing Digital, z.d.)</span>. Batch 1 levert de eerste gemeten waarden; poort 1 toetst ze.</div>
 <p><b>Waarom eerst een jaar securitybasis.</b> In 2027 bouwen we in alle tien fabrieken passieve OT-monitoring, isoleren we de XP-lijnen in een eigen cel, komt er een OT-DMZ in elke fabriek, veilige remote access, getest herstel en de NIS2-maatregelen. Dat kost € {m(ST['security_baseline'])} mln van tranche 1. Met dezelfde baten-aannames als versie 6 kostte deze herschikking een half jaar terugverdientijd (3,4 → {jaar(VZ['payback'])}). De CFO krijgt daarvoor terug dat na 2027 geen fabriek meer het hoogste cyberrisico draagt (§4), en dat Buderus voldoet aan plichten die volgens ons toch al gelden. Ter illustratie, een eigen schatting: tien productiedagen stilstand in één fabriek kosten ≈ € {m(D['incident_illustration']['two_weeks_one_plant'])} mln marge {A}.</p>
 <figure>{cashflow_chart()}<figcaption>Figuur 1. Netto kasstroom per jaar in € mln (vóór belasting) en de cumulatieve stand. Bron: business case V7, bijlage G.</figcaption></figure>
 <table><tr><th>€ mln</th><th class="n">2027</th><th class="n">2028</th><th class="n">2029</th><th class="n">2030</th><th class="n">2031</th></tr>
@@ -128,10 +152,10 @@ body = f"""
 <tr><td>Incident en herstel</td><td>Offline back-ups van PLC- en SCADA-configuraties, herstel getest per lijnklasse, vast incidentproces, tabletop met de Raad</td><td>2027, daarna jaarlijks</td><td>Managed Service Requests and Incidents (DSS02), Managed Continuity (DSS04)</td></tr>
 <tr><td>Productiecontinuïteit</td><td>Besturing en MES lokaal; edge buffert; go/no-go plantmanager</td><td>elke batch</td><td>Ensured Risk Optimization (EDM03), Managed Continuity (DSS04)</td></tr>
 <tr><td>Privacy</td><td>Privacytoets vóór uitwisseling met de cloud; dataminimalisatie, rolgebaseerde toegang</td><td>vóór livegang platform</td><td>Managed Data (APO14), Managed Compliance With External Requirements (MEA03)</td></tr></table>
-<p><b>Blootstelling per fabriek.</b> Het grootste risico is een aanval via de IT/OT-grens. De tabel laat zien hoe kans en impact per fabrieksgroep dalen. Na 2027 draagt geen fabriek nog hoog/hoog, mits de OT-DMZ's van de zeven volgende fabrieken eind 2027 live zijn en alle XP-cellen geïsoleerd zijn. De impact blijft hoog: segmentatie verlaagt de kans, niet de schade. Daarom horen incidentrespons en herstel bij de basis.</p>
+<p><b>Blootstelling per fabriek.</b> Het grootste risico is een aanval via de IT/OT-grens. De tabel laat zien hoe kans en impact per fabrieksgroep dalen. Na 2027 draagt geen fabriek nog hoog/hoog, mits de OT-DMZ's van de zeven volgende fabrieken eind 2027 live zijn en alle XP-cellen geïsoleerd zijn. Segmentatie verlaagt eerst vooral de kans. De impact daalt pas naar middel als de mitigerende maatregelen gerealiseerd zijn: zones per lijn (2028), getest herstel binnen de hersteltijd en de migratie van de XP-lijnen (2029). Daarom horen incidentrespons en herstel bij de basis.</p>
 {exposure_table('sm')}
 <p><b>Incidentrespons.</b> Detectie via OT-monitoring en de SOC; de fabriek isoleert de cel of fabriek en schakelt naar handbediening; de CISO leidt; herstel binnen de hersteltijd per lijnklasse, als voorstel 8 uur voor bottlenecklijnen, 24 uur voor standaardlijnen en 48 uur voor XP-lijnen {A}. In het derde kwartaal van 2027, vóór poort 1, oefenen plantmanagement, OT, de CISO en de Raad een ransomwarescenario.</p>
-<p><b>NIS2 is nu al een plicht.</b> In Nederland geldt de Cyberbeveiligingswet sinds 15 augustus 2026, zonder overgangstermijn <span class="cite">(Rijksoverheid, 2026)</span>. Wij gaan ervan uit dat Buderus eronder valt als "belangrijke entiteit" {A}: grote fabrikanten van elektrische apparatuur en machines vallen onder bijlage II <span class="cite">(Centre for Cybersecurity Belgium, z.d.; Eversheds Sutherland, z.d.)</span>. Daarom handelen we alsof de plicht vandaag geldt: in januari aanvaardt de Raad zijn bestuursplichten, registreert Buderus zich uit voorzorg en staat het meldproces (24 uur, 72 uur, een maand, aan het CSIRT) <span class="cite">(ENISA, z.d.)</span>. Een juridische toets in het eerste kwartaal bevestigt de categorie, belangrijk of essentieel. De maatregelen uit artikel 21 (incidentbehandeling, continuïteit, leveranciersketen, MFA) zitten in de securitybasis van 2027; de Raad keurt ze goed en volgt training (artikel 20). Zo is een groot deel van de € {m(ST['security_baseline'])} mln geen AI-kosten, maar naleving die toch nodig is.</p>
+<p><b>NIS2 is nu al een plicht.</b> In Nederland geldt de Cyberbeveiligingswet sinds 15 augustus 2026 <span class="cite">(Rijksoverheid, 2026)</span>. Wij gaan ervan uit dat Buderus eronder valt als "belangrijke entiteit" {A}: grote fabrikanten van elektrische apparatuur en machines vallen onder bijlage II <span class="cite">(Europese Unie, 2022, bijlage II en art. 3; Eversheds Sutherland, 2024)</span>. Daarom handelen we alsof de plicht vandaag geldt: in januari aanvaardt de Raad zijn bestuursplichten, registreert Buderus zich uit voorzorg en staat het meldproces (24 uur, 72 uur, een maand, aan het CSIRT) <span class="cite">(Europese Unie, 2022, art. 23; ENISA, z.d.)</span>. Een juridische toets in het eerste kwartaal bevestigt de categorie, belangrijk of essentieel. De maatregelen uit artikel 21 (incidentbehandeling, continuïteit, leveranciersketen, MFA) zitten in de securitybasis van 2027; de Raad keurt ze goed en volgt training (artikel 20). Zo is een groot deel van de € {m(ST['security_baseline'])} mln geen AI-kosten, maar naleving die toch nodig is.</p>
 <p>Drie restrisico's moet de Raad kennen. XP-systemen blijven onpatchbaar tot ze vervangen zijn; isoleren verkleint het risico, maar neemt het niet weg. Poort 1 rust op drie tot vijf maanden meetdata van batch 1. En 2027 vraagt veel van schaarse OT-engineers en leveranciers in tien fabrieken tegelijk; die capaciteit contracteren we in het eerste kwartaal.</p>
 
 <h2><span class="no">5</span>Architectuur: hybride en federatief, met de runway steeds één batch vooruit</h2>
@@ -158,9 +182,9 @@ body = f"""
 <p>Het leerpad volgt de roadmap. In 2027 meten we de vaardigheden in alle tien fabrieken, trainen we de OT-engineers op de securitybasis, benoemen we de champions, ontwerpen operators en monteurs van batch 1 de meldingen mee en volgt de Raad de NIS2-training en de tabletop. In 2028 traint elke batch vóór livegang. In 2029 gaat het leren over naar de normale HR-cyclus. <b>Verandermanagement:</b> de terughoudendheid in de fabrieken gaat over productiecontinuïteit, en dat is terecht. Ons antwoord is dat continuïteit is ingebouwd en niet beloofd: besturing en MES blijven lokaal, de edge buffert, AI adviseert en de plantmanager heeft een go/no-go die niemand opheft. Adoptie per fabriek is een poortcriterium.</p>
 
 <h2><span class="no">8</span>Roadmap en volgende stappen: een fundamentjaar, drie batches, twee poorten</h2>
-<figure class="fig-rm">{roadmap_diagram()}<figcaption>Figuur 4. Buderus ICT-roadmap 2027–2029: 2027 legt de securitybasis in alle tien fabrieken en brengt batch 1 live; daarna twee batches achter poorten. Doel: OEE van {OEE_B}% naar {OEE_T}% {A} en € {m(D['full_runrate'])} mln baten per jaar vanaf 2030.</figcaption></figure>
+<figure class="fig-rm">{roadmap_diagram()}<figcaption>Figuur 4. Programmastructuur en roadmap 2027–2029: vijf werkstromen per jaar, met de uitrolplanning per kwartaal. 2027 legt de securitybasis in alle tien fabrieken en brengt batch 1 live; daarna twee batches achter poorten, elk met een kwartaal buffer. Doel: OEE van {OEE_B}% naar {OEE_T}% {A} en € {m(D['full_runrate'])} mln baten per jaar vanaf 2030.</figcaption></figure>
 <p>De uitvoering loopt via SAFe, het werkmodel dat de directie heeft gekozen {C}: één release train "Digital Operations" met productteams per toepassing, waarin Operations, OT, data en IT samen zitten, en platformteams voor edge, data en AI, OT-security en integratie. De fabrieken plannen elk kwartaal mee.</p>
-<p><b>De eerste honderd dagen.</b> In januari stellen we de Steering Group in, met Sales, stelt de Raad de OT-risicobereidheid vast, aanvaardt hij de NIS2-plichten en registreert Buderus zich uit voorzorg. In januari starten de OT-nulmeting, de OEE-nulmeting en de passieve monitoring in alle tien fabrieken, het NIS2-meldproces en de juridische toets. In februari kiezen we het platform en staat de jump-host centraal en redundant, los van de IDMZ's die zeven fabrieken pas later krijgen; elke fabriek krijgt in het eerste halfjaar een toegangsfirewall (in de zeven volgende fabrieken het vroeg geplaatste firewallpaar van hun IDMZ). Pas na een test met een leverancier gaat diens tunnel dicht, overal vóór eind Q3; tot dan staat hij standaard uit. Een noodaccount vraagt twee mensen: OT-wachtdienst en CISO. In maart volgen de eerste PI-planning, de privacytoets, het XP-isolatieplan en het go/no-go van batch 1.</p>
+<p><b>De eerste honderd dagen.</b> In januari stellen we de Steering Group in, met Sales, stelt de Raad de OT-risicobereidheid vast, aanvaardt hij de NIS2-plichten en registreert Buderus zich uit voorzorg. In januari starten de OT-nulmeting, de OEE-nulmeting en de passieve monitoring in alle tien fabrieken, het NIS2-meldproces en de juridische toets. In februari kiezen we het platform en staat de centrale jump-host; elke fabriek krijgt in het eerste halfjaar een toegangsfirewall. Pas na een test met een leverancier gaat diens tunnel dicht, overal vóór eind Q3; een noodaccount vraagt twee mensen, OT-wachtdienst en CISO. In maart volgen de eerste PI-planning, de privacytoets, het XP-isolatieplan en het go/no-go van batch 1.</p>
 <p>Wij vragen de Raad vandaag om de vijf besluiten. Daarmee start Buderus niet met een sprong, maar met een veilige basis en een batch die zichzelf moet bewijzen, en houdt de Raad bij elke stap de hand aan de kraan.</p>
 """
 
@@ -187,16 +211,16 @@ refs = [
     "Anderson MacGyver. (2022). <i>White paper multimodality: Business Activity Model</i>. Anderson MacGyver.",
     "Ariston Group. (2026, 3 maart). <i>FY 2025 results</i> [Persbericht]. https://www.aristongroup.com/en/investors",
     "BDR Thermea Group. (2026, 30 maart). <i>Annual review 2025</i>. https://www.bdrthermeagroup.com",
-    "Centre for Cybersecurity Belgium. (z.d.). <i>NIS2 scope</i> [Infographic bij Richtlijn (EU) 2022/2555, bijlagen I en II]. https://ccb.belgium.be/sites/default/files/NIS-2%20Scope%20visual.pdf",
     "Deloitte. (2024). <i>Predictive maintenance</i> [Position paper]. https://www.deloitte.com/content/dam/assets-zone2/de/de/docs/about/2024/Deloitte_Predictive-Maintenance_PositionPaper.pdf",
     "ENISA. (z.d.). <i>NIS2 incident reporting</i> [Infographic]. https://enisa.europa.eu/topics/cybersecurity-education/awareness-campaigns/network-and-information-systems-directive-2-nis2/files/enisa_nis2_infogr05_incident-reporting.pdf",
-    "Eversheds Sutherland. (z.d.). <i>Size of organization under the NIS 2 Directive</i>. https://www.eversheds-sutherland.com/en/germany/insights/size-of-organization-under-the-nis-2-directive-and-the-sme-recommendation",
+    "Eversheds Sutherland. (2024, 21 oktober). <i>Determining the size of your organization under the NIS2 Directive and the SME Recommendation</i>. https://www.eversheds-sutherland.com/en/germany/insights/size-of-organization-under-the-nis-2-directive-and-the-sme-recommendation",
+    "Europese Unie. (2022). <i>Richtlijn (EU) 2022/2555 (NIS2)</i>, art. 3, 20, 21 en 23 en bijlage II. Publicatieblad L 333, 27.12.2022. https://eur-lex.europa.eu/eli/dir/2022/2555/oj",
     "Gartner. (2025, 20 oktober). <i>Gartner identifies the top strategic technology trends for 2026</i> [Persbericht]. https://www.gartner.com/en/newsroom/press-releases/2025-10-20-gartner-identifies-the-top-strategic-technology-trends-for-2026",
     "International Electrotechnical Commission. (z.d.). <i>IEC 62443: Security for industrial automation and control systems</i> [Normenreeks]. IEC.",
     "International Energy Agency. (2025). <i>Energy and AI</i>. https://www.iea.org/reports/energy-and-ai",
     "ISACA. (2018). <i>COBIT 2019 framework: Governance and management objectives</i>. ISACA.",
-    "KPMG. (2026). <i>Cost of capital study 2026</i>. https://kpmg.com/de/en/insights/business-performance-and-resilience/capital-cost-study.html",
-    "Manufacturing Digital. (2024). <i>How P&amp;G cut scrap up to 20% with AI inspection</i>. https://manufacturingdigital.com/news/quality-how-p-g-cut-scrap-up-to-20-with-ai-inspection",
+    "KPMG. (2026). <i>The discount rate puzzle: Navigating between cost of capital, alphas and premiums. Cost of capital study 2026</i>. https://kpmg.com/de/en/insights/business-performance-and-resilience/capital-cost-study.html",
+    "Manufacturing Digital. (z.d.). <i>Quality: How P&amp;G cut scrap up to 20% with AI inspection</i>. https://manufacturingdigital.com/news/quality-how-p-g-cut-scrap-up-to-20-with-ai-inspection",
     "Osterwalder, A., &amp; Pigneur, Y. (2010). <i>Business model generation</i>. Wiley.",
     "Rijksoverheid. (2026, 15 augustus). <i>Cyberbeveiligingswet en Wet weerbaarheid kritieke entiteiten vanaf vandaag van kracht</i>. https://www.rijksoverheid.nl/actueel/nieuws/2026/08/15/cyberbeveiligingswet-en-wet-weerbaarheid-kritieke-entiteiten-vanaf-vandaag-van-kracht",
     "Scaled Agile, Inc. (z.d.). <i>SAFe framework: Architectural runway; Agile Release Train; PI planning</i>. https://scaledagileframework.com",
@@ -229,18 +253,6 @@ COBIT = [
     ("Managed Compliance With External Requirements (MEA03)", "NIS2 (Cyberbeveiligingswet) en AVG worden nageleefd en aangetoond"),
 ]
 
-RISKS = [
-    ("1", "Cyberaanval via de IT/OT-grens", "hoog", "hoog", "Securitybasis 2027: monitoring, IDMZ, jump-host, XP-cellen", "Managed Security (APO13), Managed Security Services (DSS05)"),
-    ("2", "Productiestilstand door koppeling of wijziging", "middel", "hoog", "Lokale besturing, test per zone, go/no-go, IT→OT-keten", "Managed Operations (DSS01), Managed IT Changes (BAI06)"),
-    ("3", "Baten niet aantoonbaar of volume niet verkocht", "middel", "hoog", "Poorten; Sales bevestigt het verkoopbare deel", "Ensured Benefits Delivery (EDM02), Managed Portfolio (APO05)"),
-    ("4", "Legacy-lijnen niet veilig te koppelen", "hoog", "middel", "Isoleren 2027, migreren 2029 via alleen-lezende gateways", "Managed Requirements Definition (BAI02), Managed IT Changes (BAI06)"),
-    ("5", "OT-incident zonder geteste weg terug", "middel", "hoog", "Offline back-ups, hersteltests, incidentproces, tabletop", "Managed Service Requests and Incidents (DSS02), Managed Continuity (DSS04)"),
-    ("6", "Te weinig vaardigheden, geen adoptie", "middel", "middel", "Champions, leerpad per batch, operators ontwerpen mee", "Managed Human Resources (APO07), Managed Organizational Change (BAI05)"),
-    ("7", "Onbetrouwbare data of AI-actie", "middel", "middel", "Datakwaliteit, juistheid als poortcriterium, AI-autonomietabel", "Managed Data (APO14), Managed Business Process Controls (DSS06)"),
-    ("8", "NIS2-plichten niet of te laat nageleefd", "middel", "hoog", "Plichten nu aanvaard, registratie uit voorzorg, meldproces vanaf januari, categorie-toets Q1, training Raad", "Ensured Governance Framework Setting and Maintenance (EDM01), Managed Compliance With External Requirements (MEA03)"),
-    ("9", "Te weinig OT-capaciteit in 2027", "hoog", "middel", "Planning per fabriek, partnercapaciteit Q1, tijdgebonden risicoacceptatie", "Managed Portfolio (APO05), Managed Projects (BAI11)"),
-    ("10", "Afhankelijk van één platformleverancier", "laag", "middel", "Open standaarden, eigen datamodel, exit-eisen", "Managed Vendors (APO10), Managed Risk (APO12)"),
-]
 
 appendix = f"""
 <section class="appx brk">
@@ -347,7 +359,7 @@ def page(html_body, title):
 
 os.makedirs(os.path.join(EXPORTS, "build"), exist_ok=True)
 full = os.path.join(EXPORTS, "buderus-point-of-view.html")
-open(full, "w", encoding="utf-8").write(page(body + appendix, "Buderus Point of View"))
+open(full, "w", encoding="utf-8").write(page(cover + body + appendix, "Buderus Point of View"))
 render_pdf(full, os.path.join(EXPORTS, "buderus-point-of-view.pdf"))
 # body-only render, to count the body pages
 bodyonly = os.path.join(EXPORTS, "_body-only.html")
@@ -356,6 +368,9 @@ render_pdf(bodyonly, os.path.join(EXPORTS, "build", "pov-body-only.pdf"))
 os.remove(bodyonly)
 import pypdf  # noqa: E402
 n_body = len(pypdf.PdfReader(os.path.join(EXPORTS, "build", "pov-body-only.pdf")).pages)
-n_all = len(pypdf.PdfReader(os.path.join(EXPORTS, "buderus-point-of-view.pdf")).pages)
+_pages = pypdf.PdfReader(os.path.join(EXPORTS, "buderus-point-of-view.pdf")).pages
+n_all = len(_pages)
+# round 3: count the body in the final PDF (after the cover, before the appendix)
+n_body = next(i for i, pg in enumerate(_pages) if "BIJLAGEN · BUITEN DE PAGINATELLING" in pg.extract_text()) - 1
 words = len(__import__("re").sub(r"<[^>]+>", " ", body).split())
 print(f"body pages: {n_body}, total pages: {n_all}, body words incl. tables: {words}")

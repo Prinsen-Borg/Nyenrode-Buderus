@@ -236,16 +236,24 @@ def figure(fig):
             rows.append([clean(lv.get_text(" ")).strip(), clean(ly.get_text(" · ")).strip(), clean(own.get_text(" ")).strip()])
         rows_table(rows, widths=[22, 118, 32])
     elif dg is not None and "rm" in dg["class"]:
-        kids = [k for k in dg.find_all("div", recursive=False)]
-        rows = [["Spoor", "2027 · Fundament & bewijzen", "2028 · Opschalen & standaardiseren", "2029 · Optimaliseren & uitbreiden"]]
-        body = kids[4:]
-        safe = body[-1]
-        body = body[:-1]
-        for i in range(0, len(body), 4):
-            grp = body[i:i + 4]
-            rows.append([clean(x.get_text(" · " if j else " ")).strip() for j, x in enumerate(grp)])
+        # round 3: program structure table + rollout plan per quarter (from common.py, same data as the figure)
+        from common import ROADMAP_YEARS, ROADMAP_CELLS, roadmap_funding, GANTT, GANTT_MILESTONES, SAFE_LINE
+        rows = [["Werkstroom"] + [f"{y} · {t}" for y, t in ROADMAP_YEARS]]
+        for n_, t, cells in ROADMAP_CELLS:
+            rows.append([f"{n_} {t}"] + [f"{a}: {b}" for a, b in cells])
+        rows.append(["Uitrol en financiering"] + [f"{a}: {b}" for a, b in roadmap_funding()])
         rows_table(rows, widths=[28, 48, 48, 48], size=8)
-        p = doc.add_paragraph(); r_ = p.add_run(clean(safe.get_text(" · "))); r_.font.size = Pt(8)
+        qn = lambda k: f"Q{k % 4 + 1}"
+        g = [["Uitrolplanning", "2027", "2028", "2029"]]
+        for label, bars in GANTT:
+            per = ["", "", ""]
+            for st, sp, txt, _ in bars:
+                yr = st // 4
+                rng = qn(st) if sp == 1 else f"{qn(st)}–{qn(st + sp - 1)}"
+                per[yr] = (per[yr] + "; " if per[yr] else "") + f"{rng}: {txt}"
+            g.append([label] + per)
+        rows_table(g, widths=[28, 48, 48, 48], size=8)
+        p = doc.add_paragraph(); r_ = p.add_run(f"{GANTT_MILESTONES}. {SAFE_LINE[0]}. {SAFE_LINE[1]}."); r_.font.size = Pt(8)
     elif dg is not None and "gate" in dg["class"]:
         cols = dg.find_all(class_="col")
         rows = [["Criteria", "Advies en besluit", "Eigen stopmandaat"]]
@@ -288,7 +296,19 @@ def walk(container):
         if not isinstance(el, Tag):
             continue
         cls = el.get("class") or []
-        if el.name == "section":
+        if el.name == "section" and "cover" in cls:
+            band = el.find(class_="band")
+            p = doc.add_paragraph(); r_ = p.add_run(clean(band.find(class_="k").get_text()).upper()); r_.font.size = Pt(9); r_.font.color.rgb = BLUE
+            doc.add_paragraph(clean(band.find("h1").get_text()), style="Title")
+            p = doc.add_paragraph(); r_ = p.add_run(clean(band.find("p").get_text())); r_.font.size = Pt(13)
+            cells = el.find(class_="grid").find_all("div", recursive=False)
+            for i in range(0, len(cells), 2):
+                p = doc.add_paragraph()
+                r_ = p.add_run(clean(cells[i].get_text()).upper() + "   "); r_.font.size = Pt(8.5); r_.font.color.rgb = GRAY
+                p.add_run(clean(cells[i + 1].get_text())).font.size = Pt(10.5)
+            p = doc.add_paragraph(); r_ = p.add_run(clean(el.find(class_="foot").get_text())); r_.font.size = Pt(8); r_.font.color.rgb = GRAY
+            p = doc.add_paragraph(); p.add_run().add_break(WD_BREAK.PAGE)
+        elif el.name == "section":
             p = doc.add_paragraph(); p.add_run().add_break(WD_BREAK.PAGE)
             walk(el)
         elif "eyebrow" in cls:

@@ -31,7 +31,7 @@ Run `python3 tools/checks/check_round2.py`: **OK, all checks passed** (canonical
 
 | # | Item | Severity |
 |---|---|---|
-| OI-R2-01 | Phase label 2027: "Fundament & bewijzen" (proposal) or "Veilige basis & eerste bewijs" | should fix |
+| OI-R2-01 | Phase label 2027: "Fundament & bewijzen" (proposal) or "Veilige basis & eerste bewijs" | closed in round 3: the group chose "Build and validate" (NL: "Bouwen en valideren"), see `01-roadmap.md` R3 |
 | OI-R2-02 | Poort 1 in December 2027 rests on 3–5 months of batch-1 data; alternative: poort 1 in Q1 2028 (links to OI-16) | should fix |
 | OI-R2-03 | Delivery capacity in 2027 (IDMZ ×10, 18 XP cells, monitoring at once) is the main execution risk of C1 | should fix |
 | OI-R2-04 | NIS2 scope is an assumption ("important entity"); boilers alone (NACE C25.21) fall outside Annex II; legal scope check needed | should fix |

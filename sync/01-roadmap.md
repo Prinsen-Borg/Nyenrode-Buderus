@@ -1,8 +1,38 @@
-# 01 · Leading roll-out roadmap (step 1), round 2
+# 01 · Leading roll-out roadmap (step 1), round 3
 
 Round 2 (4 December 2026) changes the roadmap itself (C1): 2027 becomes the runway and security-baseline year. Everything below the roadmap in the order of authority is recalibrated to section R2. Section R1 further down is the round-1 transcription of the group's roadmap slide; it stays as the record of the source picture.
 
-## R2. Roadmap after change round 2 (leading)
+## R3. Program structure after change round 3 (10 December 2026, leading)
+
+The group redesigned the roadmap slide on 8 December 2026 (Google Slides board deck, slide "Program Structure & Roadmap", in English). Round 3 takes it over, in Dutch, in `exports/src/common.py` (`ROADMAP_YEARS`, `ROADMAP_CELLS`, `roadmap_funding`, `GANTT`). Content, plants, lines, tranches and gates are unchanged from R2; what changes is the wording and the added quarterly rollout plan.
+
+| Year | Phase name |
+|---|---|
+| 2027 | Bouwen en valideren (Build and validate); closes OI-R2-01 |
+| 2028 | Opschalen en standaardiseren |
+| 2029 | Optimaliseren en uitbreiden |
+
+| # | Track | 2027 | 2028 | 2029 |
+|---|---|---|---|---|
+| 01 | Business & toepassingen | **Pilottoepassingen** · voorspellend onderhoud en live OEE in batch 1 vanaf Q3 | **Bewezen toepassingen opschalen** · AI-kwaliteitscontrole | **AI-energieoptimalisatie** · nieuwe toepassingen op basis van waarde |
+| 02 | Architectuur & data | **Startplatform en voorbereiding batch 2** · OEE-definitie en Maximo-koppeling | **Standaard platformbouwstenen** · MES- en data-integratie | **Platform optimaliseren** · legacy-integratie |
+| 03 | IT/OT & security | **Securitybasis in alle fabrieken** · OT-monitoring, XP-isolatie, IDMZ in alle fabrieken, incidentrespons en hersteltests | **Segmentatie per lijn** · veilige uitrol en NIS2-maatregelen | **Legacy-lijnen migreren** · continue monitoring |
+| 04 | Governance & SAFe | **Steering Group en agile teams** · risicobereidheid en verantwoordelijkheid van de Raad onder NIS2 | **Sturen op de uitrol** · poorten: waarde, risico en gereedheid | **Portfoliobesluiten op basis van waarde** · continu verbeteren |
+| 05 | Mensen & verandering | **Vaardighedenmeting en champions** · operators ontwerpen mee; tabletop-oefening | **Training en kennisdeling** · adoptie per batch | **Vaardigheden en werkwijzen** · nieuwe manier van werken verankeren |
+| – | Uitrol en financiering | 10 fabrieken in het securityprogramma; batch 1: pilot + 2 fabrieken, 30 lijnen; tranche € 21,1 mln | Volgende batches: 7 fabrieken, 72 standaardlijnen; € 24,4 mln | Legacy-batch: 18 lijnen, geïsoleerd sinds 2027, nu migreren; € 9,8 mln |
+
+Rollout plan per quarter (milestones: board decision 16 Dec 2026, poort 1 Dec 2027, poort 2 Dec 2028):
+
+| Phase | 2027 | 2028 | 2029 |
+|---|---|---|---|
+| Securitybasis | Q1–Q2 start January, IDMZ in 3 plants; Q3–Q4 IDMZ in 7 more plants | – | – |
+| Batch 1 | Q3 go-live | – | – |
+| Volgende batches | – | Q1 buffer; Q2–Q4 rollout | – |
+| Legacy-migratie | – | – | Q1 buffer; Q2–Q4 planned migration |
+
+Check against R2: IDMZ batch 1 in H1 and the other seven in H2 2027 (R2.3), batch 1 live Q3 2027, next batches Q2–Q4 2028 and legacy Q2–Q4 2029 match the go-live effects in the model (25% / 37,5% / 37,5%). No model change.
+
+## R2. Roadmap after change round 2 (superseded in wording by R3)
 
 ### R2.1 Phases
 

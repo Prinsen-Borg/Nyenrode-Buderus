@@ -59,8 +59,33 @@ DIAGRAM_CSS = """
 .rm .c b{display:block;font-size:.86em;font-weight:600;line-height:1.25} .rm .c span{font-size:.74em;color:var(--text-secondary)}
 .rm .bt{padding:.35em .55em;font-size:.8em;border-top:2px solid var(--interactive);background:var(--blue-10)}
 .rm .bt b{display:block} .rm .bt .g{color:var(--blue-80);font-weight:600;font-size:.9em}
-.rm .safe{grid-column:1/-1;background:#161616;color:#fff;padding:.45em .7em;font-size:.8em;display:flex;justify-content:space-between;gap:1em}
+.rm .tr.hd{background:var(--blue-80);color:#fff}
+.rm .tr.fund{color:var(--interactive)}
+.rm .safe,.gt .safe{grid-column:1/-1;background:#161616;color:#fff;padding:.45em .7em;font-size:.8em;display:flex;justify-content:space-between;gap:1em}
 .rm .safe b{letter-spacing:.04em}
+.gt{margin-top:.5em}
+.gt .safe{background:#161616;color:#fff;padding:.45em .7em;font-size:.8em;display:flex;justify-content:space-between;gap:1em;margin-top:.3em}
+.gt-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:.25em}
+.gt-h b{font-size:1em} .gt-h span{font-size:.78em;color:var(--text-secondary)}
+.gt-g{display:grid;grid-template-columns:10.5em repeat(12,1fr);gap:1px;background:var(--border);border:1px solid var(--border)}
+.gt .gl{background:var(--layer);padding:.25em .55em;font-size:.82em;font-weight:600;display:flex;align-items:center}
+.gt .gy{background:var(--blue-80);color:#fff;text-align:center;font-weight:600;font-size:.82em;padding:.15em}
+.gt .gy.y2{background:var(--blue-70)} .gt .gy.y3{background:#161616}
+.gt .gq{grid-row:2;background:var(--layer-2);text-align:center;font-size:.72em;color:var(--text-secondary);padding:.1em}
+.gt .gc{background:#fff}
+.gt .gb{z-index:1;margin:.18em .1em;padding:.15em .4em;font-size:.74em;font-weight:600;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.15}
+.gt .gb.f{background:var(--blue-20);color:var(--blue-80)} .gt .gb.b{background:var(--interactive);color:#fff}
+.gt .gb.w{background:var(--flag-bg);color:var(--flag)} .gt .gb.l{background:var(--layer-2);color:#161616}
+/* as-is versus target */
+.ac{display:grid;grid-template-columns:7.4em 1fr 1.2em 1fr;gap:.3em;align-items:stretch}
+.ac .ah{font-weight:600;font-size:.9em;padding:.25em .55em}
+.ac .ah.asis{background:#525252;color:#fff} .ac .ah.doel{background:var(--blue-80);color:#fff}
+.ac .al{font-size:.8em;color:var(--text-secondary);padding:.35em .2em;border-top:1px solid var(--border)} .ac .al b{display:block;color:var(--text-primary)}
+.ac .aa{background:var(--layer);border-left:3px solid #8d8d8d;padding:.35em .55em;font-size:.84em;line-height:1.3}
+.ac .aa.miss{background:#fff1f1;border-left-color:#a2191f}
+.ac .ad{background:#fff;border:1px solid var(--border);border-left:3px solid var(--interactive);padding:.35em .55em;font-size:.84em;line-height:1.3}
+.ac .ad.dmz{background:var(--blue-10);border-left-color:var(--blue-80)}
+.ac .ar{display:flex;align-items:center;justify-content:center;color:var(--text-helper)}
 /* gate flow */
 .gate{display:grid;grid-template-columns:1.25fr .2fr 1fr .2fr 1fr;align-items:stretch;gap:.2em}
 .gate .col{display:flex;flex-direction:column;gap:.3em}
@@ -98,41 +123,104 @@ def arch_diagram():
 </div>"""
 
 
+# Round 3: program structure as redesigned by the group (deck slide "Program Structure & Roadmap", 8 Dec 2026), in Dutch.
+ROADMAP_YEARS = [("2027", "Bouwen en valideren"), ("2028", "Opschalen en standaardiseren"), ("2029", "Optimaliseren en uitbreiden")]
 ROADMAP_CELLS = [
-    ("01", "Business & toepassingen", [("Pilottoepassingen", "Voorspellend onderhoud • live OEE in batch 1 vanaf Q3"),
+    ("01", "Business & toepassingen", [("Pilottoepassingen", "Voorspellend onderhoud en live OEE in batch 1 vanaf Q3"),
                                        ("Bewezen toepassingen opschalen", "AI-kwaliteitscontrole"),
-                                       ("AI-energieoptimalisatie", "Nieuwe waardegedreven toepassingen")]),
-    ("02", "Architectuur & data", [("Startplatform en runway batch 2", "OEE-definitie • Maximo-koppeling"),
-                                   ("Standaard platformbouwstenen", "MES- & data-integratie"),
+                                       ("AI-energieoptimalisatie", "Nieuwe toepassingen op basis van waarde")]),
+    ("02", "Architectuur & data", [("Startplatform en voorbereiding batch 2", "OEE-definitie en Maximo-koppeling"),
+                                   ("Standaard platformbouwstenen", "MES- en data-integratie"),
                                    ("Platform optimaliseren", "Legacy-integratie")]),
-    ("03", "IT/OT & beveiliging", [("Securitybasis in alle fabrieken", "OT-monitoring • XP-lijnen geïsoleerd • IDMZ overal • incidentrespons en getest herstel"),
-                                   ("Segmentatie per lijn", "Veilige uitrol • NIS2-maatregelen"),
-                                   ("Legacy-lijnen migreren", "Continue bewaking")]),
-    ("04", "Governance & SAFe", [("Stuurgroep & agile teams", "Risicobereidheid • NIS2-verantwoordelijkheid Raad"),
-                                 ("Sturen op de uitrol", "Poorten op waarde, risico en gereedheid"),
-                                 ("Waardegedreven portfolio", "Continu verbeteren")]),
-    ("05", "Mensen & verandering", [("Kennisinventarisatie & ambassadeurs", "Operators ontwerpen mee • tabletop-oefening"),
-                                    ("Training & kennisdeling", "Adoptie per batch"),
-                                    ("Vaardigheden borgen", "Nieuwe werkwijze verankeren")]),
+    ("03", "IT/OT & security", [("Securitybasis in alle fabrieken", "OT-monitoring, XP-isolatie, IDMZ in alle fabrieken, incidentrespons en hersteltests"),
+                                ("Segmentatie per lijn", "Veilige uitrol en NIS2-maatregelen"),
+                                ("Legacy-lijnen migreren", "Continue monitoring")]),
+    ("04", "Governance & SAFe", [("Steering Group en agile teams", "Risicobereidheid en verantwoordelijkheid van de Raad onder NIS2"),
+                                 ("Sturen op de uitrol", "Poorten: waarde, risico en gereedheid"),
+                                 ("Portfoliobesluiten op basis van waarde", "Continu verbeteren")]),
+    ("05", "Mensen & verandering", [("Vaardighedenmeting en champions", "Operators ontwerpen mee; tabletop-oefening"),
+                                    ("Training en kennisdeling", "Adoptie per batch"),
+                                    ("Vaardigheden en werkwijzen", "Nieuwe manier van werken verankeren")]),
 ]
 
 
-def roadmap_diagram(compact=False):
-    h = ['<div class="dg rm">', '<div></div>',
-         '<div class="yh">2027<span>Fundament &amp; bewijzen</span></div>',
-         '<div class="yh y2">2028<span>Opschalen &amp; standaardiseren</span></div>',
-         '<div class="yh y3">2029<span>Optimaliseren &amp; uitbreiden</span></div>']
+def roadmap_funding():
+    iy = MODEL["invest_year"]
+    return [("10 fabrieken in het securityprogramma", f"Batch 1: pilot + 2 fabrieken, 30 lijnen · tranche € {m(iy[0])} mln"),
+            ("Volgende batches: 7 fabrieken, 72 standaardlijnen", f"€ {m(iy[1])} mln"),
+            ("Legacy-batch: 18 lijnen", f"Geïsoleerd sinds 2027, nu migreren · € {m(iy[2])} mln")]
+
+
+# Rollout Gantt per quarter (Q1 2027 = 0 ... Q4 2029 = 11): (row, [(start, span, label, style)]). style: f = foundation, b = batch, w = buffer, l = legacy.
+GANTT = [
+    ("Securitybasis", [(0, 2, "Start jan · IDMZ in 3 fabrieken", "f"), (2, 2, "IDMZ in 7 fabrieken", "f")]),
+    ("Batch 1", [(2, 1, "Live", "b")]),
+    ("Volgende batches", [(4, 1, "Buffer", "w"), (5, 3, "Uitrol", "b")]),
+    ("Legacy-migratie", [(8, 1, "Buffer", "w"), (9, 3, "Geplande migratie", "l")]),
+]
+GANTT_MILESTONES = "Besluit Raad: 16 dec 2026 · Poort 1: dec 2027 · Poort 2: dec 2028"
+SAFE_LINE = ("SAFe-cyclus: prioriteren, programma-increment plannen, bouwen, valideren, meten, leren en bijsturen",
+             "Uitkomst per poort: doorgaan, aanpassen, opschalen of stoppen")
+
+
+def roadmap_diagram(compact=False, gantt=True):
+    h = ['<div class="dg rm">', '<div class="tr hd">Werkstroom</div>']
+    for i, (y, t) in enumerate(ROADMAP_YEARS):
+        h.append(f'<div class="yh{" y" + str(i + 1) if i else ""}">{y}<span>{t}</span></div>')
     for n, t, cells in ROADMAP_CELLS:
         h.append(f'<div class="tr"><i>{n}</i>{t}</div>')
         for a, b in cells:
             h.append(f'<div class="c"><b>{a}</b><span>{b}</span></div>')
-    h.append('<div class="tr">Uitrol</div>')
-    iy = MODEL["invest_year"]
-    h.append(f'<div class="bt"><b>Securitybasis 10 fabrieken + batch 1 (Q3)</b>pilot + 2 fabrieken, 30 lijnen · tranche € {m(iy[0])} mln<br><span class="g">Besluit Raad 16 dec 2026</span></div>')
-    h.append(f'<div class="bt"><b>Volgende batches · 7 fabrieken</b>72 standaardlijnen, Q2–Q4 · € {m(iy[1])} mln<br><span class="g">◆ Poort 1 · dec 2027 · waarde · risico · gereedheid</span></div>')
-    h.append(f'<div class="bt"><b>Legacy-batch · 18 lijnen</b>geïsoleerd sinds 2027, nu migreren · € {m(iy[2])} mln<br><span class="g">◆ Poort 2 · dec 2028 · waarde · risico · gereedheid</span></div>')
-    h.append('<div class="safe"><span><b>SAFe-LEVERCYCLUS</b> &nbsp; Prioriteren → PI-plan → Bouwen → Valideren → Meten → Leren → Aanpassen</span>'
-             '<span>Poortuitkomst: doorgaan • aanpassen • opschalen • stoppen</span></div>')
+    h.append('<div class="tr fund">Uitrol en financiering</div>')
+    for a, b in roadmap_funding():
+        h.append(f'<div class="bt"><b>{a}</b>{b}</div>')
+    h.append('</div>')
+    if gantt:
+        h.append(gantt_diagram())
+    else:
+        h.append(f'<div class="dg rm"><div class="safe"><span>{SAFE_LINE[0]}</span><span>{SAFE_LINE[1]}</span></div></div>')
+    return "".join(h)
+
+
+def gantt_diagram():
+    q = ['<div class="dg gt">', f'<div class="gt-h"><b>Uitrolplanning</b><span>{GANTT_MILESTONES}</span></div>',
+         '<div class="gt-g">', '<div class="gl hd" style="grid-row:1/3">Uitrolfase</div>']
+    for i, (y, _) in enumerate(ROADMAP_YEARS):
+        q.append(f'<div class="gy y{i + 1}" style="grid-column:{2 + 4 * i}/span 4">{y}</div>')
+    for k in range(12):
+        q.append(f'<div class="gq" style="grid-column:{2 + k}">Q{k % 4 + 1}</div>')
+    for r, (label, bars) in enumerate(GANTT):
+        row = r + 3
+        q.append(f'<div class="gl" style="grid-row:{row}">{label}</div>')
+        for k in range(12):
+            q.append(f'<div class="gc" style="grid-row:{row};grid-column:{2 + k}"></div>')
+        for start, span, txt, st in bars:
+            q.append(f'<div class="gb {st}" style="grid-row:{row};grid-column:{2 + start}/span {span}">{txt}</div>')
+    q.append('</div>')
+    q.append(f'<div class="safe"><span>{SAFE_LINE[0]}</span><span>{SAFE_LINE[1]}</span></div></div>')
+    return "".join(q)
+
+
+# Round 3: as-is versus target, per ISA-95 / Purdue level. As-is from working deck v1 slide 3 (group input, system names are a group assumption).
+ARCH_COMPARE = [
+    ("Level 5 · Extern", "OEM's komen binnen via eigen tunnels (TeamViewer, VPN), niet gelogd",
+     "Leveranciers alleen via de centrale jump-host, tijdelijk en gelogd; tunnels dicht na test"),
+    ("Level 4 · Groep", "SAP ECC, Teamcenter, SQL Server 2016-DWH, OEE in Excel en Power BI via CSV; geen centrale AI of MLOps",
+     "Groepsplatform data en AI: MQTT, lakehouse, ISA-95-datamodel met één OEE-definitie, MLOps, OEE-cockpit, Maximo-koppeling, SOC"),
+    ("Level 3.5 · IDMZ", "Ontbreekt: vlakke netwerken, handmatige CSV/SFTP-overdracht",
+     "OT-DMZ per fabriek, de enige brug: firewallpaar, broker, staging; de edge haalt op, de cloud duwt niets"),
+    ("Level 3 · Fabriek", "Pilot: Hydra MES + InfluxDB naar een losse Azure-sandbox; elders Wonderware MES, Maximo, papier en Access",
+     "Lokale MES uit een groepssjabloon, edge en historian; draait door bij uitval; OT-monitoring naar de SOC"),
+    ("Level 0–2 · Lijn", "102 standaardlijnen (S7-1500, ControlLogix); 18 legacy-lijnen op Windows XP/7 en S7-300",
+     "PLC, SCADA en safety blijven lokaal en autonoom; zones per lijn; XP-lijnen in 2027 in een eigen cel, migratie 2029"),
+]
+
+
+def arch_compare():
+    h = ['<div class="dg ac"><div class="ah"></div><div class="ah asis">Vandaag (as-is)</div><div class="ah"></div><div class="ah doel">Doel 2029</div>']
+    for lv, a, d in ARCH_COMPARE:
+        miss = " miss" if lv.startswith("Level 3.5") else ""
+        h.append(f'<div class="al"><b>{lv.split(" · ")[0]}</b>{lv.split(" · ")[1]}</div><div class="aa{miss}">{a}</div><div class="ar">→</div><div class="ad{" dmz" if miss else ""}">{d}</div>')
     h.append('</div>')
     return "".join(h)
 
@@ -233,11 +321,11 @@ def ai_table(cls=""):
     return (f'<table class="{cls}"><tr><th>AI-actie</th><th>Categorie nu</th><th>Wie beslist en handelt</th><th>Naar B?</th></tr>{rows}</table>')
 
 
-# C16: exposure windows for risk #1 (cyber attack via the OT/IT boundary), likelihood / impact at the end of each period.
+# C16: exposure windows (round 3: impact drops to middel by end 2029, once segmentation per line, tested recovery and the XP migration are realised) for risk #1 (cyber attack via the OT/IT boundary), likelihood / impact at the end of each period.
 EXPOSURE = [
-    ("Batch 1 (pilot + 2)", ["hoog / hoog", "middel / hoog", "laag / hoog", "laag / hoog", "laag / hoog"]),
-    ("Volgende batches (7)", ["hoog / hoog", "middel / hoog", "middel / hoog", "laag / hoog", "laag / hoog"]),
-    ("18 XP-lijnen", ["hoog / hoog", "middel / hoog", "middel / hoog", "middel / hoog", "laag / hoog"]),
+    ("Batch 1 (pilot + 2)", ["hoog / hoog", "middel / hoog", "laag / hoog", "laag / hoog", "laag / middel"]),
+    ("Volgende batches (7)", ["hoog / hoog", "middel / hoog", "middel / hoog", "laag / hoog", "laag / middel"]),
+    ("18 XP-lijnen", ["hoog / hoog", "middel / hoog", "middel / hoog", "middel / hoog", "laag / middel"]),
 ]
 EXPOSURE_COLS = ["dec 2026", "eind Q3 2027", "eind 2027", "eind 2028", "eind 2029"]
 
@@ -250,3 +338,38 @@ def exposure_table(cls=""):
     head = "".join(f"<th>{x}</th>" for x in EXPOSURE_COLS)
     rows = "".join(f"<tr><td>{n}</td>{''.join(c(v) for v in vs)}</tr>" for n, vs in EXPOSURE)
     return f'<table class="{cls}"><tr><th>Kans / impact risico 1</th>{head}</tr>{rows}</table>'
+
+
+# Risk matrix (likelihood, impact: group assessment), shared by the PoV appendix F and deck appendix A4.
+RISKS = [
+    ("1", "Cyberaanval via de IT/OT-grens", "hoog", "hoog", "Securitybasis 2027: monitoring, IDMZ, jump-host, XP-cellen", "Managed Security (APO13), Managed Security Services (DSS05)"),
+    ("2", "Productiestilstand door koppeling of wijziging", "middel", "hoog", "Lokale besturing, test per zone, go/no-go, IT→OT-keten", "Managed Operations (DSS01), Managed IT Changes (BAI06)"),
+    ("3", "Baten niet aantoonbaar of volume niet verkocht", "middel", "hoog", "Poorten; Sales bevestigt het verkoopbare deel", "Ensured Benefits Delivery (EDM02), Managed Portfolio (APO05)"),
+    ("4", "Legacy-lijnen niet veilig te koppelen", "hoog", "middel", "Isoleren 2027, migreren 2029 via alleen-lezende gateways", "Managed Requirements Definition (BAI02), Managed IT Changes (BAI06)"),
+    ("5", "OT-incident zonder geteste weg terug", "middel", "hoog", "Offline back-ups, hersteltests, incidentproces, tabletop", "Managed Service Requests and Incidents (DSS02), Managed Continuity (DSS04)"),
+    ("6", "Te weinig vaardigheden, geen adoptie", "middel", "middel", "Champions, leerpad per batch, operators ontwerpen mee", "Managed Human Resources (APO07), Managed Organizational Change (BAI05)"),
+    ("7", "Onbetrouwbare data of AI-actie", "middel", "middel", "Datakwaliteit, juistheid als poortcriterium, AI-autonomietabel", "Managed Data (APO14), Managed Business Process Controls (DSS06)"),
+    ("8", "NIS2-plichten niet of te laat nageleefd", "middel", "hoog", "Plichten nu aanvaard, registratie uit voorzorg, meldproces vanaf januari, categorie-toets Q1, training Raad", "Ensured Governance Framework Setting and Maintenance (EDM01), Managed Compliance With External Requirements (MEA03)"),
+    ("9", "Te weinig OT-capaciteit in 2027", "hoog", "middel", "Planning per fabriek, partnercapaciteit Q1, tijdgebonden risicoacceptatie", "Managed Portfolio (APO05), Managed Projects (BAI11)"),
+    ("10", "Afhankelijk van één platformleverancier", "laag", "middel", "Open standaarden, eigen datamodel, exit-eisen", "Managed Vendors (APO10), Managed Risk (APO12)"),
+]
+
+
+# Round 3: second source check (10 December 2026, via search results of the named pages; the build environment cannot open the sites).
+# (source, used for, url, status, note). status: "bevestigd" or "formulering aangepast".
+SOURCES_CHECK = [
+    ("Deloitte (2024), <i>Predictive maintenance</i>", "Onderhoudskosten −5 tot −10%", "deloitte.com", "bevestigd", ""),
+    ("Manufacturing Digital (z.d.), P&amp;G AI-inspectie", "Afkeur −10 tot −20%", "manufacturingdigital.com", "bevestigd", "bedrijfsclaim, 'bij sommige producten'"),
+    ("IEA (2025), <i>Energy and AI</i>", "Energie −8% in de lichte industrie", "iea.org", "formulering aangepast", "tot 8% in 2035, in het scenario van brede adoptie"),
+    ("WorkTrek (2025), OEE-mythes", "OEE-benchmark", "worktrek.com", "formulering aangepast", "gemiddelde ≈ 67% (was 60–67%); wereldklasse 85%"),
+    ("KPMG (2026), <i>Cost of capital study 2026</i>", "Discontovoet 8%", "kpmg.com", "bevestigd", "gemiddelde WACC 7,9%, DACH-steekproef"),
+    ("Gartner (2025), technologietrends 2026", "Top 3: Physical AI, AI Security Platforms, DSLM", "gartner.com", "bevestigd", "alle tien trends gezien"),
+    ("Rijksoverheid (2026), Cyberbeveiligingswet", "NIS2 geldt in NL sinds 15 aug 2026", "rijksoverheid.nl", "formulering aangepast", "datum bevestigd; 'zonder overgangstermijn' geschrapt"),
+    ("Richtlijn (EU) 2022/2555, art. 23; ENISA", "Melden binnen 24 u / 72 u / 1 maand", "eur-lex.europa.eu", "formulering aangepast", "nu de richtlijn als primaire bron"),
+    ("Richtlijn (EU) 2022/2555, bijlage II, art. 3", "Buderus is een belangrijke entiteit", "eur-lex.europa.eu", "formulering aangepast", "richtlijn primair; CCB-infographic vervalt"),
+    ("Eversheds Sutherland (2024)", "Omvangstoets NIS2", "eversheds-sutherland.com", "formulering aangepast", "alleen voor de omvangstoets; titel en datum gecorrigeerd"),
+    ("Siemens (2024), <i>True cost of downtime</i>", "Stilstand ≈ 11% van de omzet (context)", "siemens.com", "bevestigd", ""),
+    ("Microsoft, lifecycle-pagina's", "XP sinds 2014 en SQL Server 2016 sinds 14 juli 2026 zonder support", "learn.microsoft.com", "bevestigd", ""),
+    ("IEC/ISA 62443-3-2", "Zones en conduits in OT", "isa.org", "bevestigd", ""),
+    ("ISACA (2018), COBIT 2019", "Namen van de doelstellingen", "isaca.org", "bevestigd", "via een weergave van het kernmodel"),
+]

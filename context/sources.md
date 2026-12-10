@@ -77,3 +77,23 @@ See [`../literature/README.md`](../literature/README.md) for the readings stored
 | N4 | Rijksoverheid. (2026, 15 August). [*Cyberbeveiligingswet en Wet weerbaarheid kritieke entiteiten vanaf vandaag van kracht*](https://www.rijksoverheid.nl/actueel/nieuws/2026/08/15/cyberbeveiligingswet-en-wet-weerbaarheid-kritieke-entiteiten-vanaf-vandaag-van-kracht) | Dutch NIS2 law in force since 15 August 2026 | same |
 
 Round-2 check of the existing sources (V4–V8, S1, A1–A3): see `sync/round-2-source-check.md`. V5 (WEF) no longer supports the −41% / −28% figures and is no longer cited for numbers.
+
+## Round 3 · second source check (10 December 2026)
+
+Checked again before the board presentation, through search results of each named page (the build environment cannot open the sites directly; no PDF was read in full). **Verified**: V4 Deloitte (maintenance cost −5–10%, planning −20–50%), V6 Manufacturing Digital (scrap −10–20% "on some products", company-reported; article date not confirmed, now cited as n.d.), V10 KPMG 2026 (average WACC 7.9%, DACH sample; full title *The discount rate puzzle: Navigating between cost of capital, alphas and premiums*), F2 Gartner 2026 trends (all ten names), V3 Siemens (≈ 11% of revenue), A1–A2 Microsoft lifecycle dates, F3 IEC/ISA 62443-3-2 zones and conduits, F1 COBIT 2019 objective names (through a reproduction of the ISACA core model).
+
+**Wording adjusted**:
+
+| # | What changed | Why |
+|---|---|---|
+| V7 | "up to ≈ 8% by 2035 in light industry, in the IEA Widespread Adoption Case" | The 8% is a scenario, not a forecast |
+| V8 | "average OEE ≈ 67% in discrete manufacturing, world class 85%" instead of "typical 60–67%" | WorkTrek gives 66.8% average; 60% is not in this article |
+| N4 | Date kept; "no transition period" removed from the paper and deck | Not in the Rijksoverheid item (it is in law-firm commentary) |
+| N1, N3 | The directive itself is now the primary source (N5); CCB visual dropped from the reference list | The visual could not be read; the directive text is unambiguous |
+| N2 | Cited only for the size test; title and date corrected: *Determining the size of your organization under the NIS2 Directive and the SME Recommendation* (21 October 2024) | The "important entity" rule comes from Art. 3 NIS2, not from this page |
+
+| # | Source | What we take from it | Used in |
+|---|---|---|---|
+| N5 | European Union. (2022). *Directive (EU) 2022/2555 (NIS2)*, Art. 3, 20, 21, 23 and Annex II. OJ L 333, 27.12.2022. [eur-lex.europa.eu](https://eur-lex.europa.eu/eli/dir/2022/2555/oj) | Annex II manufacturing (NACE C26–C30); large Annex II entities are important entities; management duties; reporting 24 h / 72 h / one month | PoV §4, deck slide 6 and appendix A1 |
+
+The deck's appendix A1 shows this check per source (`SOURCES_CHECK` in `exports/src/common.py`).

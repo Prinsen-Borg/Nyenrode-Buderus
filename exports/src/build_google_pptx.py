@@ -1,4 +1,4 @@
-# Builds exports/buderus-board-deck-google.pptx: the 10-slide board deck as native PowerPoint content (text boxes, tables,
+# Builds exports/buderus-board-deck-google.pptx: the board deck (title slide, 10 slides, appendices A1–A5) as native PowerPoint content (text boxes, tables,
 # shapes; no text in images) with the same speaker notes, for upload to Google Drive with conversion to Google Slides.
 # Content and notes come from build_deck.py (same model, same decisions). Run: python3 exports/src/build_google_pptx.py
 import os
@@ -18,7 +18,9 @@ code = code[:code.index('html = f"""<!doctype html>')]
 NS = {"__file__": os.path.join(SRC, "build_deck.py"), "__name__": "deck_src"}
 exec(compile(code, "build_deck.py", "exec"), NS)
 SL, D, B, S, m = NS["SL"], NS["D"], NS["B"], NS["S"], NS["m"]
-from common import BESLUITEN, EXPOSURE, EXPOSURE_COLS, ROADMAP_CELLS, EXPORTS  # noqa: E402
+from common import (BESLUITEN, EXPOSURE, EXPOSURE_COLS, ROADMAP_CELLS, ROADMAP_YEARS, roadmap_funding, GANTT, GANTT_MILESTONES,  # noqa: E402
+                    SAFE_LINE, ARCH_COMPARE, SOURCES_CHECK, RISKS, AI_ROWS, MODEL, EXPORTS)
+SLD = {s_['n']: s_ for s_ in SL}
 
 FONT = "IBM Plex Sans"
 INK = RGBColor(0x16, 0x16, 0x16)
@@ -105,14 +107,17 @@ def table(sl, x, y, w, rows, widths, size=13, row_h=0.36, header=True, bold_rows
     return gt
 
 
-def base(n, section, title, notes, title_size=28):
+def base(n, *_ignored, title_size=23):
+    """Eyebrow, action title and subtitle come from build_deck.py (one source for both decks)."""
+    d = SLD[n]
     sl = prs.slides.add_slide(prs.slide_layouts[6])
-    tb(sl, L, 0.35, W, 0.35, [[(section.upper(), True, BLUE)]], size=12, margin=0)
-    tb(sl, L, 0.7, W, 1.0, [title], size=title_size, margin=0)
+    tb(sl, L, 0.3, W, 0.3, [[(d["section"].upper(), True, BLUE)]], size=11, margin=0)
+    tb(sl, L, 0.58, W, 0.85, [d["title"]], size=title_size, margin=0)
+    tb(sl, L, 1.4, W, 0.3, [d["sub"]], size=12, color=GRAY, margin=0)
     bar(sl, L, 7.05, W, LAYER2, 0.01)
-    tb(sl, L, 7.08, W - 1, 0.3, ["Buderus · Point of View CIO · Raad van Bestuur, 16 december 2026 · fictieve casus, Groep 3"], size=10, color=HELP, margin=0)
-    tb(sl, 13.333 - R_ - 1, 7.08, 1, 0.3, [f"{n} / 10"], size=10, color=HELP, margin=0, align=PP_ALIGN.RIGHT)
-    sl.notes_slide.notes_text_frame.text = notes
+    tb(sl, L, 7.08, W - 1, 0.3, ["Buderus · Point of View CIO · Raad van Bestuur, 16 december 2026 · Casus 3, Groep 3"], size=10, color=HELP, margin=0)
+    tb(sl, 13.333 - R_ - 1.5, 7.08, 1.5, 0.3, [f"{n} / 10" if isinstance(n, int) else f"Bijlage {n}"], size=10, color=HELP, margin=0, align=PP_ALIGN.RIGHT)
+    sl.notes_slide.notes_text_frame.text = d["notes"]
     return sl
 
 
@@ -127,9 +132,22 @@ def decisions(sl, y, size=15.5, h=5.2):
 
 notes = {s["n"]: s["notes"] for s in SL}
 
+# 0 title slide
+T0 = NS["TITLE"]
+sl = prs.slides.add_slide(prs.slide_layouts[6])
+bg = sl.shapes.add_shape(MSO_SHAPE.RECTANGLE, 0, 0, prs.slide_width, prs.slide_height)
+bg.fill.solid(); bg.fill.fore_color.rgb = BLUE80; bg.line.fill.background(); bg.shadow.inherit = False
+tb(sl, 0.75, 1.9, 11.5, 0.4, [[(T0["kicker"].upper(), True, RGBColor(0xA6, 0xC8, 0xFF))]], size=14, margin=0)
+tb(sl, 0.75, 2.35, 11.5, 1.0, [[(T0["title"], False, WHITE)]], size=44, margin=0)
+tb(sl, 0.75, 3.45, 10.5, 1.0, [[(T0["sub"], False, WHITE)]], size=18, margin=0)
+for i, (a, b_) in enumerate(T0["meta"]):
+    tb(sl, 0.75 + i * 3.9, 4.85, 3.8, 0.8, [[(a, False, RGBColor(0xD0, 0xE2, 0xFF))], [(b_, True, WHITE)]], size=14, margin=0)
+tb(sl, 0.75, 6.9, 11, 0.3, [[("Fictieve casus voor onderwijsdoeleinden; Buderus, de personen en de bedrijfsgegevens in deze casus zijn fictief.", False, RGBColor(0xA6, 0xC8, 0xFF))]], size=10, margin=0)
+sl.notes_slide.notes_text_frame.text = SLD[0]["notes"]
+
 # 1
 sl = base(1, "01 · Besluiten gevraagd", "Wij vragen vandaag vijf besluiten: één digitaal fundament voor de groep, lokale regie in elke fabriek", notes[1])
-decisions(sl, 1.75, 16)
+decisions(sl, 1.8, 15.5)
 
 # 2
 sl = base(2, "02 · Management summary", "De pilot werkt, maar schaalt niet vanzelf: de bottleneck is de IT/OT-grens, niet het AI-model", notes[2])
@@ -176,7 +194,7 @@ sens = [("Basis", "basis"), ("Voorzichtig (OEE +3, 50%)", "voorzichtig"), ("25% 
         ("0% verkoopbaar", "verkoopbaar_0"), ("Uitrol 1 jaar later", "vertraging_1jr")]
 rows = [["Gevoeligheid", "Terugv.", "NCW 5 jr"]] + [[a, jr(S[k]["payback"]), m(S[k]["npv5"])] for a, k in sens]
 table(sl, 6.6, 3.0, 6.18, rows, [3.6, 1.2, 1.2], size=13, row_h=0.36, bold_rows=(1,), num_cols=(1, 2))
-tb(sl, 6.6, 5.35, 6.18, 1.2, [f"Geen pilotcijfers in de casus. Ambitieus OEE-doel (70%, benchmark 60–67%): de vraag stijgt (casus), dus extra output is verkoopbaar. Stoppen na poort 1: € {m(ST['exposure'])} mln blootstelling; de securitybasis blijft."],
+tb(sl, 6.6, 5.35, 6.18, 1.2, [f"Geen pilotcijfers in de casus. Ambitieus OEE-doel (70%; gemiddelde ≈ 67%): de vraag stijgt (casus), dus extra output is verkoopbaar. Stoppen na poort 1: € {m(ST['exposure'])} mln blootstelling; de securitybasis blijft."],
    size=13, fill=FLAGBG, margin=0.12)
 
 # 4
@@ -228,23 +246,21 @@ rows = [["Fabrieken"] + [EXPOSURE_COLS[i] for i in ec]] + [[n] + [vs[i] for i in
 fills = {(r + 1, j + 1): RISK[EXPOSURE[r][1][ec[j]].split(" /")[0]] for r in range(3) for j in range(3)}
 tb(sl, 8.4, 1.75, 4.38, 0.6, [[("Kans / impact cyberaanval via de IT/OT-grens", True, INK)]], size=13, margin=0)
 table(sl, 8.4, 2.35, 4.38, rows, [1.5, 1, 1, 1], size=11.5, row_h=0.5, fills=fills)
-tb(sl, 8.4, 4.6, 4.38, 1.6, ["Na 2027 draagt geen fabriek nog hoog/hoog. De impact blijft hoog: daarom horen incidentrespons en herstel bij de basis."], size=14, margin=0)
+tb(sl, 8.4, 4.6, 4.38, 1.6, ["Na 2027 draagt geen fabriek nog hoog/hoog. De impact daalt naar middel zodra zones per lijn, getest herstel en de XP-migratie staan (eind 2029)."], size=14, margin=0)
 
 # 7
 sl = base(7, "05 · Future state architecture & IT org design", "Besturing blijft lokaal, intelligentie centraal, met een harde grens ertussen", notes[7])
-arch = [("Level 5 · Extern", "OEM's en servicepartners · clouddiensten. Alleen via de centrale jump-host, tijdelijk en gelogd; tunnels dicht na test met die leverancier.", "CISO"),
-        ("Level 4 · Groep", "Groepsplatform data en AI (cloud): MQTT · lakehouse · ISA-95-datamodel met één OEE-definitie · MLOps met ondertekende modellen · OEE-cockpit · Maximo-koppeling (2027) · SOC · centrale jump-host", "Group IT"),
-        ("Level 3.5 · IDMZ", "Industriële DMZ per fabriek, de enige brug tussen IT en OT: firewallpaar (al in Q1–Q2 als toegangsfirewall), broker, staging (de edge haalt op, de cloud duwt niets). In 2027 in alle tien fabrieken.", "Groepsstandaard; CISO keurt conduits"),
-        ("Level 3 · Fabriek", "Lokale MES · edge · historian. Draait door bij uitval; passieve OT-monitoring naar de SOC; offline back-ups; testopstelling per lijnklasse.", "Fabriek"),
-        ("Level 0–2 · Lijn", "PLC, SCADA en safety (SIS) blijven lokaal en autonoom. 18 XP-lijnen in 2027 in een eigen cel geïsoleerd. Categorie B: vaste PLC-functie, één schrijfverbinding, fail-safe.", "Fabriek / OT, go/no-go")]
-table(sl, L, 1.75, 7.2, [["Niveau", "Laag", "Eigenaar"]] + [list(a) for a in arch], [1.35, 4.5, 1.35], size=10.5, row_h=0.8)
-tb(sl, 7.95, 1.75, 4.83, 0.75, [[("Hybride en federatief. ", True, INK), ("Cloud-centraal faalt op continuïteit; lokaal per fabriek faalt op schaal.", False, INK)]], size=13, fill=BLUE10, margin=0.1)
-tb(sl, 7.95, 2.6, 4.83, 0.35, [[("Hoe ver AI gaat", True, INK)]], size=13, margin=0)
-ai = [["AI-actie", "Nu", "Naar B?"], ["Voorspellend onderhoud", "A · adviseert", "Nee"], ["Live OEE", "A · informeert", "Nee"],
-      ["AI-kwaliteit: afkeuren", "A · adviseert", "Ja, vanaf 2029, per lijn bij G2"], ["AI-energie: schakelen", "A · adviseert", "Alleen klimaat, licht, stand-by"],
-      ["Onderhoudsassistent", "A · informeert", "Nee, nooit besturing"]]
-table(sl, 7.95, 2.95, 4.83, ai, [1.8, 1.3, 1.73], size=11.5, row_h=0.45)
-tb(sl, 7.95, 5.85, 4.83, 1.0, ["A: AI adviseert, mens beslist. B: vaste PLC-functie met harde grenzen; AI geeft alleen een vrijgavesignaal via één schrijfverbinding; bij uitval draait de PLC lokaal. Safety, OT-change en CISO keuren bindend goed, dan de plantmanager per lijn."], size=11.5, color=GRAY, margin=0)
+rows = [["Niveau", "Vandaag (as-is)", "Doel 2029"]] + [list(r) for r in ARCH_COMPARE]
+fills = {(4, 1): RGBColor(0xFF, 0xF1, 0xF1), (4, 2): BLUE10}  # rows are 1-based after the header; IDMZ is row 3
+fills = {(3, 1): RGBColor(0xFF, 0xF1, 0xF1), (3, 2): BLUE10}
+gt = table(sl, L, 1.85, W, rows, [1.6, 5.1, 5.1], size=13.5, row_h=0.72, fills=fills)
+for j, col in ((1, GRAY), (2, BLUE80)):
+    c = gt.cell(0, j); c.fill.solid(); c.fill.fore_color.rgb = col
+    for r in c.text_frame.paragraphs[0].runs:
+        r.font.color.rgb = WHITE
+bar(sl, L, 6.25, 0.05, BLUE, 0.6)
+tb(sl, L + 0.05, 6.25, W - 0.05, 0.6, [[("Hybride en federatief. ", True, INK), ("Cloud-centraal faalt op continuïteit, lokaal per fabriek faalt op schaal. Alles van IT naar OT is ondertekend en offline getest; de edge haalt op, terugdraaien kan altijd.", False, INK)]],
+   size=13, fill=BLUE10, margin=0.1, anchor=MSO_ANCHOR.MIDDLE)
 
 # 8
 sl = base(8, "05 · Future state architecture & IT org design", "Een centraal team plus een champion in elke fabriek; wat de machines raakt, bouwen we zelf", notes[8])
@@ -262,22 +278,36 @@ tb(sl, L + W / 2 + 0.2, 3.9, W / 2 - 0.2, 2.8, [[("Leerpad: ", True, INK), ("202
 
 # 9
 sl = base(9, "06 · Program structure & roadmap", "Eerst een fundamentjaar, dan twee batches achter poorten", notes[9])
-rows = [["", "2027 · Fundament & bewijzen", "2028 · Opschalen & standaardiseren", "2029 · Optimaliseren & uitbreiden"]]
-for n, t, cells in ROADMAP_CELLS:
-    rows.append([f"{n} {t}"] + [f"{a}\n{b}" for a, b in cells])
-rows.append(["Uitrol", f"Securitybasis 10 fabrieken + batch 1 (Q3): pilot + 2 fabrieken, 30 lijnen · tranche € {m(IY[0])} mln · besluit Raad 16 dec 2026",
-             f"Volgende batches · 7 fabrieken, 72 lijnen, Q2–Q4 · € {m(IY[1])} mln · ◆ Poort 1 dec 2027",
-             f"Legacy-batch · 18 lijnen, geïsoleerd sinds 2027, nu migreren · € {m(IY[2])} mln · ◆ Poort 2 dec 2028"])
-gt = table(sl, L, 1.35, W, rows, [1.7, 3.4, 3.4, 3.4], size=11, row_h=0.6)
+rows = [["Werkstroom"] + [f"{y} · {t}" for y, t in ROADMAP_YEARS]]
+for n_, t, cells in ROADMAP_CELLS:
+    rows.append([f"{n_} {t}"] + [f"{a}\n{b}" for a, b in cells])
+rows.append(["Uitrol en financiering"] + [f"{a}\n{b}" for a, b in roadmap_funding()])
+gt = table(sl, L, 1.75, W, rows, [1.5, 3.47, 3.47, 3.47], size=8.5, row_h=0.36)
 for j, col in enumerate([BLUE80, BLUE80, BLUE70, INK]):
-    if j:
-        c = gt.cell(0, j); c.fill.solid(); c.fill.fore_color.rgb = col
-        for r in c.text_frame.paragraphs[0].runs:
-            r.font.color.rgb = WHITE
+    c = gt.cell(0, j); c.fill.solid(); c.fill.fore_color.rgb = col
+    for r in c.text_frame.paragraphs[0].runs:
+        r.font.color.rgb = WHITE
 for j in range(1, 4):
     c = gt.cell(6, j); c.fill.solid(); c.fill.fore_color.rgb = BLUE10
-tb(sl, L, 6.45, W, 0.45, [[("SAFe-LEVERCYCLUS  ", True, WHITE), ("Prioriteren → PI-plan → Bouwen → Valideren → Meten → Leren → Aanpassen · Poortuitkomst: doorgaan • aanpassen • opschalen • stoppen", False, WHITE)]],
-   size=12, fill=INK, margin=0.08, anchor=MSO_ANCHOR.MIDDLE)
+# Gantt: label column + 12 quarters
+gy, lw = 5.0, 1.5
+qw = (W - lw) / 12
+tb(sl, L, gy - 0.3, 4, 0.28, [[("Uitrolplanning", True, INK)]], size=11, margin=0)
+tb(sl, L + 4, gy - 0.3, W - 4, 0.28, [GANTT_MILESTONES], size=9.5, color=GRAY, margin=0, align=PP_ALIGN.RIGHT)
+for i, (y, _) in enumerate(ROADMAP_YEARS):
+    tb(sl, L + lw + i * 4 * qw, gy, 4 * qw - 0.02, 0.22, [[(y, True, WHITE)]], size=9.5, fill=[BLUE80, BLUE70, INK][i], margin=0.02, align=PP_ALIGN.CENTER)
+for k in range(12):
+    tb(sl, L + lw + k * qw, gy + 0.24, qw - 0.02, 0.2, [f"Q{k % 4 + 1}"], size=8, color=GRAY, fill=LAYER2, margin=0.01, align=PP_ALIGN.CENTER)
+STY = {"f": (RGBColor(0xD0, 0xE2, 0xFF), BLUE80), "b": (BLUE, WHITE), "w": (FLAGBG, FLAG), "l": (LAYER2, INK)}
+for r_, (label, bars) in enumerate(GANTT):
+    y = gy + 0.46 + r_ * 0.26
+    tb(sl, L, y, lw - 0.03, 0.25, [[(label, True, INK)]], size=9.5, fill=LAYER, margin=0.04, anchor=MSO_ANCHOR.MIDDLE)
+    bar(sl, L + lw, y + 0.25, W - lw, LAYER2, 0.005)
+    for st, sp, txt, sty in bars:
+        f_, c_ = STY[sty]
+        tb(sl, L + lw + st * qw + 0.02, y + 0.02, sp * qw - 0.04, 0.21, [[(txt, True, c_)]], size=8.5, fill=f_, margin=0.01, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
+tb(sl, L, 6.62, W, 0.3, [[(SAFE_LINE[0], False, WHITE)]], size=9.5, fill=INK, margin=0.06, anchor=MSO_ANCHOR.MIDDLE)
+tb(sl, L + W / 2, 6.62, W / 2, 0.3, [[(SAFE_LINE[1], False, WHITE)]], size=9.5, margin=0.06, anchor=MSO_ANCHOR.MIDDLE, align=PP_ALIGN.RIGHT)
 
 # 10
 sl = base(10, "06 · Program structure & roadmap", "Onze vraag: neem vandaag de vijf besluiten, dan start de securitybasis in januari", notes[10])
@@ -287,6 +317,30 @@ sw = (W - 0.45) / 4
 for i, (h, t) in enumerate(strip):
     tb(sl, L + i * (sw + 0.15), 1.7, sw, 0.85, [[(h, True, INK), (t, False, INK)]], size=12.5, fill=LAYER, margin=0.08)
 decisions(sl, 2.75, 13.5, 4.2)
+
+# Appendices A1–A5 (round 3)
+sl = base("A1")
+rows = [["#", "Bron", "Gebruikt voor", "Controle 10 dec 2026"]] + [[str(i), a.replace("<i>", "").replace("</i>", "").replace("&amp;", "&"), b, c + (": " + d if d else "")]
+                                                               for i, (a, b, _, c, d) in enumerate(SOURCES_CHECK, 1)]
+table(sl, L, 1.8, W, rows, [0.35, 3.6, 3.2, 4.6], size=10, row_h=0.34)
+
+sl = base("A2")
+bas = MODEL["basis"]
+table(sl, L, 1.8, W, [["Aanname", "Label", "Onderbouwing"]] + [list(r) for r in bas], [2.8, 0.9, 8.1], size=9, row_h=0.33)
+tb(sl, L, 6.65, W, 0.32, [f"Gevoeligste aanname: het verkoopbare deel. 60% geeft {m(B['payback'])} jaar terugverdientijd, 25% {jr(S['verkoopbaar_25']['payback'])}, 0% {jr(S['verkoopbaar_0']['payback'])}."], size=11, fill=FLAGBG, margin=0.06)
+
+sl = base("A3")
+g1, g2 = MODEL["gates"]
+rows = [["", f"{g1['gate']} · {g1['when']} · {g1['releases']} € {m(g1['amount'])} mln", f"{g2['gate']} · {g2['when']} · {g2['releases']} € {m(g2['amount'])} mln"]]
+rows += [[k.capitalize(), "\n".join("• " + x for x in g1[k]), "\n".join("• " + x for x in g2[k])] for k in ("waarde", "risico", "gereedheid")]
+table(sl, L, 1.8, W, rows, [1.3, 5.25, 5.25], size=10.5, row_h=0.4)
+
+sl = base("A4")
+table(sl, L, 1.8, W, [["#", "Risico", "Kans", "Impact", "Maatregel", "COBIT 2019"]] + [list(r) for r in RISKS], [0.35, 2.4, 0.75, 0.75, 3.6, 3.9], size=9.5, row_h=0.42)
+
+sl = base("A5")
+table(sl, L, 1.8, W, [["AI-actie", "Categorie nu", "Wie beslist en handelt", "Naar categorie B?"]] + [list(r) for r in AI_ROWS], [2.6, 1.6, 3.8, 3.8], size=10.5, row_h=0.5)
+tb(sl, L, 5.9, W, 0.9, [[("Route naar B. ", True, INK), ("De AI schrijft nooit zelf in de PLC: OT bouwt een vaste PLC-functie met harde grenzen; de AI geeft alleen een vrijgavesignaal via één bewaakte schrijfverbinding. Alleen omkeerbaar, nooit aan safety-systemen, na minstens drie maanden bewijs in A. Safety, OT-change en CISO keuren bindend goed; daarna beslist de plantmanager per lijn bij G2.", False, INK)]], size=11.5, margin=0)
 
 out = os.path.join(EXPORTS, "buderus-board-deck-google.pptx")
 prs.save(out)

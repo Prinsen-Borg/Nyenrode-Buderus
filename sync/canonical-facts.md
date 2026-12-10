@@ -33,7 +33,7 @@ Model figures come from `deliverables/business-case/model_v7.py` → `sync/model
 |---|---|---|
 | Title | Buderus ICT-roadmap 2027–2029 | group input |
 | Outcomes | hogere OEE • minder stilstand • betere kwaliteit • lagere kosten | group input |
-| Phases | **2027 Fundament & bewijzen** (was Bewijzen & leren; OI-R2-01) · 2028 Opschalen & standaardiseren · 2029 Optimaliseren & uitbreiden | group input + C1 |
+| Phases | **2027 Bouwen en valideren** (round 3, group slide of 8 Dec 2026; was Fundament & bewijzen, before that Bewijzen & leren; OI-R2-01 closed) · 2028 Opschalen & standaardiseren · 2029 Optimaliseren & uitbreiden | group input + C1 |
 | 2027 security baseline (all 10 plants, tranche 1) | Passive OT monitoring; cell isolation of the 18 XP lines; IDMZ in all 10 plants; central redundant jump host with an access firewall per plant from Q2, tested with suppliers, then tunnels closed (Q2–Q3); offline backups with tested restore; NIS2 measures | C1, C7, C12, C15, C17 |
 | Batch 1 | Pilot plant + 2 plants, 30 standard lines; PdM + live OEE; **live Q3 2027** | group input + C1 |
 | Volgende batches | 7 plants, 72 standard lines; **live Q2–Q4 2028** | group input + C1 |
