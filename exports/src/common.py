@@ -408,7 +408,7 @@ assert len(BASIS) == len(MODEL["basis"])
 GATES = [
     dict(gate="Gate 1", when="December 2027", releases="tranche 2", batch="next batches (7 plants, 72 lines)",
          value=["OEE baseline with the group definition in all 10 plants", "Accuracy of maintenance alerts ≥ 70% over ≥ 3 months (batch 1)",
-                "≥ 60% of confirmed alerts become a work order in Maximo", "OEE on batch 1 lines ≥ +1 point against the baseline",
+                "≥ 60% of confirmed alerts become a work order in Maximo (in the pilot plant: in its own maintenance system until Maximo is connected)", "OEE on batch 1 lines ≥ +1 point against the baseline",
                 "Sales confirms the 2028 volume plan with a sellable share ≥ 50%; Finance validates"],
          risk=["No OT incident caused by the programme, shown by OT monitoring in all 10 plants",
                "18 XP lines isolated, or a signed time-bound risk acceptance with compensating measures",
@@ -485,5 +485,6 @@ GLOSSARY = [
     ("COBIT 2019", "ISACA framework of governance and management objectives (codes such as APO13 or BAI06), used to give each risk an owner."),
     ("IEC 62443", "International standard for OT security: zones, conduits and target security levels (SL-T)."),
     ("Category A / B", "A = AI advises, a person acts. B = after proof, a fixed PLC function acts automatically on an AI release signal."),
+    ("OEM / WACC / V7", "OEM = original equipment manufacturer, the machine supplier; WACC = weighted average cost of capital; V7 = version 7 of our business case."),
     ("Labels", "case = stated in the case description; group = group input still to be confirmed; assumption = our own estimate with its basis."),
 ]

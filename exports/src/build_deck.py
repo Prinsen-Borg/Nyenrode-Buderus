@@ -122,7 +122,7 @@ c1 = f"""
   <li><b>The pilot does not scale by itself.</b> It runs as a stand-alone sandbox on one plant's systems {G}.</li>
   <li>OT is business-critical, not all equipment is easy to connect, and plants are wary of changes that touch production {C}.</li>
   <li>Plant networks are flat, suppliers use their own remote tunnels and 18 lines run on Windows XP {G}.</li>
-  <li>There is a clear gap in data, AI and OT/IT skills {C}; the EU cyber law NIS2 makes the Board accountable since August 2026.</li>
+  <li>There is a clear gap in data, AI and OT/IT skills {C}; the EU cyber law NIS2 (in Dutch law since August 2026) makes the Board accountable.</li>
   <li>The CFO wants to see cost, payback and risk {C}.</li></ul></div>
  <div class="card rec"><h3>Recommendation</h3><ul>
   <li><b>Standardise the digital foundation at group level;</b> plants apply it within their own OT, safety and continuity limits.</li>
@@ -176,7 +176,7 @@ c3 = f"""
  <div class="flag" style="margin-top:8px;font-size:15.5px;line-height:1.3"><b>How the €{m(D['full_runrate'])}m is built (assumptions; the case gives no pilot figures):</b> OEE from {OEE_B}% to {OEE_T}% adds {D['oee']['capacity']*100:.1f}% capacity; 60% of it sold at 47% margin = €{m(LV['output'])}m. Plus maintenance €{m(LV['onderhoud'])}m, scrap €{m(LV['kwaliteit'])}m, energy €{m(LV['energie'])}m. Net cash out if we stop at gate 1: €{m(ST['exposure'])}m; the security baseline stays.</div></div>
 </div>"""
 SL.append(slide(3, "03 · Business case & opportunities", f"{INV} pays back in {m(B['payback'])} years, but only if Sales actually sells the extra volume", c3,
-                sub="Business case V7, €m, 2027–2031, NPV at 8%; the case gives no pilot figures, so all benefits are assumptions"))
+                sub="Business case V7, €m, 2027–2031, NPV at 8%; cash flow includes running costs (€5.1m in 2027, €9.4m a year from 2030); all benefits are assumptions"))
 
 # 4 · use cases ---------------------------------------------------------------------
 c4 = f"""
@@ -191,7 +191,7 @@ c4 = f"""
   <p class="b" style="margin-top:12px;font-size:21px"><b>One OEE definition:</b> availability × performance × quality over planned time. <b>AI Canvas:</b> the AI predicts, the planner confirms, Maximo creates the work order.</p></div>
  <div><div style="font-size:22px;font-weight:600;margin-bottom:8px">Gartner trends 2026: our top 3</div>
   <ul class="b" style="font-size:21.5px">
-   <li><b>Physical AI</b>: condition monitoring now; automatic action only along the AI table</li>
+   <li><b>Physical AI</b>: condition monitoring now; automatic action only along the AI autonomy table (A5)</li>
    <li><b>AI Security Platforms</b>: secure the models on 120 lines; adds to OT segmentation</li>
    <li><b>Domain-Specific Language Models</b>: maintenance knowledge for technicians, never for machine control</li></ul>
   <p class="src">Selected from ten trends (Gartner, 2025); the reasoning per trend is in appendix C of the paper.</p></div>
@@ -230,7 +230,7 @@ c6 = ('<div class="grid2" style="grid-template-columns:1.45fr 1fr;gap:24px"><div
               for n, vs in EXPOSURE) + "</table>"
       '<p class="b" style="font-size:19.5px;margin-top:10px">After 2027 no plant is still high/high. Impact drops to medium once zones per line, tested recovery and the XP migration are in place (end 2029).</p></div></div>')
 SL.append(slide(6, "04 · IT governance, risk & compliance", "The security baseline takes every plant out of high/high in 2027 and brings the cyber risk to low/medium by end 2029", c6,
-                sub="Six risks named in the case, each with a measure and a COBIT 2019 objective; on the right the likelihood/impact of an attack via the IT/OT boundary"))
+                sub="Six key risk areas (from the case, plus NIS2), each with a measure and a COBIT 2019 objective; on the right the likelihood/impact of an attack via the IT/OT boundary"))
 
 # 7 · architecture ------------------------------------------------------------------------
 c7 = f"""
@@ -311,7 +311,7 @@ SL.append(slide("A5", "Appendix · AI autonomy (decision 4)",
                 sub="Category per use case and the conditions for automatic action; the same table as in the paper, §5", h1cls="one"))
 
 half = (len(GLOSSARY) + 1) // 2
-gl = lambda rows: ('<table class="ap gl" style="font-size:12.4px;line-height:1.13"><tr><th style="width:22%">Term</th><th>Meaning</th></tr>' +
+gl = lambda rows: ('<table class="ap gl" style="font-size:12.2px;line-height:1.12"><tr><th style="width:22%">Term</th><th>Meaning</th></tr>' +
                    "".join(f"<tr><td><b>{a}</b></td><td>{b}</td></tr>" for a, b in rows) + "</table>")
 a6 = f'<div class="grid2" style="gap:20px">{gl(GLOSSARY[:half])}{gl(GLOSSARY[half:])}</div>'
 SL.append(slide("A6", "Appendix · Glossary",

@@ -34,4 +34,14 @@
 
 ## Cold reader, second pass
 
-See the end of this file (added after the second run).
+- Clear now: the pilot and why it does not scale by itself, the recommendation, the money released today (€21.1m, then €24.4m and €9.8m after the gates), next steps and dates. The A6 glossary covered most terms.
+- Still partly clear: what Buderus makes and where it is based; why act now (the cost of a one-year delay sits only in the sensitivity table).
+- Fixed after the second pass: running costs named on slide 3; NIS2 "in Dutch law"; slide 6 says "key risk areas (from the case, plus NIS2)"; "AI autonomy table (A5)"; Siemens and Microsoft added to the APA list; gate 1 Maximo criterion allows the pilot plant's own maintenance system; OEM / WACC / V7 in the glossary.
+
+## Open points for the group
+
+1. The size of the budget the Supervisory Board approved is not in the case. Do we name an amount (assumption) next to the €55.3m?
+2. Who pays the running costs (€5.1m in 2027 to €9.4m a year)? Now only shown in the business case.
+3. The €7.6m security baseline cannot be rebuilt from the 2027 security lines in appendix G (they add up to about €8.3–8.7m). Finance or the model owner should reconcile it in `sync/model-v7.json`.
+4. Gate 1 requires OEM tunnels closed "where tested", while the first-100-days plan says all tunnels close by end Q3 2027. Pick one.
+5. What Buderus makes and where it is based (the case only says "energy sector"); we assume Dutch NIS2 law applies.
