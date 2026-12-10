@@ -3,3 +3,4 @@ dist/
 dist-single/
 review/shots/
 review/frames/
+fallback/*.mp4

@@ -1,0 +1,2481 @@
+{
+ "steps": [
+  {
+   "scene": "lobby",
+   "step": 1,
+   "items": [
+    "Case 3 · Digital transformation at Buderus",
+    "One digital foundation, local control",
+    "CIO Point of View · Executive Board, 16 December 2026",
+    "Group 3 · Advanced IT no. 15 · Nyenrode",
+    "Fictional case for teaching purposes",
+    "Press any key"
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 0,
+   "items": []
+  },
+  {
+   "scene": "film",
+   "step": 1,
+   "items": []
+  },
+  {
+   "scene": "film",
+   "step": 2,
+   "items": [
+    "It began with one signal."
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 3,
+   "items": [
+    "It began with one signal.",
+    "Pilot plant · sensor data · online",
+    "case"
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 4,
+   "items": [
+    "It began with one signal.",
+    "Pilot plant · sensor data · online",
+    "case"
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 5,
+   "items": []
+  },
+  {
+   "scene": "film",
+   "step": 6,
+   "items": [
+    "One digital foundation, local control"
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 7,
+   "items": [
+    "One digital foundation, local control",
+    "CIO Point of View · Executive Board, 16 December 2026"
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 8,
+   "items": [
+    "One digital foundation, local control",
+    "CIO Point of View · Executive Board, 16 December 2026"
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 9,
+   "items": [
+    "One digital foundation, local control",
+    "CIO Point of View · Executive Board, 16 December 2026"
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 10,
+   "items": [
+    "One digital foundation, local control",
+    "CIO Point of View · Executive Board, 16 December 2026"
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 11,
+   "items": []
+  },
+  {
+   "scene": "film",
+   "step": 12,
+   "items": [
+    "Standardise for the group. Respect every plant."
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 13,
+   "items": [
+    "Standardise for the group. Respect every plant.",
+    "10 plants · 120 lines",
+    "group"
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 14,
+   "items": [
+    "Standardise for the group. Respect every plant.",
+    "10 plants · 120 lines",
+    "group"
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 15,
+   "items": [
+    "Standardise for the group. Respect every plant.",
+    "10 plants · 120 lines",
+    "group"
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 16,
+   "items": [
+    "Standardise for the group. Respect every plant.",
+    "10 plants · 120 lines",
+    "group"
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 17,
+   "items": []
+  },
+  {
+   "scene": "film",
+   "step": 18,
+   "items": [
+    "The pilot proved what sensor data can do."
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 19,
+   "items": [
+    "The pilot proved what sensor data can do.",
+    "Predictive maintenance · availability · quality",
+    "case"
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 20,
+   "items": [
+    "The pilot proved what sensor data can do.",
+    "Predictive maintenance · availability · quality",
+    "case"
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 21,
+   "items": [
+    "The pilot proved what sensor data can do.",
+    "Predictive maintenance · availability · quality",
+    "case",
+    "Alert",
+    "→ Planner confirms"
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 22,
+   "items": [
+    "The pilot proved what sensor data can do.",
+    "Predictive maintenance · availability · quality",
+    "case",
+    "Alert",
+    "→ Planner confirms",
+    "→ Work order"
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 23,
+   "items": []
+  },
+  {
+   "scene": "film",
+   "step": 24,
+   "items": [
+    "But it does not scale by itself."
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 25,
+   "items": [
+    "But it does not scale by itself.",
+    "Flat networks · supplier tunnels · 18 lines on Windows XP",
+    "group"
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 26,
+   "items": [
+    "But it does not scale by itself.",
+    "Flat networks · supplier tunnels · 18 lines on Windows XP",
+    "group"
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 27,
+   "items": [
+    "But it does not scale by itself.",
+    "Flat networks · supplier tunnels · 18 lines on Windows XP",
+    "group"
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 28,
+   "items": []
+  },
+  {
+   "scene": "film",
+   "step": 29,
+   "items": [
+    "Shared foundation. Local control."
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 30,
+   "items": [
+    "Shared foundation. Local control.",
+    "Group data and AI platform",
+    "Machine control stays local"
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 31,
+   "items": [
+    "Shared foundation. Local control.",
+    "Group data and AI platform",
+    "OT-DMZ in every plant",
+    "Machine control stays local"
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 32,
+   "items": [
+    "Shared foundation. Local control.",
+    "Group data and AI platform",
+    "OT-DMZ in every plant",
+    "Machine control stays local"
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 33,
+   "items": [
+    "Shared foundation. Local control.",
+    "Group data and AI platform",
+    "OT-DMZ in every plant",
+    "Machine control stays local"
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 34,
+   "items": [
+    "Shared foundation. Local control.",
+    "Group data and AI platform",
+    "OT-DMZ in every plant",
+    "Machine control stays local"
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 35,
+   "items": [
+    "Shared foundation. Local control.",
+    "Group data and AI platform",
+    "OT-DMZ in every plant",
+    "Machine control stays local"
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 36,
+   "items": []
+  },
+  {
+   "scene": "film",
+   "step": 37,
+   "items": [
+    "0"
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 38,
+   "items": [
+    "0",
+    "2027",
+    "2028",
+    "2029",
+    "2030",
+    "2031",
+    "€55.3m. Three tranches. Each behind a gate."
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 39,
+   "items": [
+    "0",
+    "2027",
+    "2028",
+    "2029",
+    "2030",
+    "2031",
+    "€15.2m",
+    "Today",
+    "€55.3m. Three tranches. Each behind a gate."
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 40,
+   "items": [
+    "0",
+    "2027",
+    "2028",
+    "2029",
+    "2030",
+    "2031",
+    "€21.1m",
+    "Today",
+    "€55.3m. Three tranches. Each behind a gate."
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 41,
+   "items": [
+    "0",
+    "2027",
+    "2028",
+    "2029",
+    "2030",
+    "2031",
+    "€21.1m",
+    "€23.4m",
+    "Today",
+    "Gate 1 · Dec 2027",
+    "€55.3m. Three tranches. Each behind a gate."
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 42,
+   "items": [
+    "0",
+    "2027",
+    "2028",
+    "2029",
+    "2030",
+    "2031",
+    "€21.1m",
+    "€24.4m",
+    "Today",
+    "Gate 1 · Dec 2027",
+    "Gate 2 · Dec 2028",
+    "€55.3m. Three tranches. Each behind a gate."
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 43,
+   "items": [
+    "0",
+    "2027",
+    "2028",
+    "2029",
+    "2030",
+    "2031",
+    "€21.1m",
+    "€24.4m",
+    "€9.8m",
+    "Today",
+    "Gate 1 · Dec 2027",
+    "Gate 2 · Dec 2028",
+    "€55.3m. Three tranches. Each behind a gate."
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 44,
+   "items": [
+    "0",
+    "2027",
+    "2028",
+    "2029",
+    "2030",
+    "2031",
+    "€21.1m",
+    "€24.4m",
+    "€9.8m",
+    "Today",
+    "Gate 1 · Dec 2027",
+    "Gate 2 · Dec 2028",
+    "€55.3m. Three tranches. Each behind a gate."
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 45,
+   "items": [
+    "0",
+    "2027",
+    "2028",
+    "2029",
+    "2030",
+    "2031"
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 46,
+   "items": [
+    "0",
+    "2027",
+    "2028",
+    "2029",
+    "2030",
+    "2031",
+    "Cumulative net cash flow, €m, incl. running costs",
+    "assumption"
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 47,
+   "items": [
+    "0",
+    "2027",
+    "2028",
+    "2029",
+    "2030",
+    "2031",
+    "Batch 1 live",
+    "Cumulative net cash flow, €m, incl. running costs",
+    "assumption"
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 48,
+   "items": [
+    "0",
+    "2027",
+    "2028",
+    "2029",
+    "2030",
+    "2031",
+    "Batch 1 live",
+    "Next batches",
+    "Deepest point −€30.6m",
+    "Cumulative net cash flow, €m, incl. running costs",
+    "assumption"
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 49,
+   "items": [
+    "0",
+    "2027",
+    "2028",
+    "2029",
+    "2030",
+    "2031",
+    "Batch 1 live",
+    "Next batches",
+    "Legacy batch",
+    "Deepest point −€30.6m",
+    "Cumulative net cash flow, €m, incl. running costs",
+    "assumption"
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 50,
+   "items": [
+    "0",
+    "2027",
+    "2028",
+    "2029",
+    "2030",
+    "2031",
+    "Batch 1 live",
+    "Next batches",
+    "Legacy batch",
+    "Deepest point −€30.6m",
+    "Payback",
+    "Payback in 2.8 years.",
+    "Cumulative net cash flow, €m, incl. running costs",
+    "assumption"
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 51,
+   "items": [
+    "0",
+    "2027",
+    "2028",
+    "2029",
+    "2030",
+    "2031",
+    "Batch 1 live",
+    "Next batches",
+    "Legacy batch",
+    "Deepest point −€30.6m",
+    "Payback",
+    "Payback in 2.9 years.",
+    "Cumulative net cash flow, €m, incl. running costs",
+    "assumption"
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 52,
+   "items": [
+    "0",
+    "2027",
+    "2028",
+    "2029",
+    "2030",
+    "2031",
+    "Batch 1 live",
+    "Next batches",
+    "Legacy batch",
+    "Deepest point −€30.6m",
+    "Payback",
+    "€98.8m by 2031",
+    "Payback in 2.9 years.",
+    "Cumulative net cash flow, €m, incl. running costs",
+    "assumption"
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 53,
+   "items": [
+    "0",
+    "2027",
+    "2028",
+    "2029",
+    "2030",
+    "2031",
+    "Batch 1 live",
+    "Next batches",
+    "Legacy batch",
+    "Deepest point −€30.6m",
+    "Payback",
+    "€98.8m by 2031",
+    "Payback in 2.9 years.",
+    "Cumulative net cash flow, €m, incl. running costs",
+    "assumption"
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 54,
+   "items": [
+    "0",
+    "2027",
+    "2028",
+    "2029",
+    "2030",
+    "2031",
+    "Batch 1 live",
+    "Next batches",
+    "Legacy batch",
+    "Deepest point −€30.6m",
+    "Payback",
+    "€98.8m by 2031",
+    "Payback in 2.9 years.",
+    "Cumulative net cash flow, €m, incl. running costs",
+    "assumption"
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 55,
+   "items": [
+    "0",
+    "2027",
+    "2028",
+    "2029",
+    "2030",
+    "2031",
+    "Batch 1 live",
+    "Next batches",
+    "Legacy batch",
+    "Deepest point −€30.6m",
+    "Payback",
+    "€98.8m by 2031",
+    "Payback in 2.9 years.",
+    "Cumulative net cash flow, €m, incl. running costs",
+    "assumption"
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 56,
+   "items": [
+    "0",
+    "2027",
+    "2028",
+    "2029",
+    "2030",
+    "2031",
+    "Batch 1 live",
+    "Next batches",
+    "Legacy batch",
+    "Deepest point −€30.6m",
+    "Payback",
+    "€98.8m by 2031",
+    "Cumulative net cash flow, €m, incl. running costs",
+    "assumption"
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 57,
+   "items": [
+    "0",
+    "2027",
+    "2028",
+    "2029",
+    "2030",
+    "2031",
+    "Batch 1 live",
+    "Next batches",
+    "Legacy batch",
+    "Deepest point −€30.6m",
+    "Payback",
+    "€98.8m by 2031",
+    "Cumulative net cash flow, €m, incl. running costs",
+    "assumption",
+    "€14.8m",
+    "benefits per year from 2030",
+    "assumption",
+    "Only if Sales sells the extra volume."
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 58,
+   "items": [
+    "0",
+    "2027",
+    "2028",
+    "2029",
+    "2030",
+    "2031",
+    "Batch 1 live",
+    "Next batches",
+    "Legacy batch",
+    "Deepest point −€30.6m",
+    "Payback",
+    "€98.8m by 2031",
+    "Cumulative net cash flow, €m, incl. running costs",
+    "assumption",
+    "€57.7m",
+    "benefits per year from 2030",
+    "assumption",
+    "€64.4m",
+    "NPV 2027–2031 at 8%",
+    "assumption",
+    "Only if Sales sells the extra volume."
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 59,
+   "items": [
+    "0",
+    "2027",
+    "2028",
+    "2029",
+    "2030",
+    "2031",
+    "Batch 1 live",
+    "Next batches",
+    "Legacy batch",
+    "Deepest point −€30.6m",
+    "Payback",
+    "€98.8m by 2031",
+    "Cumulative net cash flow, €m, incl. running costs",
+    "assumption",
+    "€57.8m",
+    "benefits per year from 2030",
+    "assumption",
+    "€66.6m",
+    "NPV 2027–2031 at 8%",
+    "assumption",
+    "Only if Sales sells the extra volume."
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 60,
+   "items": [
+    "0",
+    "2027",
+    "2028",
+    "2029",
+    "2030",
+    "2031",
+    "Batch 1 live",
+    "Next batches",
+    "Legacy batch",
+    "Deepest point −€30.6m",
+    "Payback",
+    "€98.8m by 2031",
+    "Cumulative net cash flow, €m, incl. running costs",
+    "assumption",
+    "€57.8m",
+    "benefits per year from 2030",
+    "assumption",
+    "€66.6m",
+    "NPV 2027–2031 at 8%",
+    "assumption",
+    "Only if Sales sells the extra volume."
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 61,
+   "items": [
+    "0",
+    "2027",
+    "2028",
+    "2029",
+    "2030",
+    "2031",
+    "Batch 1 live",
+    "Next batches",
+    "Legacy batch",
+    "Deepest point −€30.6m",
+    "Payback",
+    "€98.8m by 2031",
+    "Cumulative net cash flow, €m, incl. running costs",
+    "assumption",
+    "€57.8m",
+    "benefits per year from 2030",
+    "assumption",
+    "€66.6m",
+    "NPV 2027–2031 at 8%",
+    "assumption",
+    "Only if Sales sells the extra volume."
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 62,
+   "items": []
+  },
+  {
+   "scene": "film",
+   "step": 63,
+   "items": [
+    "2027: a security baseline in all ten plants."
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 64,
+   "items": [
+    "2027: a security baseline in all ten plants."
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 65,
+   "items": [
+    "2027: a security baseline in all ten plants.",
+    "Cyber risk: high / high today · low / medium by end 2029"
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 66,
+   "items": [
+    "2027: a security baseline in all ten plants.",
+    "Cyber risk: high / high today · low / medium by end 2029"
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 67,
+   "items": [
+    "2027: a security baseline in all ten plants.",
+    "Cyber risk: high / high today · low / medium by end 2029"
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 68,
+   "items": []
+  },
+  {
+   "scene": "film",
+   "step": 69,
+   "items": [
+    "Value, risk, readiness. The plant keeps a veto.",
+    "Value",
+    "Risk"
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 70,
+   "items": [
+    "Gate",
+    "Value, risk, readiness. The plant keeps a veto.",
+    "Value",
+    "Risk",
+    "Readiness"
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 71,
+   "items": [
+    "Gate",
+    "Value, risk, readiness. The plant keeps a veto.",
+    "Value",
+    "Risk",
+    "Readiness"
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 72,
+   "items": [
+    "Gate",
+    "Value, risk, readiness. The plant keeps a veto.",
+    "Value",
+    "Risk",
+    "Readiness",
+    "Plant manager: go/no-go"
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 73,
+   "items": []
+  },
+  {
+   "scene": "film",
+   "step": 74,
+   "items": [
+    "What touches the machines, we build ourselves."
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 75,
+   "items": [
+    "Central team",
+    "What touches the machines, we build ourselves."
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 76,
+   "items": [
+    "Central team",
+    "What touches the machines, we build ourselves.",
+    "A central team plus a champion in every plant"
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 77,
+   "items": [
+    "Central team",
+    "What touches the machines, we build ourselves.",
+    "A central team plus a champion in every plant"
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 78,
+   "items": []
+  },
+  {
+   "scene": "film",
+   "step": 79,
+   "items": [
+    "Five decisions today."
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 80,
+   "items": [
+    "Five decisions today.",
+    "1",
+    "Architecture"
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 81,
+   "items": [
+    "Five decisions today.",
+    "1",
+    "Architecture",
+    "2",
+    "Governance",
+    "3",
+    "Funding"
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 82,
+   "items": [
+    "Five decisions today.",
+    "1",
+    "Architecture",
+    "2",
+    "Governance",
+    "3",
+    "Funding",
+    "4",
+    "Risk limits",
+    "5",
+    "People"
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 83,
+   "items": [
+    "Five decisions today.",
+    "1",
+    "Architecture",
+    "2",
+    "Governance",
+    "3",
+    "Funding",
+    "4",
+    "Risk limits",
+    "5",
+    "People"
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 84,
+   "items": [
+    "Five decisions today.",
+    "1",
+    "Architecture",
+    "2",
+    "Governance",
+    "3",
+    "Funding",
+    "4",
+    "Risk limits",
+    "5",
+    "People",
+    "€21.1m released today"
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 85,
+   "items": [
+    "Five decisions today.",
+    "1",
+    "Architecture",
+    "2",
+    "Governance",
+    "3",
+    "Funding",
+    "4",
+    "Risk limits",
+    "5",
+    "People",
+    "€21.1m released today"
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 86,
+   "items": [
+    "Five decisions today.",
+    "1",
+    "Architecture",
+    "2",
+    "Governance",
+    "3",
+    "Funding",
+    "4",
+    "Risk limits",
+    "5",
+    "People",
+    "€21.1m released today"
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 87,
+   "items": [
+    "Five decisions today.",
+    "1",
+    "Architecture",
+    "2",
+    "Governance",
+    "3",
+    "Funding",
+    "4",
+    "Risk limits",
+    "5",
+    "People",
+    "€21.1m released today"
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 88,
+   "items": [
+    "Five decisions today.",
+    "1",
+    "Architecture",
+    "2",
+    "Governance",
+    "3",
+    "Funding",
+    "4",
+    "Risk limits",
+    "5",
+    "People",
+    "€21.1m released today"
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 89,
+   "items": [
+    "Five decisions today.",
+    "1",
+    "Architecture",
+    "2",
+    "Governance",
+    "3",
+    "Funding",
+    "4",
+    "Risk limits",
+    "5",
+    "People",
+    "€21.1m released today"
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 90,
+   "items": [
+    "Five decisions today.",
+    "1",
+    "Architecture",
+    "2",
+    "Governance",
+    "3",
+    "Funding",
+    "4",
+    "Risk limits",
+    "5",
+    "People",
+    "€21.1m released today"
+   ]
+  },
+  {
+   "scene": "slide1",
+   "num": 1,
+   "step": 1,
+   "items": [
+    "01 · Situation",
+    "The pilot shows what sensor data can do; to scale it safely across ten plants, Buderus first needs one secure foundation",
+    "Buderus · CIO Point of View · Executive Board, 16 December 2026",
+    "1 / 10"
+   ],
+   "headline": "The pilot shows what sensor data can do; to scale it safely across ten plants, Buderus first needs one secure foundation"
+  },
+  {
+   "scene": "slide1",
+   "num": 1,
+   "step": 2,
+   "items": [
+    "01 · Situation",
+    "The pilot shows what sensor data can do; to scale it safely across ten plants, Buderus first needs one secure foundation",
+    "Buderus · CIO Point of View · Executive Board, 16 December 2026",
+    "1 / 10",
+    "Situation",
+    "A pilot at one plant monitors installations and products online",
+    "case"
+   ],
+   "headline": "The pilot shows what sensor data can do; to scale it safely across ten plants, Buderus first needs one secure foundation"
+  },
+  {
+   "scene": "slide1",
+   "num": 1,
+   "step": 3,
+   "items": [
+    "01 · Situation",
+    "The pilot shows what sensor data can do; to scale it safely across ten plants, Buderus first needs one secure foundation",
+    "Buderus · CIO Point of View · Executive Board, 16 December 2026",
+    "1 / 10",
+    "Situation",
+    "A pilot at one plant monitors installations and products online",
+    "case",
+    "Complication",
+    "OT is business-critical; plant networks are flat; 18 lines run on Windows XP",
+    "group"
+   ],
+   "headline": "The pilot shows what sensor data can do; to scale it safely across ten plants, Buderus first needs one secure foundation"
+  },
+  {
+   "scene": "slide1",
+   "num": 1,
+   "step": 4,
+   "items": [
+    "01 · Situation",
+    "The pilot shows what sensor data can do; to scale it safely across ten plants, Buderus first needs one secure foundation",
+    "Buderus · CIO Point of View · Executive Board, 16 December 2026",
+    "1 / 10",
+    "Situation",
+    "A pilot at one plant monitors installations and products online",
+    "case",
+    "Complication",
+    "OT is business-critical; plant networks are flat; 18 lines run on Windows XP",
+    "group",
+    "Recommendation",
+    "One group foundation; plants apply it within their own limits"
+   ],
+   "headline": "The pilot shows what sensor data can do; to scale it safely across ten plants, Buderus first needs one secure foundation"
+  },
+  {
+   "scene": "slide2",
+   "num": 2,
+   "step": 1,
+   "items": [
+    "02 · Management summary",
+    "We ask five decisions that release €55.3m in three tranches: a security baseline in all ten plants first, then scale per batch after proof",
+    "Buderus · CIO Point of View · Executive Board, 16 December 2026",
+    "2 / 10"
+   ],
+   "headline": "We ask five decisions that release €55.3m in three tranches: a security baseline in all ten plants first, then scale per batch after proof"
+  },
+  {
+   "scene": "slide2",
+   "num": 2,
+   "step": 2,
+   "items": [
+    "02 · Management summary",
+    "We ask five decisions that release €55.3m in three tranches: a security baseline in all ten plants first, then scale per batch after proof",
+    "Buderus · CIO Point of View · Executive Board, 16 December 2026",
+    "2 / 10",
+    "€55.3m",
+    "investment in 3 tranches",
+    "€57.8m",
+    "benefits per year from 2030",
+    "assumption",
+    "2.9 years",
+    "payback",
+    "120 lines",
+    "in 10 plants by end 2029"
+   ],
+   "headline": "We ask five decisions that release €55.3m in three tranches: a security baseline in all ten plants first, then scale per batch after proof"
+  },
+  {
+   "scene": "slide2",
+   "num": 2,
+   "step": 3,
+   "items": [
+    "02 · Management summary",
+    "We ask five decisions that release €55.3m in three tranches: a security baseline in all ten plants first, then scale per batch after proof",
+    "Buderus · CIO Point of View · Executive Board, 16 December 2026",
+    "2 / 10",
+    "€55.3m",
+    "investment in 3 tranches",
+    "€57.8m",
+    "benefits per year from 2030",
+    "assumption",
+    "2.9 years",
+    "payback",
+    "120 lines",
+    "in 10 plants by end 2029",
+    "1",
+    "Architecture",
+    "2",
+    "Governance",
+    "3",
+    "Funding",
+    "4",
+    "Risk limits",
+    "5",
+    "People",
+    "Five decisions we ask today"
+   ],
+   "headline": "We ask five decisions that release €55.3m in three tranches: a security baseline in all ten plants first, then scale per batch after proof"
+  },
+  {
+   "scene": "slide3",
+   "num": 3,
+   "step": 1,
+   "items": [
+    "0",
+    "2027",
+    "2028",
+    "2029",
+    "2030",
+    "2031",
+    "€21.1m",
+    "€24.4m",
+    "€9.8m",
+    "0.0 years",
+    "03 · Business case & opportunities",
+    "€55.3m pays back in 2.9 years, but only if Sales actually sells the extra volume",
+    "Buderus · CIO Point of View · Executive Board, 16 December 2026",
+    "3 / 10"
+   ],
+   "headline": "€55.3m pays back in 2.9 years, but only if Sales actually sells the extra volume"
+  },
+  {
+   "scene": "slide3",
+   "num": 3,
+   "step": 2,
+   "items": [
+    "0",
+    "2027",
+    "2028",
+    "2029",
+    "2030",
+    "2031",
+    "0.0 years",
+    "−€30.6m",
+    "€98.8m",
+    "03 · Business case & opportunities",
+    "€55.3m pays back in 2.9 years, but only if Sales actually sells the extra volume",
+    "Buderus · CIO Point of View · Executive Board, 16 December 2026",
+    "3 / 10"
+   ],
+   "headline": "€55.3m pays back in 2.9 years, but only if Sales actually sells the extra volume"
+  },
+  {
+   "scene": "slide3",
+   "num": 3,
+   "step": 3,
+   "items": [
+    "0",
+    "2027",
+    "2028",
+    "2029",
+    "2030",
+    "2031",
+    "2.9 years",
+    "−€30.6m",
+    "€98.8m",
+    "03 · Business case & opportunities",
+    "€55.3m pays back in 2.9 years, but only if Sales actually sells the extra volume",
+    "Buderus · CIO Point of View · Executive Board, 16 December 2026",
+    "3 / 10"
+   ],
+   "headline": "€55.3m pays back in 2.9 years, but only if Sales actually sells the extra volume"
+  },
+  {
+   "scene": "slide3",
+   "num": 3,
+   "step": 4,
+   "items": [
+    "0",
+    "2027",
+    "2028",
+    "2029",
+    "2030",
+    "2031",
+    "2.9 years",
+    "−€30.6m",
+    "€98.8m",
+    "60% sold",
+    "2.9 years",
+    "25% sold",
+    "4.5 years",
+    "0% sold",
+    "> 8 years",
+    "03 · Business case & opportunities",
+    "€55.3m pays back in 2.9 years, but only if Sales actually sells the extra volume",
+    "Buderus · CIO Point of View · Executive Board, 16 December 2026",
+    "3 / 10",
+    "Sellable share of extra output → payback"
+   ],
+   "headline": "€55.3m pays back in 2.9 years, but only if Sales actually sells the extra volume"
+  },
+  {
+   "scene": "slide4",
+   "num": 4,
+   "step": 1,
+   "items": [
+    "0.0",
+    "0.0",
+    "0.0",
+    "0.0",
+    "0.0",
+    "03 · Business case & opportunities",
+    "Predictive maintenance (€27.8m) and live OEE (€19.6m) carry the case and go live first, in Q3 2027",
+    "Buderus · CIO Point of View · Executive Board, 16 December 2026",
+    "4 / 10",
+    "Benefits per year at full rollout",
+    "assumption"
+   ],
+   "headline": "Predictive maintenance (€27.8m) and live OEE (€19.6m) carry the case and go live first, in Q3 2027"
+  },
+  {
+   "scene": "slide4",
+   "num": 4,
+   "step": 2,
+   "items": [
+    "27.8",
+    "19.6",
+    "8.0",
+    "2.4",
+    "57.8",
+    "03 · Business case & opportunities",
+    "Predictive maintenance (€27.8m) and live OEE (€19.6m) carry the case and go live first, in Q3 2027",
+    "Buderus · CIO Point of View · Executive Board, 16 December 2026",
+    "4 / 10",
+    "Predictive maintenance",
+    "Live OEE per line",
+    "AI quality inspection",
+    "AI energy optimisation",
+    "Total, €m a year",
+    "Benefits per year at full rollout",
+    "assumption"
+   ],
+   "headline": "Predictive maintenance (€27.8m) and live OEE (€19.6m) carry the case and go live first, in Q3 2027"
+  },
+  {
+   "scene": "slide4",
+   "num": 4,
+   "step": 3,
+   "items": [
+    "27.8",
+    "19.6",
+    "8.0",
+    "2.4",
+    "57.8",
+    "03 · Business case & opportunities",
+    "Predictive maintenance (€27.8m) and live OEE (€19.6m) carry the case and go live first, in Q3 2027",
+    "Buderus · CIO Point of View · Executive Board, 16 December 2026",
+    "4 / 10",
+    "Predictive maintenance",
+    "Live OEE per line",
+    "AI quality inspection",
+    "AI energy optimisation",
+    "Total, €m a year",
+    "Benefits per year at full rollout",
+    "assumption",
+    "Gartner trends 2026 · our top 3",
+    "1",
+    "Physical AI",
+    "2",
+    "AI Security Platforms",
+    "3",
+    "Domain-Specific Language Models"
+   ],
+   "headline": "Predictive maintenance (€27.8m) and live OEE (€19.6m) carry the case and go live first, in Q3 2027"
+  },
+  {
+   "scene": "slide5",
+   "num": 5,
+   "step": 1,
+   "items": [
+    "04 · IT governance, risk & compliance",
+    "Each tranche is released only after a gate on value, risk and readiness; the plant keeps a veto",
+    "Buderus · CIO Point of View · Executive Board, 16 December 2026",
+    "5 / 10"
+   ],
+   "headline": "Each tranche is released only after a gate on value, risk and readiness; the plant keeps a veto"
+  },
+  {
+   "scene": "slide5",
+   "num": 5,
+   "step": 2,
+   "items": [
+    "04 · IT governance, risk & compliance",
+    "Each tranche is released only after a gate on value, risk and readiness; the plant keeps a veto",
+    "Buderus · CIO Point of View · Executive Board, 16 December 2026",
+    "5 / 10",
+    "Value",
+    "Finance, Sales",
+    "Risk",
+    "CISO, OT",
+    "Readiness",
+    "Plant manager"
+   ],
+   "headline": "Each tranche is released only after a gate on value, risk and readiness; the plant keeps a veto"
+  },
+  {
+   "scene": "slide5",
+   "num": 5,
+   "step": 3,
+   "items": [
+    "04 · IT governance, risk & compliance",
+    "Each tranche is released only after a gate on value, risk and readiness; the plant keeps a veto",
+    "Buderus · CIO Point of View · Executive Board, 16 December 2026",
+    "5 / 10",
+    "Value",
+    "Finance, Sales",
+    "Risk",
+    "CISO, OT",
+    "Readiness",
+    "Plant manager",
+    "Steering Group advises",
+    "Executive Board decides",
+    "Continue",
+    "Adjust",
+    "Scale up",
+    "Stop"
+   ],
+   "headline": "Each tranche is released only after a gate on value, risk and readiness; the plant keeps a veto"
+  },
+  {
+   "scene": "slide5",
+   "num": 5,
+   "step": 4,
+   "items": [
+    "04 · IT governance, risk & compliance",
+    "Each tranche is released only after a gate on value, risk and readiness; the plant keeps a veto",
+    "Buderus · CIO Point of View · Executive Board, 16 December 2026",
+    "5 / 10",
+    "Value",
+    "Finance, Sales",
+    "Risk",
+    "CISO, OT",
+    "Readiness",
+    "Plant manager",
+    "Steering Group advises",
+    "Executive Board decides",
+    "Continue",
+    "Adjust",
+    "Scale up",
+    "Stop",
+    "Plant manager: go/no-go",
+    "CISO: block"
+   ],
+   "headline": "Each tranche is released only after a gate on value, risk and readiness; the plant keeps a veto"
+  },
+  {
+   "scene": "slide6",
+   "num": 6,
+   "step": 1,
+   "items": [
+    "04 · IT governance, risk & compliance",
+    "The security baseline takes every plant out of high/high in 2027 and brings the cyber risk to low/medium by end 2029",
+    "Buderus · CIO Point of View · Executive Board, 16 December 2026",
+    "6 / 10",
+    "Batch 1 (pilot + 2)",
+    "Next batches (7)",
+    "18 XP lines",
+    "Likelihood / impact of a cyber attack via the IT/OT boundary"
+   ],
+   "headline": "The security baseline takes every plant out of high/high in 2027 and brings the cyber risk to low/medium by end 2029"
+  },
+  {
+   "scene": "slide6",
+   "num": 6,
+   "step": 2,
+   "items": [
+    "04 · IT governance, risk & compliance",
+    "The security baseline takes every plant out of high/high in 2027 and brings the cyber risk to low/medium by end 2029",
+    "Buderus · CIO Point of View · Executive Board, 16 December 2026",
+    "6 / 10",
+    "Dec 2026",
+    "Batch 1 (pilot + 2)",
+    "Next batches (7)",
+    "18 XP lines",
+    "high / high",
+    "high / high",
+    "high / high",
+    "Likelihood / impact of a cyber attack via the IT/OT boundary"
+   ],
+   "headline": "The security baseline takes every plant out of high/high in 2027 and brings the cyber risk to low/medium by end 2029"
+  },
+  {
+   "scene": "slide6",
+   "num": 6,
+   "step": 3,
+   "items": [
+    "04 · IT governance, risk & compliance",
+    "The security baseline takes every plant out of high/high in 2027 and brings the cyber risk to low/medium by end 2029",
+    "Buderus · CIO Point of View · Executive Board, 16 December 2026",
+    "6 / 10",
+    "Dec 2026",
+    "end 2027",
+    "Batch 1 (pilot + 2)",
+    "Next batches (7)",
+    "18 XP lines",
+    "high / high",
+    "high / high",
+    "high / high",
+    "low / high",
+    "medium / high",
+    "medium / high",
+    "Likelihood / impact of a cyber attack via the IT/OT boundary"
+   ],
+   "headline": "The security baseline takes every plant out of high/high in 2027 and brings the cyber risk to low/medium by end 2029"
+  },
+  {
+   "scene": "slide6",
+   "num": 6,
+   "step": 4,
+   "items": [
+    "04 · IT governance, risk & compliance",
+    "The security baseline takes every plant out of high/high in 2027 and brings the cyber risk to low/medium by end 2029",
+    "Buderus · CIO Point of View · Executive Board, 16 December 2026",
+    "6 / 10",
+    "Dec 2026",
+    "end 2027",
+    "end 2029",
+    "Batch 1 (pilot + 2)",
+    "Next batches (7)",
+    "18 XP lines",
+    "high / high",
+    "high / high",
+    "high / high",
+    "low / high",
+    "medium / high",
+    "medium / high",
+    "low / medium",
+    "low / medium",
+    "low / medium",
+    "Likelihood / impact of a cyber attack via the IT/OT boundary"
+   ],
+   "headline": "The security baseline takes every plant out of high/high in 2027 and brings the cyber risk to low/medium by end 2029"
+  },
+  {
+   "scene": "slide7",
+   "num": 7,
+   "step": 1,
+   "items": [
+    "05 · Future state architecture & IT org design",
+    "An OT-DMZ in every plant closes the gap between IT and OT: machine control stays local, data and AI go central",
+    "Buderus · CIO Point of View · Executive Board, 16 December 2026",
+    "7 / 10"
+   ],
+   "headline": "An OT-DMZ in every plant closes the gap between IT and OT: machine control stays local, data and AI go central"
+  },
+  {
+   "scene": "slide7",
+   "num": 7,
+   "step": 2,
+   "items": [
+    "05 · Future state architecture & IT org design",
+    "An OT-DMZ in every plant closes the gap between IT and OT: machine control stays local, data and AI go central",
+    "Buderus · CIO Point of View · Executive Board, 16 December 2026",
+    "7 / 10",
+    "Level 3 · Plant",
+    "Local MES, edge and historian",
+    "Level 0–2 · Line",
+    "PLC, SCADA and safety stay local"
+   ],
+   "headline": "An OT-DMZ in every plant closes the gap between IT and OT: machine control stays local, data and AI go central"
+  },
+  {
+   "scene": "slide7",
+   "num": 7,
+   "step": 3,
+   "items": [
+    "05 · Future state architecture & IT org design",
+    "An OT-DMZ in every plant closes the gap between IT and OT: machine control stays local, data and AI go central",
+    "Buderus · CIO Point of View · Executive Board, 16 December 2026",
+    "7 / 10",
+    "Level 3.5 · OT-DMZ",
+    "The only bridge; the edge pulls",
+    "Level 3 · Plant",
+    "Local MES, edge and historian",
+    "Level 0–2 · Line",
+    "PLC, SCADA and safety stay local"
+   ],
+   "headline": "An OT-DMZ in every plant closes the gap between IT and OT: machine control stays local, data and AI go central"
+  },
+  {
+   "scene": "slide7",
+   "num": 7,
+   "step": 4,
+   "items": [
+    "05 · Future state architecture & IT org design",
+    "An OT-DMZ in every plant closes the gap between IT and OT: machine control stays local, data and AI go central",
+    "Buderus · CIO Point of View · Executive Board, 16 December 2026",
+    "7 / 10",
+    "Level 4 · Group",
+    "Group data and AI platform",
+    "Level 3.5 · OT-DMZ",
+    "The only bridge; the edge pulls",
+    "Level 3 · Plant",
+    "Local MES, edge and historian",
+    "Level 0–2 · Line",
+    "PLC, SCADA and safety stay local"
+   ],
+   "headline": "An OT-DMZ in every plant closes the gap between IT and OT: machine control stays local, data and AI go central"
+  },
+  {
+   "scene": "slide8",
+   "num": 8,
+   "step": 1,
+   "items": [
+    "05 · Future state architecture & IT org design",
+    "A central team plus a champion in every plant closes the skills gap; what touches the machines, we build ourselves",
+    "Buderus · CIO Point of View · Executive Board, 16 December 2026",
+    "8 / 10"
+   ],
+   "headline": "A central team plus a champion in every plant closes the skills gap; what touches the machines, we build ourselves"
+  },
+  {
+   "scene": "slide8",
+   "num": 8,
+   "step": 2,
+   "items": [
+    "05 · Future state architecture & IT org design",
+    "A central team plus a champion in every plant closes the skills gap; what touches the machines, we build ourselves",
+    "Buderus · CIO Point of View · Executive Board, 16 December 2026",
+    "8 / 10",
+    "Build",
+    "OT/IT integration, OT security, data engineering",
+    "Buy",
+    "Platform, cloud and edge, sensors and cameras",
+    "Borrow",
+    "AI specialists, with mandatory knowledge transfer"
+   ],
+   "headline": "A central team plus a champion in every plant closes the skills gap; what touches the machines, we build ourselves"
+  },
+  {
+   "scene": "slide8",
+   "num": 8,
+   "step": 3,
+   "items": [
+    "Central team",
+    "05 · Future state architecture & IT org design",
+    "A central team plus a champion in every plant closes the skills gap; what touches the machines, we build ourselves",
+    "Buderus · CIO Point of View · Executive Board, 16 December 2026",
+    "8 / 10",
+    "Build",
+    "OT/IT integration, OT security, data engineering",
+    "Buy",
+    "Platform, cloud and edge, sensors and cameras",
+    "Borrow",
+    "AI specialists, with mandatory knowledge transfer",
+    "A digital champion in every plant"
+   ],
+   "headline": "A central team plus a champion in every plant closes the skills gap; what touches the machines, we build ourselves"
+  },
+  {
+   "scene": "slide9",
+   "num": 9,
+   "step": 1,
+   "items": [
+    "2027",
+    "2028",
+    "2029",
+    "Q1",
+    "Q2",
+    "Q3",
+    "Q4",
+    "Q1",
+    "Q2",
+    "Q3",
+    "Q4",
+    "Q1",
+    "Q2",
+    "Q3",
+    "Q4",
+    "06 · Program structure & roadmap",
+    "First the security baseline in ten plants; 7 plants and 18 legacy lines follow only after gate 1 and gate 2",
+    "Buderus · CIO Point of View · Executive Board, 16 December 2026",
+    "9 / 10",
+    "Security baseline",
+    "Batch 1",
+    "Next batches",
+    "Legacy batch"
+   ],
+   "headline": "First the security baseline in ten plants; 7 plants and 18 legacy lines follow only after gate 1 and gate 2"
+  },
+  {
+   "scene": "slide9",
+   "num": 9,
+   "step": 2,
+   "items": [
+    "2027",
+    "2028",
+    "2029",
+    "Q1",
+    "Q2",
+    "Q3",
+    "Q4",
+    "Q1",
+    "Q2",
+    "Q3",
+    "Q4",
+    "Q1",
+    "Q2",
+    "Q3",
+    "Q4",
+    "All 10 plants",
+    "06 · Program structure & roadmap",
+    "First the security baseline in ten plants; 7 plants and 18 legacy lines follow only after gate 1 and gate 2",
+    "Buderus · CIO Point of View · Executive Board, 16 December 2026",
+    "9 / 10",
+    "Security baseline",
+    "Batch 1",
+    "Next batches",
+    "Legacy batch"
+   ],
+   "headline": "First the security baseline in ten plants; 7 plants and 18 legacy lines follow only after gate 1 and gate 2"
+  },
+  {
+   "scene": "slide9",
+   "num": 9,
+   "step": 3,
+   "items": [
+    "2027",
+    "2028",
+    "2029",
+    "Q1",
+    "Q2",
+    "Q3",
+    "Q4",
+    "Q1",
+    "Q2",
+    "Q3",
+    "Q4",
+    "Q1",
+    "Q2",
+    "Q3",
+    "Q4",
+    "All 10 plants",
+    "Build",
+    "Live · 3 plants · 30 lines",
+    "06 · Program structure & roadmap",
+    "First the security baseline in ten plants; 7 plants and 18 legacy lines follow only after gate 1 and gate 2",
+    "Buderus · CIO Point of View · Executive Board, 16 December 2026",
+    "9 / 10",
+    "Security baseline",
+    "Batch 1",
+    "Next batches",
+    "Legacy batch"
+   ],
+   "headline": "First the security baseline in ten plants; 7 plants and 18 legacy lines follow only after gate 1 and gate 2"
+  },
+  {
+   "scene": "slide9",
+   "num": 9,
+   "step": 4,
+   "items": [
+    "2027",
+    "2028",
+    "2029",
+    "Q1",
+    "Q2",
+    "Q3",
+    "Q4",
+    "Q1",
+    "Q2",
+    "Q3",
+    "Q4",
+    "Q1",
+    "Q2",
+    "Q3",
+    "Q4",
+    "Gate 1",
+    "Gate 2",
+    "All 10 plants",
+    "Build",
+    "Live · 3 plants · 30 lines",
+    "7 plants · 72 lines",
+    "Isolated",
+    "Migrated · 18 lines",
+    "06 · Program structure & roadmap",
+    "First the security baseline in ten plants; 7 plants and 18 legacy lines follow only after gate 1 and gate 2",
+    "Buderus · CIO Point of View · Executive Board, 16 December 2026",
+    "9 / 10",
+    "Security baseline",
+    "Batch 1",
+    "Next batches",
+    "Legacy batch"
+   ],
+   "headline": "First the security baseline in ten plants; 7 plants and 18 legacy lines follow only after gate 1 and gate 2"
+  },
+  {
+   "scene": "slide10",
+   "num": 10,
+   "step": 1,
+   "items": [
+    "07 · Board decisions & next steps",
+    "With five decisions today, the security baseline starts in January and batch 1 is ready for go/no-go in March",
+    "Buderus · CIO Point of View · Executive Board, 16 December 2026",
+    "10 / 10"
+   ],
+   "headline": "With five decisions today, the security baseline starts in January and batch 1 is ready for go/no-go in March"
+  },
+  {
+   "scene": "slide10",
+   "num": 10,
+   "step": 2,
+   "items": [
+    "07 · Board decisions & next steps",
+    "With five decisions today, the security baseline starts in January and batch 1 is ready for go/no-go in March",
+    "Buderus · CIO Point of View · Executive Board, 16 December 2026",
+    "10 / 10",
+    "1",
+    "Architecture",
+    "One group data and AI platform, an OT-DMZ per plant; machine control stays local",
+    "2",
+    "Governance",
+    "Steering Group advises, the Board funds, the plant manager keeps a veto",
+    "3",
+    "Funding",
+    "Today tranche 1 (€21.1m); €24.4m and €9.8m only after gates 1 and 2",
+    "4",
+    "Risk limits",
+    "The Board sets the OT risk appetite; AI advises, people decide",
+    "5",
+    "People",
+    "A central team plus a digital champion in every plant"
+   ],
+   "headline": "With five decisions today, the security baseline starts in January and batch 1 is ready for go/no-go in March"
+  },
+  {
+   "scene": "slide10",
+   "num": 10,
+   "step": 3,
+   "items": [
+    "07 · Board decisions & next steps",
+    "With five decisions today, the security baseline starts in January and batch 1 is ready for go/no-go in March",
+    "Buderus · CIO Point of View · Executive Board, 16 December 2026",
+    "10 / 10",
+    "1",
+    "Architecture",
+    "One group data and AI platform, an OT-DMZ per plant; machine control stays local",
+    "2",
+    "Governance",
+    "Steering Group advises, the Board funds, the plant manager keeps a veto",
+    "3",
+    "Funding",
+    "Today tranche 1 (€21.1m); €24.4m and €9.8m only after gates 1 and 2",
+    "4",
+    "Risk limits",
+    "The Board sets the OT risk appetite; AI advises, people decide",
+    "5",
+    "People",
+    "A central team plus a digital champion in every plant",
+    "January",
+    "Steering Group with Sales, risk appetite, baselines",
+    "February",
+    "Platform choice; central jump host live",
+    "March",
+    "PI planning, XP isolation plan, go/no-go batch 1"
+   ],
+   "headline": "With five decisions today, the security baseline starts in January and batch 1 is ready for go/no-go in March"
+  },
+  {
+   "scene": "end",
+   "num": 11,
+   "step": 1,
+   "items": [
+    "Five decisions we ask today",
+    "1",
+    "Architecture",
+    "One central data and AI platform for the group, with edge computing and an OT demilitarised zone (OT-DMZ) in every plant; machine control (PLC/SCADA) and MES stay local in every plant.",
+    "2",
+    "Governance",
+    "A Digital Operations Steering Group (Operations, Sales, Finance, IT, OT, Security, plants) that advises at every gate; the Executive Board releases the funding. Sales owns the extra volume. The plant manager keeps a go/no-go that no central decision overrides.",
+    "3",
+    "Funding",
+    "€55.3m in three tranches (€21.1m / €24.4m / €9.8m), one per rollout batch, paid from the budget the Supervisory Board has approved. Today the Board releases tranche 1, which first builds a security baseline in all ten plants. Tranches 2 and 3 are released only when the previous batch meets the gate criteria on value, risk and readiness.",
+    "4",
+    "Risk limits",
+    "Safety and continuity come first. The Board sets the OT risk appetite, accepts its NIS2 duties now and registers Buderus as a precaution. Fixed rules for OT connections, remote access, changes, incidents, data integrity and AI, set up along COBIT 2019. AI advises, people decide; automatic action through machine control only after separate safety, change and security approval.",
+    "5",
+    "People",
+    "Capacity and training for IT/OT, data and AI skills: a central team plus a digital champion in every plant, with operators who co-design and test."
+   ],
+   "headline": "Five decisions we ask today"
+  },
+  {
+   "scene": "b1",
+   "num": 12,
+   "step": 1,
+   "items": [
+    "Backup · gates and targets",
+    "Gates 1 and 2 test measurable thresholds; without proof the tranche of €24.4m or €9.8m stays closed",
+    "Buderus · CIO Point of View · Executive Board, 16 December 2026",
+    "Backup B1"
+   ],
+   "headline": "Gates 1 and 2 test measurable thresholds; without proof the tranche of €24.4m or €9.8m stays closed"
+  },
+  {
+   "scene": "b1",
+   "num": 12,
+   "step": 2,
+   "items": [
+    "Backup · gates and targets",
+    "Gates 1 and 2 test measurable thresholds; without proof the tranche of €24.4m or €9.8m stays closed",
+    "Buderus · CIO Point of View · Executive Board, 16 December 2026",
+    "Backup B1",
+    "Accuracy of maintenance alerts ≥ 70% over ≥ 3 months",
+    "No OT incident caused by the programme",
+    "Go/no-go from every plant manager",
+    "Gate 1 · December 2027 · tranche 2 €24.4m"
+   ],
+   "headline": "Gates 1 and 2 test measurable thresholds; without proof the tranche of €24.4m or €9.8m stays closed"
+  },
+  {
+   "scene": "b1",
+   "num": 12,
+   "step": 3,
+   "items": [
+    "Backup · gates and targets",
+    "Gates 1 and 2 test measurable thresholds; without proof the tranche of €24.4m or €9.8m stays closed",
+    "Buderus · CIO Point of View · Executive Board, 16 December 2026",
+    "Backup B1",
+    "Accuracy of maintenance alerts ≥ 70% over ≥ 3 months",
+    "No OT incident caused by the programme",
+    "Go/no-go from every plant manager",
+    "Gate 1 · December 2027 · tranche 2 €24.4m",
+    "Realised 2028 benefits ≥ 80% of plan",
+    "OEM tunnels closed in all plants",
+    "Go/no-go per legacy line",
+    "Gate 2 · December 2028 · tranche 3 €9.8m",
+    "Three of the criteria per gate; all criteria in appendix A3 of the deck"
+   ],
+   "headline": "Gates 1 and 2 test measurable thresholds; without proof the tranche of €24.4m or €9.8m stays closed"
+  },
+  {
+   "scene": "b2",
+   "num": 13,
+   "step": 1,
+   "items": [
+    "Base case: payback 2.9 years",
+    "NPV 5 yrs, €m",
+    "Backup · sensitivity",
+    "The sellable share of the extra output decides whether the case pays",
+    "Buderus · CIO Point of View · Executive Board, 16 December 2026",
+    "Backup B2",
+    "Business case V7 sensitivities; all inputs are assumptions",
+    "assumption"
+   ],
+   "headline": "The sellable share of the extra output decides whether the case pays"
+  },
+  {
+   "scene": "b2",
+   "num": 13,
+   "step": 2,
+   "items": [
+    "Base case: payback 2.9 years",
+    "NPV 5 yrs, €m",
+    "0% sellable",
+    "> 8 years",
+    "−46.5",
+    "25% instead of 60% sellable",
+    "4.5 years",
+    "0.6",
+    "Rollout 1 year later",
+    "4.1 years",
+    "22.8",
+    "Cautious (OEE +3, 50%)",
+    "3.9 years",
+    "14.7",
+    "OEE +3 instead of +5 points",
+    "3.7 years",
+    "21.3",
+    "Costs +25%",
+    "3.4 years",
+    "46.6",
+    "Backup · sensitivity",
+    "The sellable share of the extra output decides whether the case pays",
+    "Buderus · CIO Point of View · Executive Board, 16 December 2026",
+    "Backup B2",
+    "Business case V7 sensitivities; all inputs are assumptions",
+    "assumption"
+   ],
+   "headline": "The sellable share of the extra output decides whether the case pays"
+  },
+  {
+   "scene": "b3",
+   "num": 14,
+   "step": 1,
+   "items": [
+    "0",
+    "2027",
+    "2028",
+    "2029",
+    "2030",
+    "2031",
+    "2032",
+    "2033",
+    "2034",
+    "Backup · downside scenario",
+    "In the downside the line stays below zero for 6.4 years; a stop at gate 1 exposes €23.2m",
+    "Buderus · CIO Point of View · Executive Board, 16 December 2026",
+    "Backup B3"
+   ],
+   "headline": "In the downside the line stays below zero for 6.4 years; a stop at gate 1 exposes €23.2m"
+  },
+  {
+   "scene": "b3",
+   "num": 14,
+   "step": 2,
+   "items": [
+    "0",
+    "2027",
+    "2028",
+    "2029",
+    "2030",
+    "2031",
+    "2032",
+    "2033",
+    "2034",
+    "Backup · downside scenario",
+    "In the downside the line stays below zero for 6.4 years; a stop at gate 1 exposes €23.2m",
+    "Buderus · CIO Point of View · Executive Board, 16 December 2026",
+    "Backup B3",
+    "— Base case",
+    "- - 25% sellable, rollout 1 year later, costs +15%"
+   ],
+   "headline": "In the downside the line stays below zero for 6.4 years; a stop at gate 1 exposes €23.2m"
+  },
+  {
+   "scene": "b3",
+   "num": 14,
+   "step": 3,
+   "items": [
+    "0",
+    "2027",
+    "2028",
+    "2029",
+    "2030",
+    "2031",
+    "2032",
+    "2033",
+    "2034",
+    "Backup · downside scenario",
+    "In the downside the line stays below zero for 6.4 years; a stop at gate 1 exposes €23.2m",
+    "Buderus · CIO Point of View · Executive Board, 16 December 2026",
+    "Backup B3",
+    "— Base case",
+    "- - 25% sellable, rollout 1 year later, costs +15%"
+   ],
+   "headline": "In the downside the line stays below zero for 6.4 years; a stop at gate 1 exposes €23.2m"
+  },
+  {
+   "scene": "b3",
+   "num": 14,
+   "step": 4,
+   "items": [
+    "0",
+    "2027",
+    "2028",
+    "2029",
+    "2030",
+    "2031",
+    "2032",
+    "2033",
+    "2034",
+    "Backup · downside scenario",
+    "In the downside the line stays below zero for 6.4 years; a stop at gate 1 exposes €23.2m",
+    "Buderus · CIO Point of View · Executive Board, 16 December 2026",
+    "Backup B3",
+    "— Base case",
+    "- - 25% sellable, rollout 1 year later, costs +15%",
+    "€23.2m",
+    "Exposure if we stop at gate 1",
+    "assumption",
+    "The security baseline (€7.6m) stays"
+   ],
+   "headline": "In the downside the line stays below zero for 6.4 years; a stop at gate 1 exposes €23.2m"
+  },
+  {
+   "scene": "b4",
+   "num": 15,
+   "step": 1,
+   "items": [
+    "Backup · risk limits",
+    "AI advises in every use case; only rejecting products and switching energy may become automatic after proof",
+    "Buderus · CIO Point of View · Executive Board, 16 December 2026",
+    "Backup B4"
+   ],
+   "headline": "AI advises in every use case; only rejecting products and switching energy may become automatic after proof"
+  },
+  {
+   "scene": "b4",
+   "num": 15,
+   "step": 2,
+   "items": [
+    "Backup · risk limits",
+    "AI advises in every use case; only rejecting products and switching energy may become automatic after proof",
+    "Buderus · CIO Point of View · Executive Board, 16 December 2026",
+    "Backup B4",
+    "Category A",
+    "AI advises, a person acts"
+   ],
+   "headline": "AI advises in every use case; only rejecting products and switching energy may become automatic after proof"
+  },
+  {
+   "scene": "b4",
+   "num": 15,
+   "step": 3,
+   "items": [
+    "Backup · risk limits",
+    "AI advises in every use case; only rejecting products and switching energy may become automatic after proof",
+    "Buderus · CIO Point of View · Executive Board, 16 December 2026",
+    "Backup B4",
+    "Category A",
+    "AI advises, a person acts",
+    "Category B",
+    "After proof, a fixed PLC function acts"
+   ],
+   "headline": "AI advises in every use case; only rejecting products and switching energy may become automatic after proof"
+  },
+  {
+   "scene": "b4",
+   "num": 15,
+   "step": 4,
+   "items": [
+    "Backup · risk limits",
+    "AI advises in every use case; only rejecting products and switching energy may become automatic after proof",
+    "Buderus · CIO Point of View · Executive Board, 16 December 2026",
+    "Backup B4",
+    "Category A",
+    "AI advises, a person acts",
+    "Category B",
+    "After proof, a fixed PLC function acts",
+    "Never",
+    "On safety systems, or for maintenance"
+   ],
+   "headline": "AI advises in every use case; only rejecting products and switching energy may become automatic after proof"
+  },
+  {
+   "scene": "b4",
+   "num": 15,
+   "step": 5,
+   "items": [
+    "Backup · risk limits",
+    "AI advises in every use case; only rejecting products and switching energy may become automatic after proof",
+    "Buderus · CIO Point of View · Executive Board, 16 December 2026",
+    "Backup B4",
+    "Category A",
+    "AI advises, a person acts",
+    "Category B",
+    "After proof, a fixed PLC function acts",
+    "Never",
+    "On safety systems, or for maintenance",
+    "Decision 4 · Safety and continuity come first. The Board sets the OT risk appetite, accepts its NIS2 duties now and registers Buderus as a precaution. Fixed rules for OT connections, remote access, changes, incidents, data integrity and AI, set up along COBIT 2019. AI advises, people decide; automatic action through machine control only after separate safety, change and security approval."
+   ],
+   "headline": "AI advises in every use case; only rejecting products and switching energy may become automatic after proof"
+  },
+  {
+   "scene": "b5",
+   "num": 16,
+   "step": 1,
+   "items": [
+    "Plant 1",
+    "Plant 2",
+    "Plant 3",
+    "Plant 4",
+    "Plant 5",
+    "Plant 6",
+    "Plant 7",
+    "Plant 8",
+    "Plant 9",
+    "Plant 10",
+    "Backup · roadmap",
+    "Ten plants go live in three batches; the second and third only after a gate",
+    "Buderus · CIO Point of View · Executive Board, 16 December 2026",
+    "Backup B5"
+   ],
+   "headline": "Ten plants go live in three batches; the second and third only after a gate"
+  },
+  {
+   "scene": "b5",
+   "num": 16,
+   "step": 2,
+   "items": [
+    "Plant 1",
+    "Plant 2",
+    "Plant 3",
+    "Plant 4",
+    "Plant 5",
+    "Plant 6",
+    "Plant 7",
+    "Plant 8",
+    "Plant 9",
+    "Plant 10",
+    "Backup · roadmap",
+    "Ten plants go live in three batches; the second and third only after a gate",
+    "Buderus · CIO Point of View · Executive Board, 16 December 2026",
+    "Backup B5",
+    "Batch 1 · pilot + 2 · live Q3 2027 · tranche 1 €21.1m"
+   ],
+   "headline": "Ten plants go live in three batches; the second and third only after a gate"
+  },
+  {
+   "scene": "b5",
+   "num": 16,
+   "step": 3,
+   "items": [
+    "Plant 1",
+    "Plant 2",
+    "Plant 3",
+    "Plant 4",
+    "Plant 5",
+    "Plant 6",
+    "Plant 7",
+    "Plant 8",
+    "Plant 9",
+    "Plant 10",
+    "Backup · roadmap",
+    "Ten plants go live in three batches; the second and third only after a gate",
+    "Buderus · CIO Point of View · Executive Board, 16 December 2026",
+    "Backup B5",
+    "Batch 1 · pilot + 2 · live Q3 2027 · tranche 1 €21.1m",
+    "Next batches · 7 plants · live Q2–Q4 2028 · after gate 1 · €24.4m"
+   ],
+   "headline": "Ten plants go live in three batches; the second and third only after a gate"
+  },
+  {
+   "scene": "b5",
+   "num": 16,
+   "step": 4,
+   "items": [
+    "Plant 1",
+    "Plant 2",
+    "Plant 3",
+    "Plant 4",
+    "Plant 5",
+    "Plant 6",
+    "Plant 7",
+    "Plant 8",
+    "Plant 9",
+    "Plant 10",
+    "Backup · roadmap",
+    "Ten plants go live in three batches; the second and third only after a gate",
+    "Buderus · CIO Point of View · Executive Board, 16 December 2026",
+    "Backup B5",
+    "Batch 1 · pilot + 2 · live Q3 2027 · tranche 1 €21.1m",
+    "Next batches · 7 plants · live Q2–Q4 2028 · after gate 1 · €24.4m",
+    "Legacy batch · 18 lines · isolated 2027, migrated Q2–Q4 2029 · after gate 2 · €9.8m"
+   ],
+   "headline": "Ten plants go live in three batches; the second and third only after a gate"
+  }
+ ],
+ "problems": [
+  "b1_b3: text below 24 px (22px): \"Three of the criteria per gate; all crit\"",
+  "b2_b1: text below 24 px (22px): \"Business case V7 sensitivities; all inpu\"",
+  "b2_b2: text below 24 px (22px): \"Business case V7 sensitivities; all inpu\""
+ ],
+ "console": [],
+ "requests": [
+  "file:///home/user/Nyenrode-Buderus/cinematic/dist-single/index.html?still=1"
+ ],
+ "nav": {
+  "forward": [
+   "slide1/2",
+   "slide1/3",
+   "slide1/4",
+   "slide2/1",
+   "slide2/2",
+   "slide2/3",
+   "slide3/1",
+   "slide3/2",
+   "slide3/3",
+   "slide3/4",
+   "slide4/1",
+   "slide4/2",
+   "slide4/3",
+   "slide5/1",
+   "slide5/2",
+   "slide5/3",
+   "slide5/4",
+   "slide6/1",
+   "slide6/2",
+   "slide6/3",
+   "slide6/4",
+   "slide7/1",
+   "slide7/2",
+   "slide7/3",
+   "slide7/4",
+   "slide8/1",
+   "slide8/2",
+   "slide8/3",
+   "slide9/1",
+   "slide9/2",
+   "slide9/3",
+   "slide9/4",
+   "slide10/1",
+   "slide10/2",
+   "slide10/3",
+   "end/1",
+   "slide1/2",
+   "slide1/3",
+   "slide1/4",
+   "slide2/1",
+   "slide2/2",
+   "slide2/3",
+   "slide3/1",
+   "slide3/2",
+   "slide3/3",
+   "slide3/4",
+   "slide4/1",
+   "slide4/2",
+   "slide4/3",
+   "slide5/1",
+   "slide5/2",
+   "slide5/3",
+   "slide5/4",
+   "slide6/1",
+   "slide6/2",
+   "slide6/3",
+   "slide6/4",
+   "slide7/1",
+   "slide7/2",
+   "slide7/3",
+   "slide7/4",
+   "slide8/1",
+   "slide8/2",
+   "slide8/3",
+   "slide9/1",
+   "slide9/2",
+   "slide9/3",
+   "slide9/4",
+   "slide10/1",
+   "slide10/2",
+   "slide10/3",
+   "end/1"
+  ],
+  "back": [
+   "slide10/3",
+   "slide10/2",
+   "slide10/1",
+   "slide9/4",
+   "slide9/3",
+   "slide9/2",
+   "slide9/1",
+   "slide8/3",
+   "slide8/2",
+   "slide8/1",
+   "slide7/4",
+   "slide7/3",
+   "slide7/2",
+   "slide7/1",
+   "slide6/4",
+   "slide6/3",
+   "slide6/2",
+   "slide6/1",
+   "slide5/4",
+   "slide5/3",
+   "slide5/2",
+   "slide5/1",
+   "slide4/3",
+   "slide4/2",
+   "slide4/1",
+   "slide3/4",
+   "slide3/3",
+   "slide3/2",
+   "slide3/1",
+   "slide2/3",
+   "slide2/2",
+   "slide2/1",
+   "slide1/4",
+   "slide1/3",
+   "slide1/2",
+   "slide1/1",
+   "slide10/3",
+   "slide10/2",
+   "slide10/1",
+   "slide9/4",
+   "slide9/3",
+   "slide9/2",
+   "slide9/1",
+   "slide8/3",
+   "slide8/2",
+   "slide8/1",
+   "slide7/4",
+   "slide7/3",
+   "slide7/2",
+   "slide7/1",
+   "slide6/4",
+   "slide6/3",
+   "slide6/2",
+   "slide6/1",
+   "slide5/4",
+   "slide5/3",
+   "slide5/2",
+   "slide5/1",
+   "slide4/3",
+   "slide4/2",
+   "slide4/1",
+   "slide3/4",
+   "slide3/3",
+   "slide3/2",
+   "slide3/1",
+   "slide2/3",
+   "slide2/2",
+   "slide2/1",
+   "slide1/4",
+   "slide1/3",
+   "slide1/2",
+   "slide1/1"
+  ],
+  "mismatches": []
+ },
+ "keys": {
+  "notes": true,
+  "black": true,
+  "overview": true,
+  "safe": true,
+  "jump7": 7,
+  "pagedown": {
+   "scene": "slide7",
+   "num": 7,
+   "step": 0,
+   "steps": 4,
+   "t": 1.16,
+   "duration": 4.92,
+   "busy": false
+  },
+  "pageup": {
+   "scene": "slide6",
+   "num": 6,
+   "step": 3,
+   "steps": 4,
+   "t": 3.79,
+   "duration": 3.79,
+   "busy": false
+  },
+  "replay": {
+   "scene": "slide6",
+   "num": 6,
+   "step": 0,
+   "steps": 4,
+   "t": 0.317,
+   "duration": 3.79,
+   "busy": true
+  }
+ }
+}

@@ -1,0 +1,101 @@
+/* VOICE  board room, after dark: corporate restraint, instrument-panel precision
+   IDEA   one live signal that becomes the programme timeline and the cash-flow line
+   PICTURE the line itself: trace, mesh, diagram, cumulative cash flow crossing zero
+   COLOUR near-black stage, Gray 100 / 90 layers, Gray 10 / 30 text, Blue 60 / 40 accent, green and red for money only
+   TYPE   IBM Plex Sans light for statements, IBM Plex Mono for figures, years and captions
+   LAYOUT fixed 1920x1080 stage on the Carbon 2x grid (16 columns, 128 px margins), letterboxed */
+@import './tokens.css';
+
+@font-face { font-family: 'Plex'; font-weight: 200; src: url('@ibm/plex-sans/fonts/complete/woff2/IBMPlexSans-ExtraLight.woff2') format('woff2'); font-display: block; }
+@font-face { font-family: 'Plex'; font-weight: 300; src: url('@ibm/plex-sans/fonts/complete/woff2/IBMPlexSans-Light.woff2') format('woff2'); font-display: block; }
+@font-face { font-family: 'Plex'; font-weight: 400; src: url('@ibm/plex-sans/fonts/complete/woff2/IBMPlexSans-Regular.woff2') format('woff2'); font-display: block; }
+@font-face { font-family: 'Plex'; font-weight: 500; src: url('@ibm/plex-sans/fonts/complete/woff2/IBMPlexSans-Medium.woff2') format('woff2'); font-display: block; }
+@font-face { font-family: 'Plex Mono'; font-weight: 400; src: url('@ibm/plex-mono/fonts/complete/woff2/IBMPlexMono-Regular.woff2') format('woff2'); font-display: block; }
+@font-face { font-family: 'Plex Mono'; font-weight: 500; src: url('@ibm/plex-mono/fonts/complete/woff2/IBMPlexMono-Medium.woff2') format('woff2'); font-display: block; }
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+body { color: var(--text1); font-family: 'Plex', 'Helvetica Neue', Arial, sans-serif; font-weight: 300;
+  font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
+body.idle, body.idle * { cursor: none !important; }
+#frame { position: fixed; inset: 0; overflow: hidden; background: #000; }
+#stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden;
+  background: var(--stage); }
+
+/* layers */
+.layer { position: absolute; inset: 0; }
+.scene { position: absolute; inset: 0; visibility: hidden; }
+.scene.on { visibility: visible; }
+svg { overflow: visible; }
+
+/* backdrop: Carbon 2x grid, faint and slowly drifting */
+#backdrop { pointer-events: none; }
+#backdrop .gridwrap { position: absolute; inset: -60px; will-change: transform; }
+#backdrop line { stroke: #ffffff; stroke-opacity: .035; stroke-width: 1; }
+#backdrop line.r { stroke-opacity: .02; }
+
+/* finish: vignette and grain at the edge of perception */
+#vignette { pointer-events: none; background: radial-gradient(ellipse 75% 70% at 50% 48%, rgba(0,0,0,0) 55%, rgba(0,0,0,.55) 100%); }
+#grain { pointer-events: none; inset: -64px; opacity: .055; background-size: 256px 256px; animation: grain 1s steps(6) infinite; }
+@keyframes grain { 0% { transform: translate(0,0) } 20% { transform: translate(-31px,17px) } 40% { transform: translate(23px,-41px) }
+  60% { transform: translate(-13px,29px) } 80% { transform: translate(37px,7px) } 100% { transform: translate(0,0) } }
+body.safe #grain, body.still #grain { display: none; }
+body.safe #backdrop .gridwrap { transform: none !important; }
+
+/* wipe along grid columns, black screen */
+#wipe { pointer-events: none; display: grid; grid-template-columns: repeat(16, 1fr); }
+#wipe i { background: var(--layer1); transform: scaleY(0); transform-origin: 50% 100%; }
+#black { background: #000; opacity: 0; pointer-events: none; transition: opacity .3s; z-index: 50; }
+#black.on { opacity: 1; }
+
+/* type */
+.mono { font-family: 'Plex Mono', monospace; font-weight: 400; letter-spacing: 0; }
+.kicker { position: absolute; left: 128px; top: 92px; font-family: 'Plex Mono', monospace; font-size: 24px; color: var(--text3); }
+.headline { position: absolute; left: 128px; top: 134px; width: 1600px; font-size: 64px; line-height: 1.12; letter-spacing: -.01em;
+  font-weight: 300; color: var(--text1); text-wrap: balance; }
+.ln-mask { padding-bottom: .14em; margin-bottom: -.14em; }
+.film-text { position: absolute; font-size: 104px; line-height: 1.06; letter-spacing: -.02em; font-weight: 300; color: var(--text1); }
+.caption { position: absolute; font-family: 'Plex Mono', monospace; font-size: 26px; color: var(--text2); white-space: nowrap; }
+.label { font-family: 'Plex Mono', monospace; font-size: .62em; color: var(--text3); border: 1px solid var(--layer3);
+  padding: .1em .45em; margin-left: .5em; vertical-align: .18em; border-radius: 2px; white-space: nowrap; letter-spacing: 0; }
+.foot { position: absolute; left: 128px; right: 128px; bottom: 44px; display: flex; justify-content: space-between;
+  font-family: 'Plex Mono', monospace; font-size: 22px; color: var(--text4); }
+.sweep { position: absolute; inset: 0; color: transparent; pointer-events: none;
+  background: linear-gradient(100deg, transparent 35%, rgba(255,255,255,.95) 50%, transparent 65%) no-repeat;
+  background-size: 50% 100%; background-position: -200% 0; -webkit-background-clip: text; background-clip: text; }
+body.safe .sweep { display: none; }
+
+/* tiles and cards (Carbon layers) */
+.tile { position: absolute; background: var(--layer1); border-top: 1px solid var(--layer3); padding: 28px 32px; }
+.tile .v { font-family: 'Plex Mono', monospace; font-size: 64px; font-weight: 400; color: var(--text1); line-height: 1; white-space: nowrap; letter-spacing: -.02em; }
+.tile .l { font-size: 32px; color: var(--text2); margin-top: 18px; line-height: 1.25; }
+.item .k { font-family: 'Plex Mono', monospace; font-size: 26px; color: var(--accentLight); margin-bottom: 14px; }
+.item .t { font-size: 36px; line-height: 1.25; color: var(--text1); font-weight: 300; }
+.card { position: absolute; background: var(--layer1); border-top: 2px solid var(--accent); padding: 26px 28px; }
+.card .n { font-family: 'Plex Mono', monospace; font-size: 26px; color: var(--accentLight); }
+.card .k { font-size: 40px; color: var(--text1); margin-top: 10px; font-weight: 400; }
+.card .t { font-size: 32px; line-height: 1.28; color: var(--text2); margin-top: 14px; }
+
+/* charts */
+.ax { font-family: 'Plex Mono', monospace; font-size: 24px; fill: var(--text3); }
+.ax-strong { font-family: 'Plex Mono', monospace; font-size: 26px; fill: var(--text1); }
+.chart-label { font-family: 'Plex Mono', monospace; font-size: 26px; fill: var(--text2); }
+.big-label { font-family: 'Plex Mono', monospace; font-size: 34px; fill: var(--text1); }
+
+/* overlays */
+#notes { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 128px 56px; background: rgba(22,22,22,.97);
+  border-top: 1px solid var(--layer3); font-size: 32px; line-height: 1.4; color: var(--text1); transform: translateY(100%);
+  transition: transform .24s cubic-bezier(0.2, 0, 0.38, 0.9); z-index: 40; }
+#notes.on { transform: none; }
+#notes .h { font-family: 'Plex Mono', monospace; font-size: 22px; color: var(--text3); margin-bottom: 12px; }
+#overview { position: absolute; inset: 0; background: rgba(11,11,11,.98); z-index: 45; display: none; padding: 96px 128px; }
+#overview.on { display: block; }
+#overview h2 { font-weight: 300; font-size: 48px; margin: 0 0 40px; }
+#overview .g { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+#overview button { all: unset; cursor: pointer; background: var(--layer1); border-top: 1px solid var(--layer3); padding: 20px 24px; min-height: 112px; }
+#overview button .n { font-family: 'Plex Mono', monospace; font-size: 22px; color: var(--accentLight); }
+#overview button .t { display: block; font-size: 24px; color: var(--text1); margin-top: 8px; line-height: 1.25; }
+#overview button.sel, #overview button:focus-visible { outline: 2px solid var(--accentMid); background: var(--layer2); }
+#hud { position: absolute; right: 32px; top: 24px; font-family: 'Plex Mono', monospace; font-size: 22px; color: var(--text3);
+  z-index: 46; opacity: 0; transition: opacity .2s; }
+#hud.on { opacity: 1; }
