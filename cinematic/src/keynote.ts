@@ -88,7 +88,7 @@ function s3(root: HTMLElement): Built {
   const deep = s('text', { x: ch.x(2) + 20, y: ch.y(D.cum[1]) + 44, class: 'chart-label', text: fm(D.cum[1]) });
   const endL = s('text', { x: ch.x(5) - 8, y: ch.y(D.cum[4]) - 24, class: 'chart-label', 'text-anchor': 'end', style: `fill:${C.text1}`, text: fm(D.cum[4]) });
   g.append(pline, pdot, plabel, deep, endL);
-  gsap.set([pline, pdot, deep, endL], { autoAlpha: 0 });
+  gsap.set([pline, pdot, plabel, deep, endL], { autoAlpha: 0 });
   // sellable share -> payback
   const sens = [[0.6, D.sensitivity.find((x: any) => x.key === 'basis').payback], [0.25, D.sensitivity.find((x: any) => x.key === 'verkoopbaar_25').payback], [0, null]] as [number, number | null][];
   const sx = 1370, sw = 420, maxY = 8;
@@ -107,7 +107,7 @@ function s3(root: HTMLElement): Built {
   });
   st.step(t => { const e = opening(tl, fr, t); springBar(tl, bars, t + 0.6, '50% 0%', 0.15); fade(tl, bl, t + 0.8, 0.4, 0.15, 6); return Math.max(e, t + 1.6); });
   st.step(t => { tl.to(bars, { autoAlpha: 0.22, duration: 0.5 }, t); tl.to(bl, { autoAlpha: 0, duration: 0.4 }, t); const e = ch.reveal(tl, t + 0.2, 3.2, 0, 1, 'none'); fade(tl, deep, ch.tAt(ch.x(2), t + 0.2, 3.2), 0.4, 0, 6); fade(tl, endL, e - 0.2, 0.4, 0, 6); return e + 0.3; });
-  st.step(t => { tl.fromTo(pdot, { autoAlpha: 0, scale: 0, transformOrigin: '50% 50%' }, { autoAlpha: 1, scale: 1, duration: 0.8, ease: 'back.out(2.2)' }, t); tl.fromTo(pline, { autoAlpha: 1, drawSVG: '0%' }, { drawSVG: '100%', duration: 0.6, ease: 'enter' }, t + 0.1); return countUp(tl, plabel, D.payback, v => v.toFixed(1) + ' years', t + 0.2, 1.3); });
+  st.step(t => { tl.fromTo(pdot, { autoAlpha: 0, scale: 0, transformOrigin: '50% 50%' }, { autoAlpha: 1, scale: 1, duration: 0.8, ease: 'back.out(2.2)' }, t); tl.fromTo(pline, { autoAlpha: 1, drawSVG: '0%' }, { drawSVG: '100%', duration: 0.6, ease: 'enter' }, t + 0.1); fade(tl, plabel, t + 0.2, 0.3, 0, 0); return countUp(tl, plabel, D.payback, v => v.toFixed(1) + ' years', t + 0.2, 1.3); });
   st.step(t => { fade(tl, sh, t, 0.4, 0, 6); rows.forEach((r, i) => { springBar(tl, r.bar, t + 0.2 + i * 0.25, '0% 50%', 0, 0.8); tl.fromTo(r.bar, { scaleY: 1 }, { scaleY: 1 }, t); tl.fromTo(r.bar, { scaleX: 0, transformOrigin: '0% 50%' }, { scaleX: 1, duration: 0.8, ease: 'back.out(1.3)' }, t + 0.2 + i * 0.25); fade(tl, [r.lab, r.val], t + 0.4 + i * 0.25, 0.4, 0, 6); }); return t + 1.6; });
   return st.done(T(c.notes));
 }

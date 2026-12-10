@@ -1249,7 +1249,6 @@
     "€21.1m",
     "€24.4m",
     "€9.8m",
-    "0.0 years",
     "03 · Business case & opportunities",
     "€55.3m pays back in 2.9 years, but only if Sales actually sells the extra volume",
     "Buderus · CIO Point of View · Executive Board, 16 December 2026",
@@ -1268,7 +1267,6 @@
     "2029",
     "2030",
     "2031",
-    "0.0 years",
     "−€30.6m",
     "€98.8m",
     "03 · Business case & opportunities",
@@ -2473,7 +2471,7 @@
    "num": 6,
    "step": 0,
    "steps": 4,
-   "t": 0.317,
+   "t": 0.3,
    "duration": 3.79,
    "busy": true
   }
