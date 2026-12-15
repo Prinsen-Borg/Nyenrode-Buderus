@@ -17,7 +17,7 @@ Everything runs offline from one HTML file. No network, no fonts from a CDN.
 | What | Path |
 |---|---|
 | Online, to view and share | Claude artifact (public link): https://claude.ai/artifact/63pY6huQFPh9gSyHat9SMF |
-| Online, share copy for Claude users | Claude artifact: https://claude.ai/artifact/4BSSP2UuDKrxT8XyiwZCww (private until the owner shares it with **Share**) |
+| Online, share copy for Claude users | Claude artifact: https://claude.ai/artifact/4BSSP2UuDKrxT8XyiwZCww (private until the owner shares it with **Share**). Every new build is published to both artifacts. |
 | Offline single file (use this on the day) | `buderus-cinematic.html`: download it and open it in Chrome or Edge; it is the same file as `dist-single/index.html` |
 | Normal build | `dist/` |
 | PDF fallback (slides 1–10 and the end card, final builds; slides 6, 7 and 9 also with their earlier view) | `fallback/keynote.pdf` |
