@@ -20,6 +20,7 @@ Everything runs offline from one HTML file. No network, no fonts from a CDN.
 | Offline single file (use this on the day) | `buderus-cinematic.html`: download it and open it in Chrome or Edge; it is the same file as `dist-single/index.html` |
 | Normal build | `dist/` |
 | PDF fallback (slides 1–10 and the end card, final builds) | `fallback/keynote.pdf` |
+| Presenter cheat sheet (2 pages A4: keys, running order, slide lines, OEE, value, innovations, Q&A) | `presenter/presenter-cheatsheet.pdf` (rebuild: `python3 scripts/cheatsheet.py` then `node scripts/cheatsheet-pdf.cjs`) |
 | Video fallback (the film, 1080p, 25 fps, H.264) | `fallback/film-1080p.mp4` |
 | Storyboard and build list | `STORYBOARD.md` |
 | Every on-screen sentence, with its source | `src/content.en.json` |
