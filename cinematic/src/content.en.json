@@ -7,77 +7,485 @@
   "group": "Group 3 · Advanced IT no. 15 · Nyenrode",
   "fiction": "Fictional case for teaching purposes",
   "start": "Press any key",
-  "labels": { "case": "case", "group": "assumption", "assumption": "assumption" },
+  "labels": {
+   "case": "case",
+   "group": "assumption",
+   "assumption": "assumption",
+   "scenario": "scenario · fiction"
+  },
   "src": "D slide 0 (title); CASE §People"
  },
  "film": {
-  "seconds": 90,
+  "seconds": 102,
   "shots": [
-   { "id": "signal", "start": 0, "dur": 5, "text": "It began with one signal.", "caption": "Pilot plant · sensor data · online", "label": "case", "src": "CASE §Situation (pilot); D slide 1" },
-   { "id": "title", "start": 5, "dur": 6, "text": "One digital foundation, local control", "caption": "CIO Point of View · Executive Board, 16 December 2026", "src": "D slide 0" },
-   { "id": "tension", "start": 11, "dur": 6, "text": "Standardise for the group. Respect every plant.", "caption": "{{i:structure.plants}} plants · {{i:structure.lines}} lines", "label": "assumption", "src": "CASE §The question (core tension); CF §1 plants/lines" },
-   { "id": "stake", "start": 17, "dur": 6, "text": "The pilot showed what sensor data can do.", "caption": "Predictive maintenance · availability · quality", "steps": ["Alert", "Planner confirms", "Work order"], "label": "case", "src": "CASE §Situation; D slide 1 Situation; CF §4 Maximo sequence" },
-   { "id": "complication", "start": 23, "dur": 5, "text": "But it does not scale by itself.", "caption": "Flat networks · supplier tunnels · {{i:structure.legacy_lines}} lines on Windows XP", "label": "assumption", "src": "D slide 1 Complication" },
-   { "id": "answer", "start": 28, "dur": 8, "text": "Shared foundation. Local control.", "parts": ["Group data and AI platform", "OT-DMZ in every plant", "Machine control stays local"], "src": "D slide 7; sync/besluiten.json decision 1" },
-   { "id": "tranches", "start": 36, "dur": 9, "text": "{{m:invest_total}}. Three tranches. Each behind a gate.", "bars": ["Today", "Gate 1 · Dec 2027", "Gate 2 · Dec 2028"], "src": "D slide 3, slide 10 decision 3; model V7 invest_year" },
-   { "id": "payback", "start": 45, "dur": 11, "text": "Payback in {{y:payback}}.", "caption": "Cumulative net cash flow, €m, incl. running costs", "deepest": "Deepest point {{m:peak_exposure}}", "end": "{{m:cum.4}} by 2031", "events": ["Batch 1 live", "Next batches", "Legacy batch"], "label": "assumption", "src": "D slide 3; model V7 base.cum, payback" },
-   { "id": "value", "start": 56, "dur": 5, "text": "Only if Sales sells the extra volume.", "callout": "Base case: {{p:sellable}} of the extra output sold · NPV {{m:npv5}} at 8%", "label": "assumption", "src": "D slide 3 title and KPIs" },
-   { "id": "baseline", "start": 61, "dur": 6, "text": "2027: a security baseline in all ten plants.", "caption": "Cyber risk: high / high today · low / medium by end 2029", "src": "D slide 6, slide 9" },
-   { "id": "governance", "start": 67, "dur": 6, "text": "Value, risk, readiness. The plant keeps a veto.", "parts": ["Value", "Risk", "Readiness", "Gate", "Plant manager: go/no-go"], "src": "D slide 5" },
-   { "id": "people", "start": 73, "dur": 5, "text": "What touches the machines, we build ourselves.", "caption": "A central team plus a champion in every plant", "src": "D slide 8" },
-   { "id": "ask", "start": 78, "dur": 12, "text": "Five decisions today.", "caption": "{{m:invest_year.0}} released today", "src": "sync/besluiten.json (title_en); D slide 2" }
+   {
+    "id": "signal",
+    "start": 0,
+    "dur": 5,
+    "text": "It began with one signal.",
+    "caption": "Pilot plant · sensor data · online",
+    "label": "case",
+    "src": "CASE §Situation (pilot); D slide 1"
+   },
+   {
+    "id": "title",
+    "start": 5,
+    "dur": 6,
+    "text": "One digital foundation, local control",
+    "caption": "CIO Point of View · Executive Board, 16 December 2026",
+    "src": "D slide 0"
+   },
+   {
+    "id": "market",
+    "start": 11,
+    "dur": 5,
+    "text": "The heat-pump market is turning.",
+    "text2": "Competitors are not waiting.",
+    "caption": "Rivals add capacity and cut prices; demand goes to whoever is ready first",
+    "label": "scenario",
+    "src": "Dramatised scenario (fictional case); market dip after 2023: context/company-reference.md"
+   },
+   {
+    "id": "pitch",
+    "start": 16,
+    "dur": 7,
+    "text": "Every heat pump must cost less to build and to serve.",
+    "parts": [
+     [
+      "Predictive maintenance",
+      "fewer breakdowns"
+     ],
+     [
+      "Live OEE per line",
+      "more units from every line"
+     ],
+     [
+      "AI quality inspection",
+      "fewer failures at the customer"
+     ],
+     [
+      "AI energy optimisation",
+      "less energy per unit"
+     ]
+    ],
+    "caption": "Lower cost to serve → a sharper price → more heat pumps sold",
+    "label": "assumption",
+    "src": "D slide 4 (use cases); business case V7 levers; cost-to-serve argument: group"
+   },
+   {
+    "id": "tension",
+    "start": 23,
+    "dur": 6,
+    "text": "Standardise for the group. Respect every plant.",
+    "caption": "{{i:structure.plants}} plants · {{i:structure.lines}} lines",
+    "label": "assumption",
+    "src": "CASE §The question (core tension); CF §1 plants/lines"
+   },
+   {
+    "id": "stake",
+    "start": 29,
+    "dur": 6,
+    "text": "The pilot showed what sensor data can do.",
+    "caption": "Predictive maintenance · availability · quality",
+    "steps": [
+     "Alert",
+     "Planner confirms",
+     "Work order"
+    ],
+    "label": "case",
+    "src": "CASE §Situation; D slide 1 Situation; CF §4 Maximo sequence"
+   },
+   {
+    "id": "complication",
+    "start": 35,
+    "dur": 5,
+    "text": "But it does not scale by itself.",
+    "caption": "Flat networks · supplier tunnels · {{i:structure.legacy_lines}} lines on Windows XP",
+    "label": "assumption",
+    "src": "D slide 1 Complication"
+   },
+   {
+    "id": "answer",
+    "start": 40,
+    "dur": 8,
+    "text": "Shared foundation. Local control.",
+    "parts": [
+     "Group data and AI platform",
+     "OT-DMZ in every plant",
+     "Machine control stays local"
+    ],
+    "src": "D slide 7; sync/besluiten.json decision 1"
+   },
+   {
+    "id": "tranches",
+    "start": 48,
+    "dur": 9,
+    "text": "{{m:invest_total}}. Three tranches. Each behind a gate.",
+    "bars": [
+     "Today",
+     "Gate 1 · Dec 2027",
+     "Gate 2 · Dec 2028"
+    ],
+    "src": "D slide 3, slide 10 decision 3; model V7 invest_year"
+   },
+   {
+    "id": "payback",
+    "start": 57,
+    "dur": 11,
+    "text": "Payback in {{y:payback}}.",
+    "caption": "Cumulative net cash flow, €m, incl. running costs",
+    "deepest": "Deepest point {{m:peak_exposure}}",
+    "end": "{{m:cum.4}} by 2031",
+    "events": [
+     "Batch 1 live",
+     "Next batches",
+     "Legacy batch"
+    ],
+    "label": "assumption",
+    "src": "D slide 3; model V7 base.cum, payback"
+   },
+   {
+    "id": "value",
+    "start": 68,
+    "dur": 5,
+    "text": "Only if Sales sells the extra volume.",
+    "callout": "Base case: {{p:sellable}} of the extra output sold · NPV {{m:npv5}} at 8%",
+    "label": "assumption",
+    "src": "D slide 3 title and KPIs"
+   },
+   {
+    "id": "baseline",
+    "start": 73,
+    "dur": 6,
+    "text": "2027: a security baseline in all ten plants.",
+    "caption": "Cyber risk: high / high today · low / medium by end 2029",
+    "src": "D slide 6, slide 9"
+   },
+   {
+    "id": "governance",
+    "start": 79,
+    "dur": 6,
+    "text": "Value, risk, readiness. The plant keeps a veto.",
+    "parts": [
+     "Value",
+     "Risk",
+     "Readiness",
+     "Gate",
+     "Plant manager: go/no-go"
+    ],
+    "src": "D slide 5"
+   },
+   {
+    "id": "people",
+    "start": 85,
+    "dur": 5,
+    "text": "What touches the machines, we build ourselves.",
+    "caption": "A central team plus a champion in every plant",
+    "src": "D slide 8"
+   },
+   {
+    "id": "ask",
+    "start": 90,
+    "dur": 12,
+    "text": "Five decisions today.",
+    "caption": "{{m:invest_year.0}} released today",
+    "src": "sync/besluiten.json (title_en); D slide 2"
+   }
   ]
  },
  "keynote": {
   "minutes": 12,
   "slides": [
-   { "n": 1, "section": "01 · Situation", "headline": "The pilot shows what sensor data can do; to scale it safely across ten plants, Buderus first needs one secure foundation",
-     "items": [
-      { "k": "Situation", "t": "A pilot at one plant monitors installations and products online", "label": "case" },
-      { "k": "Complication", "t": "OT is business-critical; plant networks are flat; 18 lines run on Windows XP", "label": "assumption" },
-      { "k": "Recommendation", "t": "One group foundation; plants apply it within their own limits" } ],
-     "notes": "The CEO asked how Buderus should govern IT and OT so that data, AI and IoT become a structural part of production and maintenance. The pilot showed potential for predictive maintenance, higher availability and better quality, but the case gives no figures. It does not scale by itself: OT is business-critical, networks are flat, suppliers use their own tunnels. Our answer: standardise the foundation at group level, plants apply it within their own OT, safety and continuity limits, and we scale only after proof.",
-     "src": "D slide 1" },
-   { "n": 2, "section": "02 · Management summary", "headline": "We ask five decisions that release {{m:invest_total}} in three tranches: a security baseline in all ten plants first, then scale per batch after proof",
-     "kpis": [ { "v": "{{m:invest_total}}", "l": "investment in 3 tranches", "label": "assumption" }, { "v": "{{m:full_runrate}}", "l": "benefits a year from 2030", "label": "assumption" }, { "v": "{{y:payback}}", "l": "payback at {{p:sellable}} sold", "label": "assumption" }, { "v": "{{i:structure.lines}} lines", "l": "in {{i:structure.plants}} plants by 2029", "label": "assumption" } ],
-     "notes": "Four numbers: {{m:invest_total}} in three tranches, {{m:invest_year.0}} of it today; {{m:full_runrate}} benefits a year from 2030, all assumptions; payback {{y:payback}}, NPV {{m:npv5}} at 8%; 120 lines in 10 plants connected by end 2029. Why: the bottleneck is not the AI model but the boundary between IT and OT. What: central what can be shared, local what must keep running. How: a security baseline in 2027, then two batches behind gates.",
-     "src": "D slide 2" },
-   { "n": 3, "section": "03 · Business case & opportunities", "headline": "{{m:invest_total}} pays back in {{y:payback}}, but only if Sales actually sells the extra volume",
-     "chart_caption": "Cumulative net cash flow, €m, after running costs ({{m:run_year.3}} a year from 2030) · bars: tranches",
-     "npv_note": "NPV {{m:npv5}} at {{p:sellable}} sold",
-     "notes": "Cash flow includes running costs: {{m:run_year.0}} in 2027, {{m:run_year.3}} a year from 2030. The deepest point is {{m:peak_exposure}} in 2028; the line turns positive in 2029. How the {{m:full_runrate}} is built: OEE from {{p:oee.base}} to {{p:oee.target}} adds {{p1:oee.capacity}} capacity; {{p:sellable}} of it sold at {{p:margin}} margin is {{m:levers_full.output}}, plus maintenance, scrap and energy. The sellable share decides everything: at 25% payback is {{y:sensitivity.1.payback}}, at 0% more than 8.",
-     "src": "D slide 3" },
-   { "n": 4, "section": "03 · Business case & opportunities", "headline": "Predictive maintenance ({{m:usecases.0.value}}) and live OEE ({{m:usecases.1.value}}) carry the case and go live first, in Q3 2027",
-     "trends": [ "Physical AI", "AI Security Platforms", "Domain-Specific Language Models" ],
-     "notes": "Predictive maintenance is {{m:pdm_split.maintenance}} lower maintenance plus {{m:pdm_split.margin}} margin on extra output; live OEE is all margin on extra output. AI quality inspection follows in 2028, energy optimisation in 2029. Our Gartner top 3: Physical AI for condition monitoring, AI Security Platforms to secure models on 120 lines, domain-specific language models for maintenance knowledge, never for machine control.",
-     "src": "D slide 4" },
-   { "n": 5, "section": "04 · IT governance, risk & compliance", "headline": "Each tranche is released only after a gate on value, risk and readiness; the plant keeps a veto",
-     "gate": [ { "k": "Value", "t": "Finance, Sales" }, { "k": "Risk", "t": "CISO, OT" }, { "k": "Readiness", "t": "Plant manager" } ],
-     "route": [ "Steering Group advises", "Executive Board decides" ],
-     "outcomes": [ "Continue", "Adjust", "Scale up", "Stop" ],
-     "vetoes": [ "Plant manager: go/no-go", "CISO: block" ],
-     "notes": "Finance validates OEE with the group definition and the accuracy of alerts; Sales confirms the sellable volume. The CISO and OT check that the programme caused no OT incident and that recovery is tested. The plant manager checks readiness. The Steering Group advises, the Board decides on the next tranche. No central decision overrides a local stop, and the CISO can block if the residual risk exceeds the risk appetite.",
-     "src": "D slide 5" },
-   { "n": 6, "section": "04 · IT governance, risk & compliance", "headline": "The security baseline takes every plant out of high/high in 2027 and brings the cyber risk to low/medium by end 2029",
-     "matrix": { "cols": [ "Dec 2026", "end 2027", "end 2029" ], "rows": [ { "k": "Batch 1 (pilot + 2)", "v": [ "high / high", "low / high", "low / medium" ] }, { "k": "Next batches (7)", "v": [ "high / high", "medium / high", "low / medium" ] }, { "k": "18 XP lines", "v": [ "high / high", "medium / high", "low / medium" ] } ] },
-     "notes": "First the whole picture: ten programme risks in one matrix; five have a high impact (backup B6 has the list, B7 the COBIT 2019 objectives). Then risk 1, a cyber attack via the IT/OT boundary, per batch. In 2027 every plant gets monitoring, an OT-DMZ and a central jump host; the 18 XP lines go into their own cell. Impact drops to medium once zones per line, tested recovery and the XP migration are in place. Each risk area has a COBIT 2019 objective, such as Managed Security (APO13) and Managed Vendors (APO10). NIS2 applies now.",
-     "src": "D slide 6" },
-   { "n": 7, "section": "05 · Future state architecture & IT org design", "headline": "An OT-DMZ in every plant closes the gap between IT and OT: machine control stays local, data and AI go central",
-     "levels": [ { "k": "Level 4 · Group", "t": "Group data and AI platform" }, { "k": "Level 3.5 · OT-DMZ", "t": "The only bridge; the edge pulls" }, { "k": "Level 3 · Plant", "t": "Local MES, edge and historian" }, { "k": "Level 0–2 · Line", "t": "PLC, SCADA and safety stay local" } ],
-     "notes": "Today: flat networks, manual CSV transfers, suppliers in through their own tunnels, the pilot in a stand-alone sandbox. Target 2029: one group platform, an OT-DMZ per plant as the only bridge, local control that keeps running if the link fails. Hybrid and federated: cloud-only fails on continuity, each plant on its own fails on scale. Everything from IT to OT is signed and tested offline, and can be rolled back.",
-     "src": "D slide 7" },
-   { "n": 8, "section": "05 · Future state architecture & IT org design", "headline": "A central team plus a champion in every plant closes the skills gap; what touches the machines, we build ourselves",
-     "items": [ { "k": "Build", "t": "OT/IT integration, OT security, data engineering" }, { "k": "Buy", "t": "Platform, cloud and edge, sensors and cameras" }, { "k": "Borrow", "t": "AI specialists, with mandatory knowledge transfer" } ],
-     "notes": "Central: one release train, Digital Operations, with product teams per use case and platform teams. Per plant: a digital champion and a dedicated OT engineer; the plant manager owns adoption. Learning path: 2027 assess and train OT engineers on the baseline, 2028 training per batch, 2029 embed in HR. A career path from technician to OT/IT integrator.",
-     "src": "D slide 8" },
-   { "n": 9, "section": "06 · Program structure & roadmap", "headline": "First the security baseline in ten plants; 7 plants and 18 legacy lines follow only after gate 1 and gate 2",
-     "rows": [ "Security baseline", "Batch 1", "Next batches", "Legacy batch" ],
-     "notes": "Five workstreams, run with SAFe as management chose. 2027 builds and validates: the baseline in all ten plants, batch 1 with the pilot plant and two more, live in Q3. Gate 1 in December 2027 releases {{m:invest_year.1}} for the next seven plants; gate 2 in December 2028 releases {{m:invest_year.2}} for the 18 legacy lines, isolated since 2027 and migrated in 2029. Each gate can continue, adjust, scale up or stop.",
-     "src": "D slide 9" },
-   { "n": 10, "section": "07 · Board decisions & next steps", "headline": "With five decisions today, the security baseline starts in January and batch 1 is ready for go/no-go in March",
-     "next": [ { "k": "January", "t": "Steering Group with Sales, risk appetite, baselines" }, { "k": "February", "t": "Platform choice; central jump host live" }, { "k": "March", "t": "PI planning, XP isolation plan, go/no-go batch 1" } ],
-     "notes": "The five decisions: architecture, governance, funding, risk limits and people. Today the Board releases tranche 1, {{m:invest_year.0}}. January: the Steering Group with Sales, the risk appetite and baselines. February: the platform choice and the central jump host live; supplier tunnels close one by one after a test, all by end Q3. March: PI planning, the XP isolation plan and the go/no-go for batch 1.",
-     "src": "D slide 10" }
+   {
+    "n": 1,
+    "section": "01 · Situation · the pitch",
+    "headline": "Competitors are not waiting: four innovations cut our cost to serve, so Buderus can win the heat-pump upturn, scaled safely from one foundation",
+    "items": [
+     {
+      "k": "Why now",
+      "t": "The heat-pump market is turning; rivals add capacity and cut prices",
+      "label": "scenario"
+     },
+     {
+      "k": "What",
+      "t": "Predictive maintenance, live OEE, AI quality inspection and AI energy optimisation"
+     },
+     {
+      "k": "Why it matters",
+      "t": "Each unit costs less to build and serve, so we can price to win volume",
+      "label": "assumption"
+     },
+     {
+      "k": "How",
+      "t": "One group foundation; plants keep control; scale only after proof"
+     }
+    ],
+    "notes": "The 30-second pitch. Why now: the heat-pump market is at a turning point after the dip since 2023, and our competitors are not waiting; they add capacity and cut prices (a dramatised scenario, this is a fictional case). What: four innovations that grew out of the pilot: predictive maintenance, live OEE per line, AI quality inspection and AI energy optimisation. Why it matters: to grow the market, a heat pump must become cheaper to buy; that only works if each unit is cheaper to build and to serve: fewer breakdowns, more units per line, less scrap and fewer failures at the customer, less energy. How: the pilot works but does not scale by itself, because OT is business-critical and networks are flat. So we standardise the foundation at group level, plants apply it within their own limits, and we scale only after proof.",
+    "src": "D slide 1"
+   },
+   {
+    "n": 2,
+    "section": "02 · Management summary",
+    "headline": "We ask five decisions that release {{m:invest_total}} in three tranches: a security baseline in all ten plants first, then scale per batch after proof",
+    "kpis": [
+     {
+      "v": "{{m:invest_total}}",
+      "l": "investment in 3 tranches",
+      "label": "assumption"
+     },
+     {
+      "v": "{{m:full_runrate}}",
+      "l": "benefits a year from 2030",
+      "label": "assumption"
+     },
+     {
+      "v": "{{y:payback}}",
+      "l": "payback at {{p:sellable}} sold",
+      "label": "assumption"
+     },
+     {
+      "v": "{{i:structure.lines}} lines",
+      "l": "in {{i:structure.plants}} plants by 2029",
+      "label": "assumption"
+     }
+    ],
+    "notes": "Four numbers: {{m:invest_total}} in three tranches, {{m:invest_year.0}} of it today; {{m:full_runrate}} benefits a year from 2030, all assumptions; payback {{y:payback}}, NPV {{m:npv5}} at 8%; 120 lines in 10 plants connected by end 2029. Why: the bottleneck is not the AI model but the boundary between IT and OT. What: central what can be shared, local what must keep running. How: a security baseline in 2027, then two batches behind gates.",
+    "src": "D slide 2"
+   },
+   {
+    "n": 3,
+    "section": "03 · Business case & opportunities",
+    "headline": "{{m:invest_total}} pays back in {{y:payback}}, but only if Sales actually sells the extra volume",
+    "chart_caption": "Cumulative net cash flow, €m, after running costs ({{m:run_year.3}} a year from 2030) · bars: tranches",
+    "npv_note": "NPV {{m:npv5}} at {{p:sellable}} sold",
+    "notes": "Cash flow includes running costs: {{m:run_year.0}} in 2027, {{m:run_year.3}} a year from 2030. The deepest point is {{m:peak_exposure}} in 2028; the line turns positive in 2029. How the {{m:full_runrate}} is built: OEE from {{p:oee.base}} to {{p:oee.target}} adds {{p1:oee.capacity}} capacity; {{p:sellable}} of it sold at {{p:margin}} margin is {{m:levers_full.output}}, plus maintenance, scrap and energy. The sellable share decides everything: at 25% payback is {{y:sensitivity.1.payback}}, at 0% more than 8.",
+    "src": "D slide 3"
+   },
+   {
+    "n": 4,
+    "section": "03 · Business case & opportunities",
+    "headline": "Predictive maintenance ({{m:usecases.0.value}}) and live OEE ({{m:usecases.1.value}}) carry the case and go live first, in Q3 2027",
+    "trends": [
+     "Physical AI",
+     "AI Security Platforms",
+     "Domain-Specific Language Models"
+    ],
+    "notes": "Four innovations, one reason: every heat pump and boiler becomes cheaper to build and to serve, which lets Sales price to win volume. Predictive maintenance is {{m:pdm_split.maintenance}} lower maintenance plus {{m:pdm_split.margin}} margin on extra output; live OEE is all margin on extra output. AI quality inspection follows in 2028, energy optimisation in 2029. Our Gartner top 3: Physical AI for condition monitoring, AI Security Platforms to secure models on 120 lines, domain-specific language models for maintenance knowledge, never for machine control.",
+    "src": "D slide 4",
+    "why": [
+     "fewer breakdowns",
+     "more units per line",
+     "fewer failures at the customer",
+     "less energy per unit"
+    ]
+   },
+   {
+    "n": 5,
+    "section": "04 · IT governance, risk & compliance",
+    "headline": "Each tranche is released only after a gate on value, risk and readiness; the plant keeps a veto",
+    "gate": [
+     {
+      "k": "Value",
+      "t": "Finance, Sales"
+     },
+     {
+      "k": "Risk",
+      "t": "CISO, OT"
+     },
+     {
+      "k": "Readiness",
+      "t": "Plant manager"
+     }
+    ],
+    "route": [
+     "Steering Group advises",
+     "Executive Board decides"
+    ],
+    "outcomes": [
+     "Continue",
+     "Adjust",
+     "Scale up",
+     "Stop"
+    ],
+    "vetoes": [
+     "Plant manager: go/no-go",
+     "CISO: block"
+    ],
+    "notes": "Finance validates OEE with the group definition and the accuracy of alerts; Sales confirms the sellable volume. The CISO and OT check that the programme caused no OT incident and that recovery is tested. The plant manager checks readiness. The Steering Group advises, the Board decides on the next tranche. No central decision overrides a local stop, and the CISO can block if the residual risk exceeds the risk appetite.",
+    "src": "D slide 5"
+   },
+   {
+    "n": 6,
+    "section": "04 · IT governance, risk & compliance",
+    "headline": "The security baseline takes every plant out of high/high in 2027 and brings the cyber risk to low/medium by end 2029",
+    "matrix": {
+     "cols": [
+      "Dec 2026",
+      "end 2027",
+      "end 2029"
+     ],
+     "rows": [
+      {
+       "k": "Batch 1 (pilot + 2)",
+       "v": [
+        "high / high",
+        "low / high",
+        "low / medium"
+       ]
+      },
+      {
+       "k": "Next batches (7)",
+       "v": [
+        "high / high",
+        "medium / high",
+        "low / medium"
+       ]
+      },
+      {
+       "k": "18 XP lines",
+       "v": [
+        "high / high",
+        "medium / high",
+        "low / medium"
+       ]
+      }
+     ]
+    },
+    "notes": "First the whole picture: ten programme risks in one matrix; five have a high impact (backup B6 has the list, B7 the COBIT 2019 objectives). Then risk 1, a cyber attack via the IT/OT boundary, per batch. In 2027 every plant gets monitoring, an OT-DMZ and a central jump host; the 18 XP lines go into their own cell. Impact drops to medium once zones per line, tested recovery and the XP migration are in place. Each risk area has a COBIT 2019 objective, such as Managed Security (APO13) and Managed Vendors (APO10). NIS2 applies now.",
+    "src": "D slide 6"
+   },
+   {
+    "n": 7,
+    "section": "05 · Future state architecture & IT org design",
+    "headline": "An OT-DMZ in every plant closes the gap between IT and OT: machine control stays local, data and AI go central",
+    "levels": [
+     {
+      "k": "Level 4 · Group",
+      "t": "Group data and AI platform"
+     },
+     {
+      "k": "Level 3.5 · OT-DMZ",
+      "t": "The only bridge; the edge pulls"
+     },
+     {
+      "k": "Level 3 · Plant",
+      "t": "Local MES, edge and historian"
+     },
+     {
+      "k": "Level 0–2 · Line",
+      "t": "PLC, SCADA and safety stay local"
+     }
+    ],
+    "notes": "First the as-is, what must be resolved: flat networks, supplier tunnels, 18 lines on Windows XP, manual CSV transfers, and the pilot in a stand-alone sandbox. Then the target: Target 2029: one group platform, an OT-DMZ per plant as the only bridge, local control that keeps running if the link fails. Hybrid and federated: cloud-only fails on continuity, each plant on its own fails on scale. Everything from IT to OT is signed and tested offline, and can be rolled back.",
+    "src": "D slide 7",
+    "asis_title": "As-is today: five limitations the target architecture must resolve",
+    "asis": [
+     {
+      "t": "Flat plant networks: office IT and machines on one network",
+      "fix": "OT-DMZ per plant, zones and conduits"
+     },
+     {
+      "t": "Suppliers come in through their own remote tunnels",
+      "fix": "one central jump host; tunnels close"
+     },
+     {
+      "t": "18 lines run on Windows XP and cannot be patched",
+      "fix": "isolated in 2027, migrated in 2029"
+     },
+     {
+      "t": "Data moves by manual CSV exports, per plant",
+      "fix": "edge and historian; the edge pulls"
+     },
+     {
+      "t": "The pilot runs in a stand-alone sandbox",
+      "fix": "one group data and AI platform"
+     }
+    ]
+   },
+   {
+    "n": 8,
+    "section": "05 · Future state architecture & IT org design",
+    "headline": "A central team plus a champion in every plant closes the skills gap; what touches the machines, we build ourselves",
+    "items": [
+     {
+      "k": "Build",
+      "t": "OT/IT integration, OT security, data engineering"
+     },
+     {
+      "k": "Buy",
+      "t": "Platform, cloud and edge, sensors and cameras"
+     },
+     {
+      "k": "Borrow",
+      "t": "AI specialists, with mandatory knowledge transfer"
+     }
+    ],
+    "notes": "Central: one release train, Digital Operations, with product teams per use case and platform teams. Per plant: a digital champion and a dedicated OT engineer; the plant manager owns adoption. Learning path: 2027 assess and train OT engineers on the baseline, 2028 training per batch, 2029 embed in HR. A career path from technician to OT/IT integrator.",
+    "src": "D slide 8"
+   },
+   {
+    "n": 9,
+    "section": "06 · Program structure & roadmap",
+    "headline": "First the security baseline in ten plants; 7 plants and 18 legacy lines follow only after gate 1 and gate 2",
+    "rows": [
+     "Security baseline",
+     "Batch 1",
+     "Next batches",
+     "Legacy batch"
+    ],
+    "notes": "Five workstreams, run with SAFe as management chose. 2027 builds and validates: the baseline in all ten plants, batch 1 with the pilot plant and two more, live in Q3. Gate 1 in December 2027 releases {{m:invest_year.1}} for the next seven plants; gate 2 in December 2028 releases {{m:invest_year.2}} for the 18 legacy lines, isolated since 2027 and migrated in 2029. Each gate can continue, adjust, scale up or stop. Last build, how the programme is steered: the Board funds and releases each tranche at a gate; the Steering Group, chaired by the COO with the CIO as vice-chair, meets monthly and advises; the CISO, the Architecture & Security Board and Finance can stop or correct; the release train delivers; the plant manager gives a go/no-go before every change. Escalation runs plant, Steering Group, Board.",
+    "src": "D slide 9",
+    "gov_title": "How the programme is steered",
+    "gov": [
+     {
+      "who": "Executive Board",
+      "does": "Sets goals and OT risk appetite; releases each tranche at gate 1 and gate 2",
+      "when": "At each gate"
+     },
+     {
+      "who": "Steering Group",
+      "does": "COO chairs, CIO vice-chair; Operations, Sales, Finance, IT, OT, Security, plants. Prioritises use cases, advises at each gate",
+      "when": "Monthly"
+     },
+     {
+      "who": "Can stop",
+      "does": "CISO blocks above risk appetite · Architecture & Security Board owns standards · Finance validates benefits",
+      "when": "Any time"
+     },
+     {
+      "who": "Release train",
+      "does": "“Digital Operations” (SAFe): product teams per use case, platform teams. Delivers; no investment or risk decisions",
+      "when": "PI planning, first March 2027"
+     },
+     {
+      "who": "Plants",
+      "does": "Plant manager gives go/no-go before every test or go-live; champion and OT engineer in every plant",
+      "when": "Before every change"
+     }
+    ],
+    "gov_escalation": "Escalation: plant → Steering Group → Board"
+   },
+   {
+    "n": 10,
+    "section": "07 · Board decisions & next steps",
+    "headline": "With five decisions today, the security baseline starts in January and batch 1 is ready for go/no-go in March",
+    "next": [
+     {
+      "k": "January",
+      "t": "Steering Group with Sales, risk appetite, baselines"
+     },
+     {
+      "k": "February",
+      "t": "Platform choice; central jump host live"
+     },
+     {
+      "k": "March",
+      "t": "PI planning, XP isolation plan, go/no-go batch 1"
+     }
+    ],
+    "notes": "The five decisions: architecture, governance, funding, risk limits and people. Today the Board releases tranche 1, {{m:invest_year.0}}. January: the Steering Group with Sales, the risk appetite and baselines. February: the platform choice and the central jump host live; supplier tunnels close one by one after a test, all by end Q3. March: PI planning, the XP isolation plan and the go/no-go for batch 1.",
+    "src": "D slide 10"
+   }
   ]
  },
  "short_decisions": [
@@ -88,19 +496,87 @@
   "A central team plus a digital champion in every plant"
  ],
  "short_src": "D slide 2 'Five decisions we ask today' (shortened there by the deck)",
- "endcard": { "headline": "Five decisions we ask today", "src": "sync/besluiten.json, word for word" },
+ "endcard": {
+  "headline": "Five decisions we ask today",
+  "src": "sync/besluiten.json, word for word"
+ },
  "backup": [
-  { "id": "gates", "title": "Gates 1 and 2 test measurable thresholds; without proof the tranche of {{m:invest_year.1}} or {{m:invest_year.2}} stays closed",
-    "cols": [ { "k": "Gate 1 · December 2027 · tranche 2 {{m:invest_year.1}}", "items": [ "Accuracy of maintenance alerts ≥ 70% over ≥ 3 months", "No OT incident caused by the programme", "Go/no-go from every plant manager" ] },
-              { "k": "Gate 2 · December 2028 · tranche 3 {{m:invest_year.2}}", "items": [ "Realised 2028 benefits ≥ 80% of plan", "OEM tunnels closed in all plants", "Go/no-go per legacy line" ] } ],
-    "src": "D appendix A3" },
-  { "id": "sensitivity", "title": "The sellable share of the extra output decides whether the case pays", "src": "D slide 3 sensitivity, appendix A2; model V7 sensitivity" },
-  { "id": "downside", "title": "In the downside the line stays below zero for {{y:downside.payback}}; a stop at gate 1 exposes {{m:stop_gate1.exposure}}", "ghost": "{{s:downside.name}}", "base": "Base case", "stop": "= tranche 1 {{m:stop_gate1.spent_tranche1}} + running costs {{m:run_year.0}} − benefits {{m:benefits.0}} in 2027. Batch 1 keeps running; the security baseline ({{m:stop_gate1.security_baseline}}) stays.", "label": "assumption", "src": "model V7 downside, stop_gate1; P appendix G" },
-  { "id": "riskmatrix", "title": "{{N}} programme risks each have a measure and a COBIT 2019 objective; {{H}} have a high impact", "x": "Likelihood", "y": "Impact", "source": "Likelihood and impact: the group's assessment before measures · deck appendix A4", "label": "assumption", "src": "exports/src/common.py RISKS = deck A4, PoV appendix F" },
-  { "id": "riskcobit", "title": "Each of the ten risks is anchored in two COBIT 2019 objectives", "source": "Objectives named as in the ISACA core model (ISACA, 2018) · deck appendix A4", "label": "", "src": "exports/src/common.py RISKS = deck A4" },
-  { "id": "risklimits", "title": "AI advises in every use case; only rejecting products and switching energy may become automatic after proof",
-    "items": [ { "k": "Category A", "t": "AI advises, a person acts" }, { "k": "Category B", "t": "After proof, a fixed PLC function acts" }, { "k": "Never automatic", "t": "Safety systems; maintenance actions" } ],
-    "src": "D appendix A5; sync/besluiten.json decision 4" },
-  { "id": "roadmap", "title": "Ten plants go live in three batches; the second and third only after a gate", "src": "D slide 9 rollout plan; CF §2" }
+  {
+   "id": "gates",
+   "title": "Gates 1 and 2 test measurable thresholds; without proof the tranche of {{m:invest_year.1}} or {{m:invest_year.2}} stays closed",
+   "cols": [
+    {
+     "k": "Gate 1 · December 2027 · tranche 2 {{m:invest_year.1}}",
+     "items": [
+      "Accuracy of maintenance alerts ≥ 70% over ≥ 3 months",
+      "No OT incident caused by the programme",
+      "Go/no-go from every plant manager"
+     ]
+    },
+    {
+     "k": "Gate 2 · December 2028 · tranche 3 {{m:invest_year.2}}",
+     "items": [
+      "Realised 2028 benefits ≥ 80% of plan",
+      "OEM tunnels closed in all plants",
+      "Go/no-go per legacy line"
+     ]
+    }
+   ],
+   "src": "D appendix A3"
+  },
+  {
+   "id": "sensitivity",
+   "title": "The sellable share of the extra output decides whether the case pays",
+   "src": "D slide 3 sensitivity, appendix A2; model V7 sensitivity"
+  },
+  {
+   "id": "downside",
+   "title": "In the downside the line stays below zero for {{y:downside.payback}}; a stop at gate 1 exposes {{m:stop_gate1.exposure}}",
+   "ghost": "{{s:downside.name}}",
+   "base": "Base case",
+   "stop": "= tranche 1 {{m:stop_gate1.spent_tranche1}} + running costs {{m:run_year.0}} − benefits {{m:benefits.0}} in 2027. Batch 1 keeps running; the security baseline ({{m:stop_gate1.security_baseline}}) stays.",
+   "label": "assumption",
+   "src": "model V7 downside, stop_gate1; P appendix G"
+  },
+  {
+   "id": "riskmatrix",
+   "title": "{{N}} programme risks each have a measure and a COBIT 2019 objective; {{H}} have a high impact",
+   "x": "Likelihood",
+   "y": "Impact",
+   "source": "Likelihood and impact: the group's assessment before measures · deck appendix A4",
+   "label": "assumption",
+   "src": "exports/src/common.py RISKS = deck A4, PoV appendix F"
+  },
+  {
+   "id": "riskcobit",
+   "title": "Each of the ten risks is anchored in two COBIT 2019 objectives",
+   "source": "Objectives named as in the ISACA core model (ISACA, 2018) · deck appendix A4",
+   "label": "",
+   "src": "exports/src/common.py RISKS = deck A4"
+  },
+  {
+   "id": "risklimits",
+   "title": "AI advises in every use case; only rejecting products and switching energy may become automatic after proof",
+   "items": [
+    {
+     "k": "Category A",
+     "t": "AI advises, a person acts"
+    },
+    {
+     "k": "Category B",
+     "t": "After proof, a fixed PLC function acts"
+    },
+    {
+     "k": "Never automatic",
+     "t": "Safety systems; maintenance actions"
+    }
+   ],
+   "src": "D appendix A5; sync/besluiten.json decision 4"
+  },
+  {
+   "id": "roadmap",
+   "title": "Ten plants go live in three batches; the second and third only after a gate",
+   "src": "D slide 9 rollout plan; CF §2"
+  }
  ]
 }

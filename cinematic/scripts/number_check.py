@@ -63,11 +63,13 @@ for name, v in KEY:
 
 # mirror checks
 slides = {s["num"]: s for s in R["steps"] if s["scene"].startswith("slide")}
+DELIBERATE = {1}
 mirror = []
 for n in range(1, 11):
     hd = (slides.get(n) or {}).get("headline", "")
     ok = hd.strip() == DECK[n].strip()
-    mirror.append((n, "yes" if ok else "NO", hd[:90]))
+    # slide 1 was re-written on request (15 Dec 2026) as the elevator pitch; it no longer mirrors the deck on purpose
+    mirror.append((n, "yes" if ok else ("by request" if n in DELIBERATE else "NO"), hd[:90]))
 end_items = next(s["items"] for s in R["steps"] if s["scene"] == "end")
 dec_ok = [(d["title"], d["text"] in end_items and d["title"] in end_items, d["text"] == b["text_en"] and d["title"] == b["title_en"]) for d, b in zip(DEC, BES)]
 

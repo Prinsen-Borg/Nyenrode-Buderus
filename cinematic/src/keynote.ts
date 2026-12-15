@@ -47,7 +47,7 @@ function s1(root: HTMLElement): Built {
   const c = SL()[0], st = new Steps(), tl = st.tl, fr = frame(root, c.section, c.headline, n10(1));
   const tr = s('path', { d: signalPath(0, 1920, 900, 40), fill: 'none', stroke: C.text3, 'stroke-width': 2 });
   fr.svg.append(tr);
-  const its = c.items.map((it: any, i: number) => item(root, 128 + i * 568, 470, 512, it.k, it.t, it.label));
+  const its = c.items.map((it: any, i: number) => item(root, 128 + i * 424, 500, 392, it.k, it.t, it.label));
   st.step(t => { const e = opening(tl, fr, t); draw(tl, tr, t + 0.2, 2.2, 'prod'); return e; });
   its.forEach((e: HTMLElement) => st.step(t => fade(tl, e, t, 0.6, 0, 18)));
   return st.done(c.notes);
@@ -121,7 +121,7 @@ function s3(root: HTMLElement): Built {
 function s4(root: HTMLElement): Built {
   const c = SL()[3], st = new Steps(), tl = st.tl, fr = frame(root, c.section, c.headline, n10(4));
   const uc = D.usecases as { name: string; value: number }[];
-  const X0 = 128, Wd = 1080, Y0 = 880, Ht = 340, max = D.full_runrate;
+  const X0 = 128, Wd = 1080, Y0 = 840, Ht = 320, max = D.full_runrate;
   const colW = Wd / (uc.length + 1), bw = colW - 40;
   const y = (v: number) => Y0 - v / max * Ht;
   let acc = 0;
@@ -131,7 +131,7 @@ function s4(root: HTMLElement): Built {
     const r = s('rect', { x, y: y(acc + u.value), width: bw, height: y(acc) - y(acc + u.value), fill: pal[i] });
     const v = s('text', { x: x + bw / 2, y: y(acc + u.value) - 16, class: 'ax-strong', 'text-anchor': 'middle', text: '' });
     const lab = h('div', { class: 'caption', style: { ...pos(x - 6, Y0 + 14, bw + 12), whiteSpace: 'normal', fontSize: '24px', lineHeight: '1.25', textAlign: 'center' } });
-    lab.textContent = u.name; root.append(lab); gsap.set(lab, { autoAlpha: 0 });
+    lab.append(h('div', { text: u.name }), h('div', { text: (c.why || [])[i] || '', style: { color: C.accentLight, fontSize: '24px', marginTop: '6px' } })); root.append(lab); gsap.set(lab, { autoAlpha: 0 });
     acc += u.value;
     fr.svg.append(r, v);
     return { r, v, lab, value: u.value };
@@ -228,6 +228,13 @@ function s6(root: HTMLElement): Built {
   const more = h('div', { class: 'caption', style: { ...pos(px, 846, 792), whiteSpace: 'normal', fontSize: '24px', color: C.text3 }, text: 'All ten risks with measures and COBIT 2019 objectives: backups B6 and B7' });
   root.append(cap, ...head, ...lab, ...vals.flat(), more);
   gsap.set([cap, ...head, ...lab, ...vals.flat(), more], { autoAlpha: 0 });
+  // build 1 legend: the name of every numbered risk (replaced by the risk-1 panel in build 2)
+  const legend = R.map((r, i) => {
+    const e = h('div', { style: { ...pos(px, 446 + i * 45, 792, 42), position: 'absolute', display: 'grid', gridTemplateColumns: '52px 1fr', alignItems: 'center', fontSize: '25px', color: C.text1, whiteSpace: 'nowrap' } },
+      h('div', { text: r.n, style: { width: '40px', height: '40px', borderRadius: '20px', background: heat(r.likelihood, r.impact), color: '#0b0b0b', fontFamily: 'Plex Mono', fontSize: '24px', lineHeight: '40px', textAlign: 'center', fontWeight: '500' } }),
+      h('div', { text: r.name }));
+    root.append(e); gsap.set(e, { autoAlpha: 0 }); return e;
+  });
   const move = (j: number, t: number) => pills.forEach((p: any, i: number) => {
     const q = at(m.rows[i].v[j], i), [l, im] = parse(m.rows[i].v[j]);
     const q0 = at(m.rows[i].v[j - 1], i);
@@ -235,8 +242,8 @@ function s6(root: HTMLElement): Built {
     const [l0, im0] = parse(m.rows[i].v[j - 1]);
     tl.fromTo(p.rect, { attr: { stroke: heat(l0, im0) } }, { attr: { stroke: heat(l, im) }, duration: 0.6, immediateRender: false }, t + 0.5 + i * 0.12);
   });
-  st.step(t => { const e = opening(tl, fr, t); fade(tl, cells, t + 0.5, 0.4, 0.03, 0); fade(tl, ax, t + 0.7, 0.4, 0, 0); tl.fromTo(dots, { autoAlpha: 0, scale: 0, transformOrigin: '50% 50%' }, { autoAlpha: 1, scale: 1, duration: 0.5, ease: 'back.out(2)', stagger: 0.07 }, t + 1.0); return Math.max(e, t + 1.0 + 0.5 + 0.63); });
-  st.step(t => { tl.to(others, { autoAlpha: 0.15, duration: 0.5 }, t); tl.to(r1, { autoAlpha: 0, duration: 0.4 }, t + 0.3); tl.fromTo(pills.map((p: any) => p.g), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4, stagger: 0.1 }, t + 0.4); fade(tl, [cap, ...lab], t + 0.2, 0.4, 0.06, 6); fade(tl, [head[0], ...vals[0]], t + 0.8, 0.4, 0.08, 6); return t + 1.6; });
+  st.step(t => { const e = opening(tl, fr, t); fade(tl, cells, t + 0.5, 0.4, 0.03, 0); fade(tl, ax, t + 0.7, 0.4, 0, 0); tl.fromTo(dots, { autoAlpha: 0, scale: 0, transformOrigin: '50% 50%' }, { autoAlpha: 1, scale: 1, duration: 0.5, ease: 'back.out(2)', stagger: 0.07 }, t + 1.0); fade(tl, legend, t + 1.0, 0.4, 0.07, 6); return Math.max(e, t + 1.0 + 0.5 + 0.63); });
+  st.step(t => { tl.to(legend, { autoAlpha: 0, duration: 0.3 }, t); tl.to(others, { autoAlpha: 0.15, duration: 0.5 }, t); tl.to(r1, { autoAlpha: 0, duration: 0.4 }, t + 0.3); tl.fromTo(pills.map((p: any) => p.g), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4, stagger: 0.1 }, t + 0.4); fade(tl, [cap, ...lab], t + 0.2, 0.4, 0.06, 6); fade(tl, [head[0], ...vals[0]], t + 0.8, 0.4, 0.08, 6); return t + 1.6; });
   st.step(t => { move(1, t); fade(tl, [head[1], ...vals[1]], t + 0.6, 0.4, 0.12, 6); return t + 1.6; });
   st.step(t => { move(2, t); fade(tl, [head[2], ...vals[2], more], t + 0.6, 0.4, 0.12, 6); return t + 1.6; });
   return st.done(T(c.notes));
@@ -258,8 +265,18 @@ function s7(root: HTMLElement): Built {
   const low = xs.map(x => s('path', { d: `M${x},${ys[3]} L${x},${ys[2] + bh}`, stroke: C.text3, 'stroke-width': 2, fill: 'none' }));
   const bridge = s('path', { d: `M1500,${ys[2]} L1500,${ys[1] + bh} M1500,${ys[1]} L1500,${ys[0] + bh}`, stroke: C.accentLight, 'stroke-width': 3, fill: 'none' });
   fr.svg.append(...low, bridge);
+  // first: the as-is limitations, each with what resolves it
+  const aT = h('div', { class: 'caption', style: { ...pos(128, 448), fontSize: '28px', color: C.text1 } }); aT.append(withLabel(c.asis_title, 'assumption'));
+  const aRows = (c.asis as { t: string; fix: string }[]).map((a, i) => {
+    const e = h('div', { style: { ...pos(128, 506 + i * 84, 1664, 76), position: 'absolute', display: 'grid', gridTemplateColumns: '1fr 640px', columnGap: '32px', alignItems: 'center', borderTop: `1px solid ${C.layer3}`, borderLeft: `6px solid ${C.neg}`, background: 'rgba(250,77,86,0.06)' } },
+      h('div', { text: a.t, style: { fontSize: '32px', color: C.text1, paddingLeft: '20px' } }),
+      h('div', { text: '→ ' + a.fix, style: { fontSize: '26px', color: C.accentLight } }));
+    root.append(e); gsap.set(e, { autoAlpha: 0 }); return e;
+  });
+  root.append(aT); gsap.set(aT, { autoAlpha: 0 });
   st.step(t => opening(tl, fr, t));
-  st.step(t => { fade(tl, [band[3].r, band[3].k, band[3].tt], t, 0.5, 0.05, 12); fade(tl, [band[2].r, band[2].k, band[2].tt], t + 0.4, 0.5, 0.05, 12); return draw(tl, low, t + 0.8, 0.6, 'std', 0.08); });
+  st.step(t => { fade(tl, aT, t, 0.4, 0, 0); fade(tl, aRows, t + 0.2, 0.45, 0.18, 10); return t + 0.2 + 0.45 + 0.18 * 4 + 0.2; });
+  st.step(t => { tl.to([aT, ...aRows], { autoAlpha: 0, duration: 0.35, ease: 'prod' }, t); t += 0.35; fade(tl, [band[3].r, band[3].k, band[3].tt], t, 0.5, 0.05, 12); fade(tl, [band[2].r, band[2].k, band[2].tt], t + 0.4, 0.5, 0.05, 12); return draw(tl, low, t + 0.8, 0.6, 'std', 0.08); });
   st.step(t => { draw(tl, band[1].r, t, 0.9, 'std'); return fade(tl, [band[1].k, band[1].tt], t + 0.3, 0.5, 0.05, 8); });
   st.step(t => { fade(tl, [band[0].r, band[0].k, band[0].tt], t, 0.5, 0.05, 12); return draw(tl, bridge, t + 0.3, 1.0, 'std'); });
   return st.done(T(c.notes));
@@ -323,6 +340,25 @@ function s9(root: HTMLElement): Built {
   st.step(t => grow(base, t, 1.2) + 0.2);
   st.step(t => { grow(b1a, t, 0.5); return grow(b1b, t + 0.5, 1.4) + 0.1; });
   st.step(t => { grow(lgA, t, 0.6); fade(tl, [rm.gl[0], rm.gg[0].g, rm.gt[0]], t + 0.4, 0.3, 0, 0); rm.gg[0].open(tl, t + 0.8); grow(nb, t + 1.0, 0.9); grow(nbL, t + 1.9, 0.6); fade(tl, [rm.gl[1], rm.gg[1].g, rm.gt[1]], t + 1.6, 0.3, 0, 0); rm.gg[1].open(tl, t + 2.0); return grow(lgB, t + 2.4, 0.8) + 0.2; });
+  // last build: how the programme is steered (the roadmap steps back)
+  const gT = h('div', { class: 'caption', style: { ...pos(128, 448), color: C.accentLight, fontSize: '30px' }, text: c.gov_title });
+  const rows = (c.gov as any[]).map((g, i) => {
+    const e = h('div', { style: { ...pos(128, 506 + i * 84, 1664, 78), position: 'absolute', display: 'grid', gridTemplateColumns: '300px 1fr 330px', columnGap: '28px', alignItems: 'center', borderTop: `1px solid ${C.layer3}`, background: i === 2 ? 'rgba(250,77,86,0.08)' : 'transparent' } },
+      h('div', { text: g.who, style: { fontSize: '32px', color: i === 2 ? C.neg : C.text1, fontWeight: '400', paddingLeft: '12px' } }),
+      h('div', { text: g.does, style: { fontSize: '24px', color: C.text2, lineHeight: '1.25' } }),
+      h('div', { class: 'mono', text: g.when, style: { fontSize: '24px', color: C.accentLight, textAlign: 'right', paddingRight: '12px' } }));
+    root.append(e); gsap.set(e, { autoAlpha: 0 }); return e;
+  });
+  const esc = h('div', { class: 'caption', style: { ...pos(128, 936), fontSize: '26px', color: C.text1 }, text: c.gov_escalation });
+  root.append(gT, esc); gsap.set([gT, esc], { autoAlpha: 0 });
+  st.step(t => {
+    tl.to([...all, ...rm.labs, ...rm.grid], { autoAlpha: 0, duration: 0.5, ease: 'prod' }, t);
+    fade(tl, gT, t + 0.4, 0.4, 0, 0);
+    fade(tl, rows, t + 0.5, 0.45, 0.16, 12);
+    const e = t + 0.5 + 0.45 + 0.16 * (rows.length - 1);
+    fade(tl, esc, e, 0.4, 0, 0);
+    return e + 0.5;
+  });
   return st.done(T(c.notes));
 }
 

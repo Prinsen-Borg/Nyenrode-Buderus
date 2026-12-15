@@ -54,3 +54,12 @@ Both reviewers also flagged the payback count-up in the film headline ("Payback 
 - Navigation pane (M / Sections button).
 - Risk matrix as a backup (B6) and the COBIT 2019 objectives by name (B7).
 - Risk matrix made central: slide 6 is now built on the full matrix (headline unchanged), and the film's baseline shot shows the matrix in miniature with risk 1 moving to low/medium. Colours for the lowest level changed from grey to green in slide 6, B6 and the film.
+- 15 Dec, presenter cheat sheet (`presenter/`, 2 pages A4) with a management summary and the pilot explained in product terms (our interpretation; the case gives no pilot scope).
+- 15 Dec, elevator pitch and drama:
+  - Film: two new shots after the title. *Market* shows the heat-pump market turning and rivals moving first, labelled `scenario · fiction` (dramatised; this is a fictional case and no market figures are shown). *Pitch* shows the four innovations, each with why it matters, and the cost-to-serve argument (lower cost to build and serve → a sharper price → more heat pumps sold). The film is now 102 s.
+  - Slide 1 is now the pitch: why now · what · why it matters · how. Its headline no longer mirrors the board deck, on purpose; `number_check.py` reports it as "by request".
+  - Slide 4: each use case shows why it matters under its bar.
+- 15 Dec, slide 6: a legend with the name of every risk in the first build.
+- 15 Dec, slide 7: the first build shows the five as-is limitations (flat networks, supplier tunnels, 18 XP lines, CSV transfers, the pilot sandbox), each with what resolves it; then the target levels.
+- 15 Dec, slide 9: a last build with the programme governance: Executive Board, Steering Group, who can stop (CISO, Architecture & Security Board, Finance), the release train and the plants, with rhythm and escalation line.
+- The keynote PDF now also has the earlier views of slides 6, 7 and 9 (14 pages).

@@ -16,15 +16,15 @@ WOFF = APP / "node_modules/@ibm/plex-sans/fonts/complete/woff2"
 MONO = APP / "node_modules/@ibm/plex-mono/fonts/complete/woff2"
 
 slides = [
-    (1, "4", "Signal · Situation · Complication · Recommendation", "The pilot proved nothing about scale; the bottleneck is the boundary between IT and OT, not the AI model."),
+    (1, "5", "Pitch: why now · what · why it matters · how", "Competitors are not waiting: four innovations make each heat pump cheaper to build and serve, so we can price to win volume."),
     (2, "3", "Headline · four numbers · five decisions", f"{m(D['invest_total'])} in three tranches, {m(D['invest_year'][0])} today; {m(D['full_runrate'])} a year from 2030; payback {D['payback']:.1f} years."),
     (3, "4", "Tranches · cash curve · payback · sellable share", f"Deepest point {m(D['peak_exposure'])} in 2028. Everything hangs on Sales: at 25% sold payback is {sens['verkoopbaar_25']['payback']:.1f} years."),
     (4, "3", "Headline · four use cases add up · Gartner top 3", f"Predictive maintenance and live OEE carry {m(uc['Predictive maintenance'] + uc['Live OEE per line'])} of the {m(D['full_runrate'])} and go live first, Q3 2027."),
     (5, "4", "Value / risk / readiness → gate → Board → vetoes", "No tranche without proof; the plant manager can always say no, the CISO can block."),
-    (6, "4", "All ten risks · risk 1 per batch · end 2027 · end 2029", "Five of ten risks have high impact. The baseline moves the cyber risk from high/high to low/medium."),
-    (7, "4", "Local levels · OT-DMZ · group platform", "Machine control stays in the plant; only data crosses, through one controlled zone."),
+    (6, "4", "All ten risks with names · risk 1 per batch · end 2027 · end 2029", "Five of ten risks have high impact. The baseline moves the cyber risk from high/high to low/medium."),
+    (7, "5", "As-is limitations · local levels · OT-DMZ · group platform", "First what must be fixed (flat networks, supplier tunnels, XP lines, CSV, sandbox); then: machine control stays local, only data crosses."),
     (8, "3", "Build / buy / borrow · champions", "What touches the machines we build ourselves; a champion in every plant carries adoption."),
-    (9, "4", "Quarter grid · baseline · batch 1 · gates", f"Baseline in all ten plants in 2027; 7 plants and {D['structure']['legacy_lines']} legacy lines only after gates 1 and 2."),
+    (9, "5", "Grid · baseline · batch 1 · gates · governance", f"Baseline in all ten plants in 2027; 7 plants and {D['structure']['legacy_lines']} legacy lines only after gates 1 and 2. Last click: who steers."),
     (10, "3", "Five decisions · January / February / March", "Ask for the five decisions; January starts the baseline, March is go/no-go for batch 1."),
 ]
 rows = "".join(f"<tr><td class=n>{n}</td><td class=b>{b}</td><td>{html.escape(w)}</td><td>{html.escape(s)}</td></tr>" for n, b, w, s in slides)
@@ -57,9 +57,9 @@ page1 = f"""
 <li>USB backup: <code>fallback/film-1080p.mp4</code> and <code>fallback/keynote.pdf</code>.</li>
 </ol>
 <h2>Running order · 15 minutes</h2>
-<table class=run><tr><td>0:00</td><td>Any key: the <b>film</b> plays 90 s by itself. Stay silent.</td></tr>
-<tr><td>1:30</td><td>→ to slide 1. <b>Keynote</b>: about 70 s per slide, one click every ~20 s.</td></tr>
-<tr><td>13:30</td><td><b>End card</b>: the five decisions in full. Stays up during Q&amp;A.</td></tr>
+<table class=run><tr><td>0:00</td><td>Any key: the <b>film</b> plays 1:42 by itself. Stay silent.</td></tr>
+<tr><td>1:45</td><td>→ to slide 1. <b>Keynote</b>: about 70 s per slide, one click every ~20 s.</td></tr>
+<tr><td>13:45</td><td><b>End card</b>: the five decisions in full. Stays up during Q&amp;A.</td></tr>
 <tr><td>Q&amp;A</td><td>→ walks the backups B1 → B7; ← returns to the end card.</td></tr></table>
 </div>
 <div>
@@ -85,7 +85,7 @@ page2 = f"""
 <section class=page>
 <header><div><div class=k>Presenter cheat sheet · page 1 of 2</div><h1>Buderus · the story in plain words</h1></div><div class=k>Board · 16 December 2026</div></header>
 <div class=ms><h2 style="margin-top:0">Management summary</h2>
-<p><b>Situation.</b> Buderus makes heating products: gas boilers, heat pumps, hot-water tanks and their controls, in ten plants on 120 lines (public source for the product mix; plant and line count are our assumption). The energy transition drives demand, and with it the pressure on output, quality and cost. A pilot at one plant used sensor data to monitor installations and products online (case).</p>
+<p><b>Situation.</b> Buderus makes heating products: gas boilers, heat pumps, hot-water tanks and their controls, in ten plants on 120 lines (public source for the product mix; plant and line count are our assumption). The heat-pump market is turning and competitors are not waiting: they add capacity and cut prices (dramatised scenario; this is a fictional case). To grow the market, every heat pump must cost less to build and to serve. A pilot at one plant used sensor data to monitor installations and products online (case).</p>
 <p><b>Complication.</b> The pilot does not scale by itself. OT is business-critical, plant networks are flat, {D['structure']['legacy_lines']} legacy lines cannot be connected safely as they are, and suppliers come in through their own tunnels. Copying the pilot everywhere turns one success into 120 new risks; letting every plant choose gives ten platforms and no reusable models.</p>
 <p><b>Recommendation.</b> Standardise the digital foundation at group level; plants apply it within their own OT, safety and continuity limits; scale per plant and per use case only when a gate proves value, technical fit and continuity. {m(D['invest_total'])} in three tranches, of which only {m(D['invest_year'][0])} is committed now; {m(D['full_runrate'])} a year from 2030; payback {D['payback']:.1f} years. We ask the board for five decisions today.</p></div>
 <h2>What the pilot did, in product terms</h2>

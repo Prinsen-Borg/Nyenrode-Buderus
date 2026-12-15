@@ -4,7 +4,15 @@ Concept: **one line.** The case starts with sensor data from the pilot plant, so
 
 All on-screen text is in `src/content.en.json` and every figure in `src/data/buca.json` (model V7). Source keys used below: D = board deck round 4 (`exports/buderus-board-deck.html`), CASE = `CASE.md`, CF = `sync/canonical-facts.md`.
 
-## Film: 90 seconds, no sound
+## Film: 102 seconds, no sound
+
+On 15 December two shots were added after the title (11–23 s); every later shot moved 12 s later than the times in the table below.
+
+| # | Shot | Time | Text | Picture | Source |
+|---|---|---|---|---|---|
+| 2a | market | 11–16 | The heat-pump market is turning. / Competitors are not waiting. [scenario · fiction] | Our demand curve dips to “Now”; three red dashed rival curves rise ahead of it | Dramatised scenario; company-reference.md (market dip after 2023) |
+| 2b | pitch | 16–23 | Every heat pump must cost less to build and to serve. · *Lower cost to serve → a sharper price → more heat pumps sold* [assumption] | Four cards: the innovations, each with why it matters | D slide 4; model levers |
+
 
 | # | Shot | Time (s) | On-screen text (≤ 8 words) | Visual | Motion | Source |
 |---|---|---|---|---|---|---|
@@ -30,15 +38,15 @@ Each headline is the deck title, word for word. Numbers are tokens filled in fro
 
 | Slide | Headline (= deck title) | Builds |
 |---|---|---|
-| 1 | The pilot shows what sensor data can do; … | 1 headline + signal · 2 Situation [case] · 3 Complication [group] · 4 Recommendation |
+| 1 | Competitors are not waiting: four innovations cut our cost to serve … | 1 headline + signal · 2 Why now [scenario] · 3 What · 4 Why it matters [assumption] · 5 How |
 | 2 | We ask five decisions that release €55.3m … | 1 headline · 2 four KPI tiles spring (count-up) · 3 five short decisions |
 | 3 | €55.3m pays back in 2.9 years, but only if Sales … | 1 headline + tranche bars · 2 cumulative curve draws · 3 payback marker · 4 sellable-share bars (60 / 25 / 0%) |
-| 4 | Predictive maintenance (€27.8m) and live OEE (€19.6m) … | 1 headline · 2 waterfall of four use cases to €57.8m · 3 Gartner top 3 |
+| 4 | Predictive maintenance (€27.8m) and live OEE (€19.6m) … | 1 headline · 2 waterfall of four use cases to €57.8m, each with why it matters · 3 Gartner top 3 |
 | 5 | Each tranche is released only after a gate … | 1 headline · 2 value / risk / readiness → gate · 3 Steering Group → Board → four outcomes · 4 vetoes |
-| 6 | The security baseline takes every plant out of high/high … | 1 headline + risk matrix with all ten risks · 2 risk 1 in focus: three batch markers at high/high, Dec 2026 column · 3 markers move to end 2027 · 4 markers reach low/medium by end 2029 |
-| 7 | An OT-DMZ in every plant closes the gap … | 1 headline · 2 line and plant levels (local) · 3 OT-DMZ · 4 group platform |
+| 6 | The security baseline takes every plant out of high/high … | 1 headline + risk matrix with all ten risks and a legend with their names · 2 risk 1 in focus: three batch markers at high/high, Dec 2026 column · 3 markers move to end 2027 · 4 markers reach low/medium by end 2029 |
+| 7 | An OT-DMZ in every plant closes the gap … | 1 headline · 2 as-is: five limitations, each with what resolves it · 3 line and plant levels (local) · 4 OT-DMZ · 5 group platform |
 | 8 | A central team plus a champion in every plant … | 1 headline · 2 build / buy / borrow · 3 champions in ten plants |
-| 9 | First the security baseline in ten plants; … | 1 headline + quarter grid · 2 baseline · 3 batch 1 · 4 next batches and legacy behind gates |
+| 9 | First the security baseline in ten plants; … | 1 headline + quarter grid · 2 baseline · 3 batch 1 · 4 next batches and legacy behind gates · 5 programme governance: Board, Steering Group, who can stop, release train, plants, escalation |
 | 10 | With five decisions today, the security baseline starts … | 1 headline · 2 five decisions · 3 January / February / March |
 
 Pacing for 12 minutes: about 70 seconds per slide, 3–4 builds each, so about one build every 20 seconds. The film takes 1.5 minutes before slide 1, which brings the total to 13.5 of the 15 minutes.

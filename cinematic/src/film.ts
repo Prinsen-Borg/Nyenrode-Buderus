@@ -1,4 +1,4 @@
-// The film: 90 seconds, silent, one line from sensor signal to payback.
+// The film: 102 seconds, silent, one line from sensor signal to payback.
 import { gsap, h, s, D, K, DEC, T, C, pos, withLabel, reveal, unreveal, countUp, draw, spring, springBar, fade, out, sweep, rng, fm } from './lib';
 import { cashChart, gateGlyph, plantRow } from './charts';
 import type { Built } from './engine';
@@ -326,6 +326,52 @@ export function buildFilm(root: HTMLElement): Built {
   spring(tl, cards, 79.6, 0.55, 1.0);
   fade(tl, c13, 83.4);
   tl.set({}, {}, 90);
+
+
+  // ---------- inserted after the title: everything from 10.5 s on moves 12 s later ----------
+  tl.shiftChildren(12, false, 10.5);
+
+  // ---------- 3a market (11–16): the turning point, rivals not waiting (scenario, fictional case) ----------
+  const sm = shot('market');
+  SP({ dim: 0 }, 10.6, 0.6, 'prod');
+  const tmA = txt(sm.text, 128, 112), tmB = txt(sm.text2, 128, 112);
+  const cm = cap(sm.caption, 128, 968, sm.label); cm.style.fontSize = '34px';
+  const curve = (x0: number, x1: number, yTop: number, yLow: number, xLow: number, yEnd: number) =>
+    `M${x0},${yTop} C${x0 + (xLow - x0) * 0.5},${yTop} ${xLow - (xLow - x0) * 0.35},${yLow} ${xLow},${yLow} S${x1 - (x1 - xLow) * 0.4},${yEnd} ${x1},${yEnd}`;
+  const ours = s('path', { d: curve(200, 1720, 600, 820, 1000, 560), fill: 'none', stroke: C.accentLight, 'stroke-width': 4 });
+  const rivals = [0, 1, 2].map(i => s('path', { d: curve(1000 - i * 40, 1720, 820 - i * 6, 820 - i * 6, 1000 - i * 40, 470 - i * 60), fill: 'none', stroke: C.neg, 'stroke-width': 2.5, 'stroke-dasharray': '10 8', 'stroke-opacity': 0.85 }));
+  const nowL = s('line', { x1: 1000, x2: 1000, y1: 420, y2: 860, stroke: C.text3, 'stroke-width': 2, 'stroke-dasharray': '4 6' });
+  const nowT = s('text', { x: 1016, y: 440, class: 'chart-label', style: `fill:${C.text1}`, text: 'Now' });
+  const ourT = s('text', { x: 1730, y: 566, class: 'chart-label', style: `fill:${C.accentLight}`, text: 'Buderus' });
+  const rivT = s('text', { x: 1730, y: 356, class: 'chart-label', style: `fill:${C.neg}`, text: 'Rivals' });
+  svg.append(nowL, ours, ...rivals, nowT, ourT, rivT);
+  gsap.set([nowL, nowT, ourT, rivT], { autoAlpha: 0 });
+  tl.fromTo(ours, { drawSVG: '0% 0%' }, { drawSVG: '0% 64%', duration: 1.4, ease: 'prod' }, 11.0);
+  reveal(tl, tmA, 11.1);
+  fade(tl, [nowL, nowT], 12.0, 0.4, 0.1, 0);
+  draw(tl, rivals, 12.5, 1.1, 'enter', 0.15);
+  fade(tl, rivT, 13.2, 0.4, 0, 0);
+  unreveal(tl, tmA, 13.3);
+  reveal(tl, tmB, 13.7);
+  fade(tl, cm, 14.1);
+  tl.to(ours, { drawSVG: '0% 100%', duration: 0.9, ease: 'std' }, 14.4);
+  fade(tl, ourT, 15.0, 0.3, 0, 0);
+  unreveal(tl, tmB, 15.5); out(tl, [cm, ours, ...rivals, nowL, nowT, ourT, rivT], 15.5);
+
+  // ---------- 3b pitch (16–23): four innovations, one reason: lower cost to serve ----------
+  const sq = shot('pitch');
+  const tq = txt(sq.text, 128, 112, 1500); tq.style.fontSize = '80px';
+  const qcards = (sq.parts as string[][]).map(([name, why], i) => {
+    const e = h('div', { style: { ...pos(128 + i * 416, 470, 384, 230), position: 'absolute', borderTop: `4px solid ${[C.accentMid, C.viz2, C.viz1, C.viz3][i]}`, background: C.layer1, padding: '24px 26px', boxSizing: 'border-box' } },
+      h('div', { text: name, style: { fontSize: '38px', fontWeight: '400', color: C.text1, lineHeight: '1.15' } }),
+      h('div', { text: why, style: { fontSize: '30px', color: C.accentLight, marginTop: '18px', lineHeight: '1.2' } }));
+    root.append(e); gsap.set(e, { autoAlpha: 0 }); return e;
+  });
+  const cq = cap(sq.caption, 128, 800, sq.label); cq.style.fontSize = '36px'; cq.style.color = C.text1;
+  reveal(tl, tq, 16.2);
+  spring(tl, qcards, 17.3, 0.35, 0.8);
+  fade(tl, cq, 19.4);
+  unreveal(tl, tq, 22.4); out(tl, [cq, ...qcards], 22.4);
 
   const starts = K.film.shots.map((x: any) => x.start), ends = K.film.shots.map((x: any) => x.start + x.dur);
   render2();
