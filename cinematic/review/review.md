@@ -48,3 +48,9 @@ Both reviewers also flagged the payback count-up in the film headline ("Payback 
 ## After the fixes
 
 `verify.cjs`: 147 steps, 0 console errors, 1 request (the file itself), navigation 72/72 with no mismatches. The only flags left are the three 22 px source lines on the backups (on purpose). `number_check.py`: PASS, 143 figures, 0 unmatched.
+
+## After the reviews (user requests)
+
+- Navigation pane (M / Sections button).
+- Risk matrix as a backup (B6) and the COBIT 2019 objectives by name (B7).
+- Risk matrix made central: slide 6 is now built on the full matrix (headline unchanged), and the film's baseline shot shows the matrix in miniature with risk 1 moving to low/medium. Colours for the lowest level changed from grey to green in slide 6, B6 and the film.

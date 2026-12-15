@@ -164,7 +164,7 @@ export function bRoad(root: HTMLElement): Built {
 // ---------------- Backup B6: risk matrix (deck appendix A4) ----------------
 type Risk = { n: string; name: string; likelihood: string; impact: string; measure: string; codes: string[]; objectives: string[] };
 const RL = ['low', 'medium', 'high'];
-const heatOf = (l: string, i: string) => { const sc = RL.indexOf(l) + RL.indexOf(i); return sc >= 4 ? C.neg : sc === 3 ? C.warn : sc === 2 ? C.accentMid : C.text4; };
+const heatOf = (l: string, i: string) => { const sc = RL.indexOf(l) + RL.indexOf(i); return sc >= 4 ? C.neg : sc === 3 ? C.warn : sc === 2 ? C.accentMid : C.pos; };
 export function bMatrix(root: HTMLElement): Built {
   const c = B('riskmatrix'), st = new Steps(), tl = st.tl;
   const R = (risksData as any).risks as Risk[];
@@ -175,7 +175,7 @@ export function bMatrix(root: HTMLElement): Built {
   const L = ['low', 'medium', 'high'];
   const gx = 250, gy = 396, cw = 196, chh = 148;  // grid: likelihood left→right, impact bottom→top
   const cellX = (l: string) => gx + L.indexOf(l) * cw, cellY = (i: string) => gy + (2 - L.indexOf(i)) * chh;
-  const heat = (l: string, i: string) => { const sc = L.indexOf(l) + L.indexOf(i); return sc >= 4 ? C.neg : sc === 3 ? C.warn : sc === 2 ? C.accentMid : C.text4; };
+  const heat = (l: string, i: string) => { const sc = L.indexOf(l) + L.indexOf(i); return sc >= 4 ? C.neg : sc === 3 ? C.warn : sc === 2 ? C.accentMid : C.pos; };
   const cells: SVGElement[] = [];
   for (const i of L) for (const l of L) cells.push(s('rect', { x: cellX(l) + 2, y: cellY(i) + 2, width: cw - 4, height: chh - 4, fill: heat(l, i), 'fill-opacity': 0.14, stroke: C.layer3, 'stroke-width': 1 }));
   const ax: SVGElement[] = [

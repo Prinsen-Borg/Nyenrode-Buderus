@@ -238,15 +238,34 @@ export function buildFilm(root: HTMLElement): Built {
   const s10 = shot('baseline');
   const t10 = txt(s10.text, 128, 112);
   const c10 = cap(s10.caption, 128, 968);
-  const row = plantRow(svg, 260, 560, 1400, 112);
+  const row = plantRow(svg, 260, 800, 1400, 88);
   gsap.set(row.tiles, { autoAlpha: 0 });
-  const shields = row.cx.map(cx => s('rect', { x: cx - 76, y: 560 - 20, width: 152, height: 152, fill: 'none', stroke: C.accentLight, 'stroke-width': 2.5 }));
+  const shields = row.cx.map(cx => s('rect', { x: cx - 60, y: 800 - 16, width: 120, height: 120, fill: 'none', stroke: C.accentLight, 'stroke-width': 2.5 }));
   svg.append(...shields);
+  // the risk matrix in miniature: risk 1 (cyber attack via the IT/OT boundary) moves from high/high to low/medium
+  const mL = ['low', 'medium', 'high'], mx = 1320, my = 400, mw = 150, mh = 100;
+  const mX = (l: string) => mx + mL.indexOf(l) * mw, mY = (im: string) => my + (2 - mL.indexOf(im)) * mh;
+  const mHeat = (l: string, im: string) => { const sc = mL.indexOf(l) + mL.indexOf(im); return sc >= 4 ? C.neg : sc === 3 ? C.warn : sc === 2 ? C.accentMid : C.pos; };
+  const mCells: SVGElement[] = [];
+  for (const im of mL) for (const l of mL) mCells.push(s('rect', { x: mX(l) + 2, y: mY(im) + 2, width: mw - 4, height: mh - 4, fill: mHeat(l, im), 'fill-opacity': 0.13, stroke: C.layer3, 'stroke-width': 1 }));
+  const mAx = [
+    s('text', { x: mx, y: my - 18, class: 'chart-label', style: `fill:${C.text1}`, text: 'Impact ↑' }),
+    s('text', { x: mx + 3 * mw, y: my + 3 * mh + 38, class: 'chart-label', 'text-anchor': 'end', style: `fill:${C.text1}`, text: 'Likelihood →' }),
+  ];
+  const [l0, i0] = ['high', 'high'], [l1, i1] = ['low', 'medium'];
+  const r1 = s('g', {}, s('circle', { cx: 0, cy: 0, r: 30, fill: C.neg }), s('text', { x: 0, y: 10, 'text-anchor': 'middle', style: `font:500 28px 'Plex Mono',monospace;fill:#0b0b0b`, text: '1' }));
+  svg.append(...mCells, ...mAx, r1);
+  gsap.set([...mCells, ...mAx, r1], { autoAlpha: 0 });
+  gsap.set(r1, { x: mX(l0) + mw / 2, y: mY(i0) + mh / 2 });
   fade(tl, row.tiles, 61.2, 0.4, 0.04, 0);
   reveal(tl, t10, 61.4);
   draw(tl, shields, 62.4, 0.7, 'std', 0.18);
+  tl.fromTo([...mCells, ...mAx], { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4, stagger: 0.02 }, 62.6);
+  tl.fromTo(r1, { autoAlpha: 0, scale: 0, transformOrigin: '50% 50%' }, { autoAlpha: 1, scale: 1, duration: 0.5, ease: 'back.out(2)' }, 63.1);
+  tl.fromTo(r1, { x: mX(l0) + mw / 2, y: mY(i0) + mh / 2 }, { x: mX(l1) + mw / 2, y: mY(i1) + mh / 2, duration: 1.2, ease: 'std', immediateRender: false }, 64.6);
+  tl.fromTo(r1.firstChild as SVGElement, { attr: { fill: C.neg } }, { attr: { fill: mHeat(l1, i1) }, duration: 0.6, immediateRender: false }, 65.2);
   fade(tl, c10, 63.6);
-  unreveal(tl, t10, 66.4); out(tl, [c10, ...shields], 66.4);
+  unreveal(tl, t10, 66.4); out(tl, [c10, ...shields, ...mCells, ...mAx, r1], 66.4);
 
   // ---------- 11 governance (67–73) ----------
   const s11 = shot('governance');

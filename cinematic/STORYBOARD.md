@@ -17,7 +17,7 @@ All on-screen text is in `src/content.en.json` and every figure in `src/data/buc
 | 7 | tranches | 36–45 | €55.3m. Three tranches. Each behind a gate. | The diagram folds into a zero line with years 2027–2031. Three investment bars drop below the line; gate markers open before bars 2 and 3 | Spring (bars), count-up | D slides 3, 10; model `invest_year` |
 | 8 | payback | 45–56 | Payback in 2.9 years. · *Deepest point −€30.6m* · *€98.8m by 2031* [assumption] | The cumulative cash-flow line draws from the zero line. Area below zero turns red, above zero green. Batch events light up on the line. The crossing point gets a marker | Draw; spring on the payback marker; count-up; light sweep | D slide 3; model `cum`, `payback` |
 | 9 | value | 56–62 | Only if Sales sells the extra volume. · KPIs €57.8m a year, NPV €66.6m [assumption] | Two KPI tiles spring up beside the curve | Spring; count-up | D slide 3 |
-| 10 | baseline | 62–68 | 2027: a security baseline in all ten plants. · caption *Cyber risk high/high today · low/medium by end 2029* | Ten plant tiles. Each gets an OT-DMZ outline, one after another | Draw (outlines) | D slides 6, 9 |
+| 10 | baseline | 61–67 | 2027: a security baseline in all ten plants. · caption *Cyber risk high/high today · low/medium by end 2029* | Ten plant tiles get an OT-DMZ outline one after another; beside them the risk matrix in miniature, where risk 1 moves from high/high (red) to low/medium (green) once the shields are in | Draw (outlines); dot travels across the matrix | D slides 6, 9, appendix A4 |
 | 11 | governance | 68–73 | Value, risk, readiness. The plant keeps a veto. | Three inputs flow into one gate; a plant badge holds a veto | Draw (flow); productive state change | D slide 5 |
 | 12 | people | 73–78 | What touches the machines, we build ourselves. · caption *A central team plus a champion in every plant* | A central node plus one champion dot in each of the ten plants, connected | Draw | D slide 8 |
 | 13 | ask | 78–90 | Five decisions today. · caption *€21.1m released today* | The five decision titles (word for word from `sync/besluiten.json`) spring up one by one and hold | Spring (only here and in the business case) | besluiten.json; D slide 2 |
@@ -35,7 +35,7 @@ Each headline is the deck title, word for word. Numbers are tokens filled in fro
 | 3 | €55.3m pays back in 2.9 years, but only if Sales … | 1 headline + tranche bars · 2 cumulative curve draws · 3 payback marker · 4 sellable-share bars (60 / 25 / 0%) |
 | 4 | Predictive maintenance (€27.8m) and live OEE (€19.6m) … | 1 headline · 2 waterfall of four use cases to €57.8m · 3 Gartner top 3 |
 | 5 | Each tranche is released only after a gate … | 1 headline · 2 value / risk / readiness → gate · 3 Steering Group → Board → four outcomes · 4 vetoes |
-| 6 | The security baseline takes every plant out of high/high … | 1 headline + rows · 2 Dec 2026 · 3 end 2027 · 4 end 2029 |
+| 6 | The security baseline takes every plant out of high/high … | 1 headline + risk matrix with all ten risks · 2 risk 1 in focus: three batch markers at high/high, Dec 2026 column · 3 markers move to end 2027 · 4 markers reach low/medium by end 2029 |
 | 7 | An OT-DMZ in every plant closes the gap … | 1 headline · 2 line and plant levels (local) · 3 OT-DMZ · 4 group platform |
 | 8 | A central team plus a champion in every plant … | 1 headline · 2 build / buy / borrow · 3 champions in ten plants |
 | 9 | First the security baseline in ten plants; … | 1 headline + quarter grid · 2 baseline · 3 batch 1 · 4 next batches and legacy behind gates |
@@ -60,3 +60,7 @@ Notes (`N`): the deck has no speaker notes in round 4, because they were removed
 | B5 | Roadmap | Ten plants light up by quarter, gates as markers | D slide 9 |
 | B6 | Risk matrix | 3×3 likelihood × impact grid; ten numbered risks drop into their cells, then the list | D appendix A4 (exports/src/common.py RISKS) |
 | B7 | Risks and COBIT 2019 | Each risk with its two COBIT 2019 objectives by name | D appendix A4 |
+
+## The risk matrix as a thread
+
+The risk matrix (deck appendix A4, ten risks) runs through the story: the film shows it in miniature in the baseline shot, slide 6 opens with the full matrix and then follows risk 1 per batch, and backups B6 and B7 give the list with measures and COBIT 2019 objectives. Colours by level: red = high/high, yellow = one high plus one medium, blue = score 2, green = low.

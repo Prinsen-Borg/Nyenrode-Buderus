@@ -762,6 +762,8 @@
    "scene": "film",
    "step": 63,
    "items": [
+    "Impact ↑",
+    "Likelihood →",
     "2027: a security baseline in all ten plants."
    ]
   },
@@ -769,6 +771,9 @@
    "scene": "film",
    "step": 64,
    "items": [
+    "Impact ↑",
+    "Likelihood →",
+    "1",
     "2027: a security baseline in all ten plants.",
     "Cyber risk: high / high today · low / medium by end 2029"
    ]
@@ -777,6 +782,9 @@
    "scene": "film",
    "step": 65,
    "items": [
+    "Impact ↑",
+    "Likelihood →",
+    "1",
     "2027: a security baseline in all ten plants.",
     "Cyber risk: high / high today · low / medium by end 2029"
    ]
@@ -785,6 +793,9 @@
    "scene": "film",
    "step": 66,
    "items": [
+    "Impact ↑",
+    "Likelihood →",
+    "1",
     "2027: a security baseline in all ten plants.",
     "Cyber risk: high / high today · low / medium by end 2029"
    ]
@@ -1476,14 +1487,28 @@
    "num": 6,
    "step": 1,
    "items": [
+    "low",
+    "medium",
+    "high",
+    "low",
+    "medium",
+    "high",
+    "Likelihood →",
+    "Impact ↑",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
     "04 · IT governance, risk & compliance",
     "The security baseline takes every plant out of high/high in 2027 and brings the cyber risk to low/medium by end 2029",
     "Buderus · CIO Point of View · Executive Board, 16 December 2026",
-    "6 / 10",
-    "Batch 1 (pilot + 2)",
-    "Next batches (7)",
-    "18 XP lines",
-    "Likelihood / impact of a cyber attack via the IT/OT boundary"
+    "6 / 10"
    ],
    "headline": "The security baseline takes every plant out of high/high in 2027 and brings the cyber risk to low/medium by end 2029"
   },
@@ -1492,18 +1517,30 @@
    "num": 6,
    "step": 2,
    "items": [
+    "low",
+    "medium",
+    "high",
+    "low",
+    "medium",
+    "high",
+    "Likelihood →",
+    "Impact ↑",
+    "Batch 1",
+    "Next 7",
+    "18 XP",
     "04 · IT governance, risk & compliance",
     "The security baseline takes every plant out of high/high in 2027 and brings the cyber risk to low/medium by end 2029",
     "Buderus · CIO Point of View · Executive Board, 16 December 2026",
     "6 / 10",
+    "Risk 1 · Cyber attack via the IT/OT boundary",
+    "assumption",
     "Dec 2026",
-    "Batch 1 (pilot + 2)",
-    "Next batches (7)",
-    "18 XP lines",
+    "Batch 1",
+    "Next 7",
+    "18 XP",
     "high / high",
     "high / high",
-    "high / high",
-    "Likelihood / impact of a cyber attack via the IT/OT boundary"
+    "high / high"
    ],
    "headline": "The security baseline takes every plant out of high/high in 2027 and brings the cyber risk to low/medium by end 2029"
   },
@@ -1512,22 +1549,34 @@
    "num": 6,
    "step": 3,
    "items": [
+    "low",
+    "medium",
+    "high",
+    "low",
+    "medium",
+    "high",
+    "Likelihood →",
+    "Impact ↑",
+    "Batch 1",
+    "Next 7",
+    "18 XP",
     "04 · IT governance, risk & compliance",
     "The security baseline takes every plant out of high/high in 2027 and brings the cyber risk to low/medium by end 2029",
     "Buderus · CIO Point of View · Executive Board, 16 December 2026",
     "6 / 10",
+    "Risk 1 · Cyber attack via the IT/OT boundary",
+    "assumption",
     "Dec 2026",
     "end 2027",
-    "Batch 1 (pilot + 2)",
-    "Next batches (7)",
-    "18 XP lines",
+    "Batch 1",
+    "Next 7",
+    "18 XP",
     "high / high",
     "high / high",
     "high / high",
     "low / high",
     "medium / high",
-    "medium / high",
-    "Likelihood / impact of a cyber attack via the IT/OT boundary"
+    "medium / high"
    ],
    "headline": "The security baseline takes every plant out of high/high in 2027 and brings the cyber risk to low/medium by end 2029"
   },
@@ -1536,16 +1585,29 @@
    "num": 6,
    "step": 4,
    "items": [
+    "low",
+    "medium",
+    "high",
+    "low",
+    "medium",
+    "high",
+    "Likelihood →",
+    "Impact ↑",
+    "Batch 1",
+    "Next 7",
+    "18 XP",
     "04 · IT governance, risk & compliance",
     "The security baseline takes every plant out of high/high in 2027 and brings the cyber risk to low/medium by end 2029",
     "Buderus · CIO Point of View · Executive Board, 16 December 2026",
     "6 / 10",
+    "Risk 1 · Cyber attack via the IT/OT boundary",
+    "assumption",
     "Dec 2026",
     "end 2027",
     "end 2029",
-    "Batch 1 (pilot + 2)",
-    "Next batches (7)",
-    "18 XP lines",
+    "Batch 1",
+    "Next 7",
+    "18 XP",
     "high / high",
     "high / high",
     "high / high",
@@ -1555,7 +1617,7 @@
     "low / medium",
     "low / medium",
     "low / medium",
-    "Likelihood / impact of a cyber attack via the IT/OT boundary"
+    "All ten risks with measures and COBIT 2019 objectives: backups B6 and B7"
    ],
    "headline": "The security baseline takes every plant out of high/high in 2027 and brings the cyber risk to low/medium by end 2029"
   },
@@ -2650,8 +2712,8 @@
    "num": 6,
    "step": 3,
    "steps": 4,
-   "t": 3.79,
-   "duration": 3.79,
+   "t": 6.93,
+   "duration": 6.93,
    "busy": false
   },
   "replay": {
@@ -2659,8 +2721,8 @@
    "num": 6,
    "step": 0,
    "steps": 4,
-   "t": 0.317,
-   "duration": 3.79,
+   "t": 0.3,
+   "duration": 6.93,
    "busy": true
   }
  }

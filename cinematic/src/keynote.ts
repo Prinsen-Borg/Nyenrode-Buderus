@@ -1,4 +1,5 @@
 // Keynote: the ten board-deck conclusions, re-staged with animated builds.
+import risksData from './data/risks.json';
 import { gsap, h, s, D, K, DEC, T, C, pos, withLabel, reveal, countUp, draw, spring, springBar, fade, fm, rng } from './lib';
 import { cashChart, gateGlyph, plantRow } from './charts';
 import { Steps } from './engine';
@@ -177,22 +178,67 @@ function s5(root: HTMLElement): Built {
   return st.done(T(c.notes));
 }
 
-// ---------------- 6 Risk exposure ----------------
+// ---------------- 6 Risk matrix: ten risks, then risk 1 moves as the baseline lands ----------------
 function s6(root: HTMLElement): Built {
   const c = SL()[5], st = new Steps(), tl = st.tl, fr = frame(root, c.section, c.headline, n10(6));
-  const m = c.matrix; const cx = [700, 1060, 1420], cw = 340, rh = 120, y0 = 560;
-  const head = m.cols.map((t: string, j: number) => { const e = h('div', { class: 'caption', style: { ...pos(cx[j], y0 - 64, cw), textAlign: 'left' } }); e.textContent = t; root.append(e); gsap.set(e, { autoAlpha: 0 }); return e; });
-  const rows = m.rows.map((r: any, i: number) => { const e = h('div', { class: 'item', style: { ...pos(128, y0 + i * (rh + 16) + 26, 540), position: 'absolute' } }, h('div', { class: 't', text: r.k, style: { fontSize: '34px' } })); root.append(e); gsap.set(e, { autoAlpha: 0 }); return e; });
-  const lvl = (v: string) => (v.match(/high/g) || []).length;
-  const bars = [C.pos, C.warn, C.neg];  // by risk level: no high, one high, high/high
-  const cols = m.cols.map((_: string, j: number) => m.rows.map((r: any, i: number) => {
-    const v = r.v[j], L = lvl(v);
-    const e = h('div', { style: { ...pos(cx[j], y0 + i * (rh + 16), cw, rh), position: 'absolute', background: L === 2 ? C.layer3 : L === 1 ? C.layer2 : C.layer1, borderLeft: `8px solid ${bars[L]}`, fontFamily: 'Plex Mono', fontSize: '32px', padding: '36px 28px', color: C.text1 } });
-    e.textContent = v; root.append(e); gsap.set(e, { autoAlpha: 0 }); return e;
+  const R = (risksData as any).risks as { n: string; name: string; likelihood: string; impact: string }[];
+  const m = c.matrix, L = ['low', 'medium', 'high'];
+  const gx = 300, gy = 452, cw = 216, chh = 150;  // likelihood left→right, impact bottom→top
+  const X = (l: string) => gx + L.indexOf(l) * cw, Y = (i: string) => gy + (2 - L.indexOf(i)) * chh;
+  const heat = (l: string, i: string) => { const sc = L.indexOf(l) + L.indexOf(i); return sc >= 4 ? C.neg : sc === 3 ? C.warn : sc === 2 ? C.accentMid : C.pos; };
+  const cells: SVGElement[] = [];
+  for (const i of L) for (const l of L) cells.push(s('rect', { x: X(l) + 2, y: Y(i) + 2, width: cw - 4, height: chh - 4, fill: heat(l, i), 'fill-opacity': 0.13, stroke: C.layer3, 'stroke-width': 1 }));
+  const ax: SVGElement[] = [
+    ...L.map(l => s('text', { x: X(l) + cw / 2, y: gy + 3 * chh + 38, class: 'chart-label', 'text-anchor': 'middle', text: l })),
+    ...L.map(i => s('text', { x: gx - 18, y: Y(i) + chh / 2 + 9, class: 'chart-label', 'text-anchor': 'end', text: i })),
+    s('text', { x: gx - 18, y: gy + 3 * chh + 38, class: 'chart-label', 'text-anchor': 'end', style: `fill:${C.text1}`, text: 'Likelihood →' }),
+    s('text', { x: gx - 18, y: gy - 20, class: 'chart-label', 'text-anchor': 'end', style: `fill:${C.text1}`, text: 'Impact ↑' }),
+  ];
+  // the ten programme risks (deck appendix A4), numbered dots in their cells
+  const seen: Record<string, number> = {};
+  const dots = R.map(r => {
+    const k = r.likelihood + r.impact, j = seen[k] = (seen[k] ?? -1) + 1;
+    const cx = X(r.likelihood) + 34 + (j % 4) * 48, cy = Y(r.impact) + 34 + Math.floor(j / 4) * 46;
+    return s('g', {}, s('circle', { cx, cy, r: 21, fill: heat(r.likelihood, r.impact) }), s('text', { x: cx, y: cy + 8, 'text-anchor': 'middle', style: `font:500 24px 'Plex Mono',monospace;fill:#0b0b0b`, text: r.n }));
+  });
+  const r1 = dots[0], others = dots.slice(1);
+  // risk 1 per batch: three markers that move with the baseline
+  const short = ['Batch 1', 'Next 7', '18 XP'];
+  const parse = (v: string) => v.split(' / ') as [string, string];
+  const pw = 150, ph = 38;
+  const pills = m.rows.map((_: any, i: number) => {
+    const rect = s('rect', { x: 0, y: 0, width: pw, height: ph, rx: 19, fill: C.layer2, stroke: C.neg, 'stroke-width': 2.5 });
+    const tx = s('text', { x: pw / 2, y: 27, 'text-anchor': 'middle', style: `font:400 24px 'Plex Mono',monospace;fill:${C.text1}`, text: short[i] });
+    return { g: s('g', {}, rect, tx), rect };
+  });
+  const at = (v: string, i: number) => { const [l, im] = parse(v); return { x: X(l) + cw - pw - 8, y: Y(im) + chh - 3 * (ph + 8) + 2 + i * (ph + 8) }; };
+  fr.svg.append(...cells, ...ax, ...dots, ...pills.map((p: any) => p.g));
+  pills.forEach((p: any, i: number) => { const q = at(m.rows[i].v[0], i); gsap.set(p.g, { x: q.x, y: q.y, autoAlpha: 0 }); });
+  gsap.set([...cells, ...ax, ...dots], { autoAlpha: 0 });
+  // right panel: risk 1 per batch over time
+  const px = 1000, colW = 216, lw = 140;
+  const cap = h('div', { class: 'caption', style: { ...pos(px, 452, 792), whiteSpace: 'normal', fontSize: '26px', color: C.text1 } });
+  cap.append(withLabel('Risk 1 · ' + R[0].name, 'assumption'));
+  const head = m.cols.map((t: string, j: number) => h('div', { class: 'caption', style: { ...pos(px + lw + j * colW, 560), fontSize: '24px', color: C.text3 }, text: t }));
+  const lab = m.rows.map((r: any, i: number) => h('div', { style: { ...pos(px, 612 + i * 70, lw - 8), position: 'absolute', fontSize: '26px', color: C.text1 }, text: short[i] }));
+  const vals = m.cols.map((_: string, j: number) => m.rows.map((r: any, i: number) => {
+    const [l, im] = parse(r.v[j]);
+    return h('div', { style: { ...pos(px + lw + j * colW, 606 + i * 70, colW - 12, 52), position: 'absolute', fontFamily: 'Plex Mono', fontSize: '24px', lineHeight: '52px', paddingLeft: '8px', whiteSpace: 'nowrap', color: C.text1, borderLeft: `6px solid ${heat(l, im)}`, background: C.layer1 }, text: r.v[j] });
   }));
-  const cap = h('div', { class: 'caption', style: pos(128, 452), text: 'Likelihood / impact of a cyber attack via the IT/OT boundary' }); root.append(cap); gsap.set(cap, { autoAlpha: 0 });
-  st.step(t => { const e = opening(tl, fr, t); fade(tl, [cap, ...rows], t + 0.6, 0.4, 0.08); return e; });
-  cols.forEach((col: HTMLElement[], j: number) => st.step(t => { fade(tl, head[j], t, 0.4, 0, 6); return fade(tl, col, t + 0.1, 0.5, 0.12, 16) + 0.2; }));
+  const more = h('div', { class: 'caption', style: { ...pos(px, 846, 792), whiteSpace: 'normal', fontSize: '24px', color: C.text3 }, text: 'All ten risks with measures and COBIT 2019 objectives: backups B6 and B7' });
+  root.append(cap, ...head, ...lab, ...vals.flat(), more);
+  gsap.set([cap, ...head, ...lab, ...vals.flat(), more], { autoAlpha: 0 });
+  const move = (j: number, t: number) => pills.forEach((p: any, i: number) => {
+    const q = at(m.rows[i].v[j], i), [l, im] = parse(m.rows[i].v[j]);
+    const q0 = at(m.rows[i].v[j - 1], i);
+    tl.fromTo(p.g, { x: q0.x, y: q0.y }, { x: q.x, y: q.y, duration: 1.1, ease: 'std', immediateRender: false }, t + i * 0.12);
+    const [l0, im0] = parse(m.rows[i].v[j - 1]);
+    tl.fromTo(p.rect, { attr: { stroke: heat(l0, im0) } }, { attr: { stroke: heat(l, im) }, duration: 0.6, immediateRender: false }, t + 0.5 + i * 0.12);
+  });
+  st.step(t => { const e = opening(tl, fr, t); fade(tl, cells, t + 0.5, 0.4, 0.03, 0); fade(tl, ax, t + 0.7, 0.4, 0, 0); tl.fromTo(dots, { autoAlpha: 0, scale: 0, transformOrigin: '50% 50%' }, { autoAlpha: 1, scale: 1, duration: 0.5, ease: 'back.out(2)', stagger: 0.07 }, t + 1.0); return Math.max(e, t + 1.0 + 0.5 + 0.63); });
+  st.step(t => { tl.to(others, { autoAlpha: 0.15, duration: 0.5 }, t); tl.to(r1, { autoAlpha: 0, duration: 0.4 }, t + 0.3); tl.fromTo(pills.map((p: any) => p.g), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4, stagger: 0.1 }, t + 0.4); fade(tl, [cap, ...lab], t + 0.2, 0.4, 0.06, 6); fade(tl, [head[0], ...vals[0]], t + 0.8, 0.4, 0.08, 6); return t + 1.6; });
+  st.step(t => { move(1, t); fade(tl, [head[1], ...vals[1]], t + 0.6, 0.4, 0.12, 6); return t + 1.6; });
+  st.step(t => { move(2, t); fade(tl, [head[2], ...vals[2], more], t + 0.6, 0.4, 0.12, 6); return t + 1.6; });
   return st.done(T(c.notes));
 }
 
