@@ -251,6 +251,27 @@ function s6(root: HTMLElement): Built {
   st.step(t => { tl.to(legend, { autoAlpha: 0, duration: 0.3 }, t); tl.to(others, { autoAlpha: 0.15, duration: 0.5 }, t); tl.to(r1, { autoAlpha: 0, duration: 0.4 }, t + 0.3); tl.fromTo(pills.map((p: any) => p.g), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4, stagger: 0.1 }, t + 0.4); fade(tl, [cap, what, ...lab, subL, more], t + 0.2, 0.4, 0.06, 6); fade(tl, [head[1], ...vals[0]], t + 0.8, 0.4, 0.08, 6); return t + 1.6; });
   st.step(t => { move(1, t); fade(tl, [head[2], ...vals[1]], t + 0.6, 0.4, 0.12, 6); return t + 1.6; });
   st.step(t => { move(2, t); fade(tl, [head[3], ...vals[2]], t + 0.6, 0.4, 0.12, 6); return t + 1.6; });
+  // last build: the bridge to section 05
+  const bd = c.bridge;
+  const bT = h('div', { style: { ...pos(128, 440, 1664), position: 'absolute', fontSize: '34px', color: C.text1 }, text: bd.title });
+  const bCols = (bd.cols as any[]).map((col, ci) => {
+    const x = 128 + ci * 852;
+    const k = h('div', { class: 'caption', style: { ...pos(x, 506), fontSize: '26px', color: C.accentLight }, text: col.k });
+    const rows = (col.rows as string[][]).map(([t, r], i) => h('div', { style: { ...pos(x, 556 + i * 74, 812, 64), position: 'absolute', display: 'grid', gridTemplateColumns: '1fr 120px', alignItems: 'center', borderTop: `1px solid ${C.layer3}`, background: C.layer1 } },
+      h('div', { text: t, style: { fontSize: '30px', color: C.text1, paddingLeft: '18px' } }),
+      h('div', { text: r, style: { fontFamily: 'Plex Mono', fontSize: '24px', color: C.neg, textAlign: 'right', paddingRight: '16px' } })));
+    return { k, rows };
+  });
+  const bN = h('div', { class: 'caption', style: { ...pos(128, 946), fontSize: '24px', color: C.text3 }, text: bd.note });
+  const bAll = [bT, bN, ...bCols.flatMap(b => [b.k, ...b.rows])];
+  root.append(...bAll); gsap.set(bAll, { autoAlpha: 0 });
+  st.step(t => {
+    tl.to([...cells, ...ax, ...dots, ...pills.map((p: any) => p.g), cap, what, subL, ...head, ...lab, ...vals.flat(), more], { autoAlpha: 0, duration: 0.4, ease: 'prod' }, t);
+    fade(tl, bT, t + 0.35, 0.45, 0, 10);
+    bCols.forEach((b, ci) => { fade(tl, b.k, t + 0.6 + ci * 0.3, 0.4, 0, 6); fade(tl, b.rows, t + 0.75 + ci * 0.3, 0.4, 0.1, 8); });
+    fade(tl, bN, t + 1.9, 0.4, 0, 0);
+    return t + 2.4;
+  });
   return st.done(T(c.notes));
 }
 
@@ -302,6 +323,41 @@ function s8(root: HTMLElement): Built {
   st.step(t => opening(tl, fr, t));
   st.step(t => fade(tl, its, t, 0.55, 0.2, 18) + 0.2);
   st.step(t => { fade(tl, row.tiles, t, 0.35, 0.03, 0); fade(tl, [hub, hubT], t + 0.2, 0.4, 0.1, 0); draw(tl, links, t + 0.6, 0.6, 'std', 0.04); tl.fromTo(dots, { autoAlpha: 0, scale: 0, transformOrigin: '50% 50%' }, { autoAlpha: 1, scale: 1, duration: 0.35, ease: 'prod', stagger: 0.05 }, t + 1.0); return fade(tl, lab, t + 1.4) + 0.2; });
+  // last build: org chart, central and local
+  const og = c.org;
+  const box = (x: number, y: number, w: number, hh: number, t: string, col: string = C.layer3, fs = 26) => { const e = h('div', { style: { ...pos(x, y, w, hh), position: 'absolute', boxSizing: 'border-box', border: `2px solid ${col}`, background: C.layer1, display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: '6px 12px', fontSize: fs + 'px', lineHeight: '1.2', color: C.text1 } }, t); root.append(e); return e; };
+  const oT = h('div', { class: 'caption', style: { ...pos(128, 436), fontSize: '26px', color: C.text1 }, text: og.title });
+  const cL = h('div', { class: 'caption', style: { ...pos(128, 484), fontSize: '24px', color: C.accentLight }, text: og.central });
+  const lL = h('div', { class: 'caption', style: { ...pos(1170, 772), fontSize: '24px', color: C.accentLight }, text: og.local });
+  root.append(oT, cL, lL);
+  const cio = box(810, 480, 300, 60, og.cio, C.accentLight, 28);
+  const cw8 = 300, gx8 = 28, cx0 = 128;
+  const cb = (og.cboxes as string[]).map((t, i) => box(cx0 + i * (cw8 + gx8), 600, cw8, 104, t));
+  const ciso = box(cx0 + 4 * (cw8 + gx8), 600, cw8, 104, og.ciso, C.neg);
+  const sep = s('line', { x1: 128, x2: 1792, y1: 740, y2: 740, stroke: C.text3, 'stroke-width': 1.5, 'stroke-dasharray': '6 8' });
+  const pm = box(790, 756, 340, 60, og.pm, C.accentLight, 24);
+  const lw8 = 420, lx = [128, 714, 1300];
+  const lb = (og.lboxes as string[]).map((t, i) => box(lx[i], 870, lw8, 80, t));
+  const ccx = (i: number) => cx0 + i * (cw8 + gx8) + cw8 / 2;
+  const elbow = (x1: number, y1: number, x2: number, y2: number) => `M${x1},${y1} L${x1},${(y1 + y2) / 2} L${x2},${(y1 + y2) / 2} L${x2},${y2}`;
+  const solid = [...[0, 1, 2, 3].map(i => elbow(960, 540, ccx(i), 600)), ...lx.map(x => elbow(960, 816, x + lw8 / 2, 870))].map(d => s('path', { d, fill: 'none', stroke: C.text2, 'stroke-width': 2 }));
+  const dotted = [`M300,870 L300,704`, `M1590,870 L1590,704`].map(d => s('path', { d, fill: 'none', stroke: C.accentLight, 'stroke-width': 2, 'stroke-dasharray': '4 6' }));
+  const oN = h('div', { class: 'caption', style: { ...pos(128, 966), fontSize: '24px', color: C.text3 }, text: og.note }); root.append(oN);
+  fr.svg.append(sep, ...solid, ...dotted);
+  const orgAll = [oT, cL, lL, cio, ...cb, ciso, pm, ...lb, oN, sep, ...solid, ...dotted];
+  gsap.set(orgAll, { autoAlpha: 0 });
+  st.step(t => {
+    tl.to([...its, ...row.tiles, hub, hubT, ...links, ...dots, lab], { autoAlpha: 0, duration: 0.4, ease: 'prod' }, t);
+    fade(tl, [oT, cL, cio], t + 0.35, 0.4, 0.08, 6);
+    tl.fromTo(solid.slice(0, 4), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }, t + 0.7);
+    fade(tl, [...cb, ciso], t + 0.8, 0.4, 0.08, 8);
+    fade(tl, [sep, lL, pm], t + 1.4, 0.4, 0.08, 0);
+    tl.fromTo(solid.slice(4), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }, t + 1.7);
+    fade(tl, lb, t + 1.8, 0.4, 0.1, 8);
+    tl.fromTo(dotted, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5 }, t + 2.3);
+    fade(tl, oN, t + 2.4, 0.4, 0, 0);
+    return t + 2.9;
+  });
   return st.done(T(c.notes));
 }
 
@@ -363,6 +419,23 @@ function s9(root: HTMLElement): Built {
     const e = t + 0.5 + 0.45 + 0.16 * (rows.length - 1);
     fade(tl, esc, e, 0.4, 0, 0);
     return e + 0.5;
+  });
+  // final build: the same governance in SAFe terms
+  const sT = h('div', { class: 'caption', style: { ...pos(128, 448), color: C.accentLight, fontSize: '30px' }, text: c.safe_title });
+  const sRows = (c.safe as any[]).map((g, i) => {
+    const e = h('div', { style: { ...pos(128 + i * 60, 506 + i * 132, 1664 - i * 120, 118), position: 'absolute', boxSizing: 'border-box', display: 'grid', gridTemplateColumns: '300px 1fr', columnGap: '28px', alignItems: 'center', border: `1px solid ${C.layer3}`, borderLeft: `6px solid ${[C.accentMid, C.viz2, C.pos][i]}`, background: C.layer1, padding: '0 20px' } },
+      h('div', {}, h('div', { text: g.who, style: { fontSize: '32px', color: C.text1 } }), h('div', { text: g.sub, style: { fontSize: '24px', color: C.text3 } })),
+      h('div', { text: g.does, style: { fontSize: '24px', color: C.text2, lineHeight: '1.3' } }));
+    root.append(e); gsap.set(e, { autoAlpha: 0 }); return e;
+  });
+  const sC = h('div', { style: { ...pos(128, 912, 1664), position: 'absolute', fontSize: '24px', lineHeight: '1.3', color: C.text1 } }); sC.append(withLabel(c.safe_cadence, 'assumption'));
+  root.append(sT, sC); gsap.set([sT, sC], { autoAlpha: 0 });
+  st.step(t => {
+    tl.to([gT, ...rows, esc], { autoAlpha: 0, duration: 0.35, ease: 'prod' }, t);
+    fade(tl, sT, t + 0.3, 0.4, 0, 0);
+    fade(tl, sRows, t + 0.45, 0.45, 0.22, 12);
+    fade(tl, sC, t + 1.4, 0.4, 0, 0);
+    return t + 1.9;
   });
   return st.done(T(c.notes));
 }

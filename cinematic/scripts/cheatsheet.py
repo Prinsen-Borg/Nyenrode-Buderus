@@ -21,10 +21,10 @@ slides = [
     (3, "4", "Tranches · cash curve · payback · sellable share", f"Deepest point {m(D['peak_exposure'])} in 2028. Everything hangs on Sales: at 25% sold payback is {sens['verkoopbaar_25']['payback']:.1f} years."),
     (4, "3", "Headline · four use cases add up · Gartner top 3", f"Predictive maintenance and live OEE carry {m(uc['Predictive maintenance'] + uc['Live OEE per line'])} of the {m(D['full_runrate'])} and go live first, Q3 2027."),
     (5, "4", "Value / risk / readiness → gate → Board → vetoes", "No tranche without proof; the plant manager can always say no, the CISO can block."),
-    (6, "4", "All ten risks with names · risk 1 per batch · end 2027 · end 2029", "Five of ten risks have high impact. The baseline moves the cyber risk from high/high to low/medium."),
+    (6, "5", "Ten risks + legend · risk 1 per batch · 2027 · 2029 · bridge to 05", "Five of ten risks have high impact. The baseline moves the cyber risk from high/high to low/medium."),
     (7, "5", "As-is limitations · local levels · OT-DMZ · group platform", "First what must be fixed (flat networks, supplier tunnels, XP lines, CSV, sandbox); then: machine control stays local, only data crosses."),
-    (8, "3", "Build / buy / borrow · champions", "What touches the machines we build ourselves; a champion in every plant carries adoption."),
-    (9, "5", "Grid · baseline · batch 1 · gates · governance", f"Baseline in all ten plants in 2027; 7 plants and {D['structure']['legacy_lines']} legacy lines only after gates 1 and 2. Last click: who steers."),
+    (8, "4", "Build / buy / borrow · champions · org chart", "What touches the machines we build ourselves; a champion in every plant carries adoption."),
+    (9, "6", "Grid · baseline · batch 1 · gates · governance · SAFe", f"Baseline in all ten plants in 2027; 7 plants and {D['structure']['legacy_lines']} legacy lines only after gates 1 and 2. Last click: who steers."),
     (10, "3", "Five decisions · January / February / March", "Ask for the five decisions; January starts the baseline, March is go/no-go for batch 1."),
 ]
 rows = "".join(f"<tr><td class=n>{n}</td><td class=b>{b}</td><td>{html.escape(w)}</td><td>{html.escape(s)}</td></tr>" for n, b, w, s in slides)

@@ -66,3 +66,4 @@ Both reviewers also flagged the payback count-up in the film headline ("Payback 
 - 15 Dec, film condensed to 60 s with faster transitions: every shot kept, each replayed 1.3–2.4× faster (`src/film.ts`, condensed playback).
 - 15 Dec, slide 6 risk-1 panel made self-explanatory: what the risk means, "each cell shows likelihood / impact", what Batch 1, Next 7 and XP lines are, and what lowers the risk.
 - 15 Dec (artifact comment), live OEE made clearer: slide 4 explains it in one sentence above the chart; slide 1 says "live OEE (line efficiency in real time)".
+- 15 Dec, three extra builds (deck stays at 10 slides): slide 6 ends with a bridge to section 05 (what architecture and org design must solve for, with risk numbers); slide 8 ends with an org chart, central and local; slide 9 ends with the programme governance in SAFe terms (portfolio, release train, teams, cadence).

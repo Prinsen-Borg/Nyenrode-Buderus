@@ -354,8 +354,60 @@
      "what": "An attacker reaches the machines through the office network or a supplier's remote tunnel. Each cell shows likelihood / impact.",
      "unit": "Likelihood / impact"
     },
-    "notes": "First the whole picture: ten programme risks in one matrix; five have a high impact (backup B6 has the list, B7 the COBIT 2019 objectives). Then risk 1, a cyber attack via the IT/OT boundary, per batch. In 2027 every plant gets monitoring, an OT-DMZ and a central jump host; the 18 XP lines go into their own cell. Impact drops to medium once zones per line, tested recovery and the XP migration are in place. Each risk area has a COBIT 2019 objective, such as Managed Security (APO13) and Managed Vendors (APO10). NIS2 applies now.",
-    "src": "D slide 6"
+    "notes": "First the whole picture: ten programme risks in one matrix; five have a high impact (backup B6 has the list, B7 the COBIT 2019 objectives). Then risk 1, a cyber attack via the IT/OT boundary, per batch. In 2027 every plant gets monitoring, an OT-DMZ and a central jump host; the 18 XP lines go into their own cell. Impact drops to medium once zones per line, tested recovery and the XP migration are in place. Each risk area has a COBIT 2019 objective, such as Managed Security (APO13) and Managed Vendors (APO10). NIS2 applies now. Last click, the bridge to section 05: these risks tell us what architecture and org design must solve for. Architecture: separate IT from the machines, one door for suppliers, isolate the XP lines, a tested way back, trusted data. Org design: skills and adoption, enough OT engineers, a named owner for every benefit, NIS2 at board level.",
+    "src": "D slide 6",
+    "bridge": {
+     "title": "So architecture and org design must solve for",
+     "cols": [
+      {
+       "k": "Architecture · slide 7",
+       "rows": [
+        [
+         "Separate office IT from the machines",
+         "1 · 2"
+        ],
+        [
+         "One controlled door for suppliers",
+         "1 · 10"
+        ],
+        [
+         "Isolate the 18 XP lines until replaced",
+         "4"
+        ],
+        [
+         "A tested way back for every change",
+         "2 · 5"
+        ],
+        [
+         "Data and AI the plant can trust",
+         "7"
+        ]
+       ]
+      },
+      {
+       "k": "Org design · slide 8",
+       "rows": [
+        [
+         "Skills and adoption in every plant",
+         "6"
+        ],
+        [
+         "Enough OT engineers in 2027",
+         "9"
+        ],
+        [
+         "A named owner for every euro of benefit",
+         "3"
+        ],
+        [
+         "Board-level NIS2 accountability",
+         "8"
+        ]
+       ]
+      }
+     ],
+     "note": "Numbers: the risks in the matrix"
+    }
    },
    {
     "n": 7,
@@ -423,8 +475,28 @@
       "t": "AI specialists, with mandatory knowledge transfer"
      }
     ],
-    "notes": "Central: one release train, Digital Operations, with product teams per use case and platform teams. Per plant: a digital champion and a dedicated OT engineer; the plant manager owns adoption. Learning path: 2027 assess and train OT engineers on the baseline, 2028 training per batch, 2029 embed in HR. A career path from technician to OT/IT integrator.",
-    "src": "D slide 8"
+    "notes": "Central: one release train, Digital Operations, with product teams per use case and platform teams. Per plant: a digital champion and a dedicated OT engineer; the plant manager owns adoption. Learning path: 2027 assess and train OT engineers on the baseline, 2028 training per batch, 2029 embed in HR. A career path from technician to OT/IT integrator. Last click, the org chart: centrally the CIO leads the release train, the data and AI team, the platform teams and the Architecture & Security Board; the CISO is independent and can block. In every plant the plant manager keeps the go/no-go, with a digital champion and a dedicated OT engineer who work daily with the central teams.",
+    "src": "D slide 8",
+    "org": {
+     "title": "Who does what: central and in every plant",
+     "central": "Central · Group",
+     "local": "Local · in each plant",
+     "cio": "CIO",
+     "ciso": "CISO · can block, independent",
+     "cboxes": [
+      "Release train “Digital Operations”",
+      "Central data and AI team",
+      "Platform teams: edge, data and AI, OT security, integration",
+      "Architecture & Security Board"
+     ],
+     "pm": "Plant manager · go/no-go",
+     "lboxes": [
+      "Digital champion · adoption",
+      "Maintenance and operators · co-design the alerts",
+      "Dedicated OT engineer · signs off every OT change"
+     ],
+     "note": "Solid line: reports to · dotted line: works daily with"
+    }
    },
    {
     "n": 9,
@@ -436,7 +508,7 @@
      "Next batches",
      "Legacy batch"
     ],
-    "notes": "Five workstreams, run with SAFe as management chose. 2027 builds and validates: the baseline in all ten plants, batch 1 with the pilot plant and two more, live in Q3. Gate 1 in December 2027 releases {{m:invest_year.1}} for the next seven plants; gate 2 in December 2028 releases {{m:invest_year.2}} for the 18 legacy lines, isolated since 2027 and migrated in 2029. Each gate can continue, adjust, scale up or stop. Last build, how the programme is steered: the Board funds and releases each tranche at a gate; the Steering Group, chaired by the COO with the CIO as vice-chair, meets monthly and advises; the CISO, the Architecture & Security Board and Finance can stop or correct; the release train delivers; the plant manager gives a go/no-go before every change. Escalation runs plant, Steering Group, Board.",
+    "notes": "Five workstreams, run with SAFe as management chose. 2027 builds and validates: the baseline in all ten plants, batch 1 with the pilot plant and two more, live in Q3. Gate 1 in December 2027 releases {{m:invest_year.1}} for the next seven plants; gate 2 in December 2028 releases {{m:invest_year.2}} for the 18 legacy lines, isolated since 2027 and migrated in 2029. Each gate can continue, adjust, scale up or stop. Last build, how the programme is steered: the Board funds and releases each tranche at a gate; the Steering Group, chaired by the COO with the CIO as vice-chair, meets monthly and advises; the CISO, the Architecture & Security Board and Finance can stop or correct; the release train delivers; the plant manager gives a go/no-go before every change. Escalation runs plant, Steering Group, Board. Final click, the same governance in SAFe terms, as management chose: the Board and Steering Group work as Lean Portfolio Management with the tranches as lean budgets; one release train, Digital Operations, with a Release Train Engineer; product teams per use case and platform teams; PI planning every quarter.",
     "src": "D slide 9",
     "gov_title": "How the programme is steered",
     "gov": [
@@ -466,7 +538,26 @@
       "when": "Before every change"
      }
     ],
-    "gov_escalation": "Escalation: plant → Steering Group → Board"
+    "gov_escalation": "Escalation: plant → Steering Group → Board",
+    "safe_title": "The same governance in SAFe terms",
+    "safe": [
+     {
+      "who": "Portfolio",
+      "sub": "Lean Portfolio Management",
+      "does": "The Board funds three tranches as lean budgets; each gate is the go/no-go for the next epics. The Steering Group is the monthly portfolio forum. One epic per use case, owned by a business owner from Operations."
+     },
+     {
+      "who": "Release train",
+      "sub": "“Digital Operations”",
+      "does": "A Release Train Engineer runs it. Product Management from Operations and Sales; the Architecture & Security Board acts as system architect. Business Owners: COO, plant managers, CISO."
+     },
+     {
+      "who": "Teams",
+      "sub": "product and platform",
+      "does": "Product teams per use case (predictive maintenance, live OEE, quality, energy); platform teams for edge, data and AI, OT security and integration."
+     }
+    ],
+    "safe_cadence": "Cadence: PI planning every quarter, first in March 2027 · system demo · inspect & adapt before each gate · the runway for batch N+1 is ready while batch N rolls out"
    },
    {
     "n": 10,

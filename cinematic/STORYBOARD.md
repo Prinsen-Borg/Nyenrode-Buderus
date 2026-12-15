@@ -45,10 +45,10 @@ Each headline is the deck title, word for word. Numbers are tokens filled in fro
 | 3 | €55.3m pays back in 2.9 years, but only if Sales … | 1 headline + tranche bars · 2 cumulative curve draws · 3 payback marker · 4 sellable-share bars (60 / 25 / 0%) |
 | 4 | Predictive maintenance (€27.8m) and live OEE (€19.6m) … | 1 headline · 2 waterfall of four use cases to €57.8m, each with why it matters · 3 Gartner top 3 |
 | 5 | Each tranche is released only after a gate … | 1 headline · 2 value / risk / readiness → gate · 3 Steering Group → Board → four outcomes · 4 vetoes |
-| 6 | The security baseline takes every plant out of high/high … | 1 headline + risk matrix with all ten risks and a legend with their names · 2 risk 1 in focus: three batch markers at high/high, Dec 2026 column · 3 markers move to end 2027 · 4 markers reach low/medium by end 2029 |
+| 6 | The security baseline takes every plant out of high/high … | 1 headline + risk matrix with all ten risks and a legend with their names · 2 risk 1 in focus: three batch markers at high/high, Dec 2026 column · 3 markers move to end 2027 · 4 markers reach low/medium by end 2029 · 5 bridge to section 05: what architecture (slide 7) and org design (slide 8) must solve for, with risk numbers |
 | 7 | An OT-DMZ in every plant closes the gap … | 1 headline · 2 as-is: five limitations, each with what resolves it · 3 line and plant levels (local) · 4 OT-DMZ · 5 group platform |
-| 8 | A central team plus a champion in every plant … | 1 headline · 2 build / buy / borrow · 3 champions in ten plants |
-| 9 | First the security baseline in ten plants; … | 1 headline + quarter grid · 2 baseline · 3 batch 1 · 4 next batches and legacy behind gates · 5 programme governance: Board, Steering Group, who can stop, release train, plants, escalation |
+| 8 | A central team plus a champion in every plant … | 1 headline · 2 build / buy / borrow · 3 champions in ten plants · 4 org chart: central (CIO, release train, data and AI team, platform teams, A&SB; CISO independent) and local (plant manager, champion, maintenance and operators, OT engineer) |
+| 9 | First the security baseline in ten plants; … | 1 headline + quarter grid · 2 baseline · 3 batch 1 · 4 next batches and legacy behind gates · 5 programme governance: Board, Steering Group, who can stop, release train, plants, escalation · 6 the same governance in SAFe terms: portfolio (LPM), release train, teams, cadence |
 | 10 | With five decisions today, the security baseline starts … | 1 headline · 2 five decisions · 3 January / February / March |
 
 Pacing for 12 minutes: about 70 seconds per slide, 3–4 builds each, so about one build every 20 seconds. The film takes 1.5 minutes before slide 1, which brings the total to 13.5 of the 15 minutes.
