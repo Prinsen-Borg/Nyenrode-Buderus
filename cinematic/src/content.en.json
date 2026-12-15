@@ -349,7 +349,9 @@
         "low / medium"
        ]
       }
-     ]
+     ],
+     "what": "An attacker reaches the machines through the office network or a supplier's remote tunnel. Each cell shows likelihood / impact.",
+     "unit": "Likelihood / impact"
     },
     "notes": "First the whole picture: ten programme risks in one matrix; five have a high impact (backup B6 has the list, B7 the COBIT 2019 objectives). Then risk 1, a cyber attack via the IT/OT boundary, per batch. In 2027 every plant gets monitoring, an OT-DMZ and a central jump host; the 18 XP lines go into their own cell. Impact drops to medium once zones per line, tested recovery and the XP migration are in place. Each risk area has a COBIT 2019 objective, such as Managed Security (APO13) and Managed Vendors (APO10). NIS2 applies now.",
     "src": "D slide 6"

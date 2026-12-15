@@ -203,7 +203,9 @@ function s6(root: HTMLElement): Built {
   });
   const r1 = dots[0], others = dots.slice(1);
   // risk 1 per batch: three markers that move with the baseline
-  const short = ['Batch 1', 'Next 7', '18 XP'];
+  const short = ['Batch 1', 'Next 7', 'XP lines'];
+  const S6 = D.structure;
+  const subTxt = `Batch 1: pilot plant + 2, ${S6.batch1.lines} lines · Next 7: ${S6.next.plants} plants, ${S6.next.lines} lines · XP lines: ${S6.legacy.lines} legacy lines on Windows XP`;
   const parse = (v: string) => v.split(' / ') as [string, string];
   const pw = 150, ph = 38;
   const pills = m.rows.map((_: any, i: number) => {
@@ -216,18 +218,20 @@ function s6(root: HTMLElement): Built {
   pills.forEach((p: any, i: number) => { const q = at(m.rows[i].v[0], i); gsap.set(p.g, { x: q.x, y: q.y, autoAlpha: 0 }); });
   gsap.set([...cells, ...ax, ...dots], { autoAlpha: 0 });
   // right panel: risk 1 per batch over time
-  const px = 1000, colW = 216, lw = 140;
-  const cap = h('div', { class: 'caption', style: { ...pos(px, 452, 792), whiteSpace: 'normal', fontSize: '26px', color: C.text1 } });
+  const px = 992, colW = 224, lw = 150;
+  const cap = h('div', { class: 'caption', style: { ...pos(px, 452, 830), whiteSpace: 'normal', fontSize: '24px', color: C.text1 } });
   cap.append(withLabel('Risk 1 · ' + R[0].name, 'assumption'));
-  const head = m.cols.map((t: string, j: number) => h('div', { class: 'caption', style: { ...pos(px + lw + j * colW, 560), fontSize: '24px', color: C.text3 }, text: t }));
-  const lab = m.rows.map((r: any, i: number) => h('div', { style: { ...pos(px, 612 + i * 70, lw - 8), position: 'absolute', fontSize: '26px', color: C.text1 }, text: short[i] }));
+  const what = h('div', { style: { ...pos(px, 506, 830), position: 'absolute', fontSize: '24px', lineHeight: '1.3', color: C.text2 }, text: m.what });
+  const head = [h('div', { class: 'caption', style: { ...pos(px, 618), fontSize: '24px', color: C.text3 }, text: '' }), ...m.cols.map((t: string, j: number) => h('div', { class: 'caption', style: { ...pos(px + lw + j * colW, 618), fontSize: '24px', color: C.text3 }, text: t }))];
+  const lab = m.rows.map((r: any, i: number) => h('div', { style: { ...pos(px, 670 + i * 70, lw - 8), position: 'absolute', fontSize: '26px', lineHeight: '52px', color: C.text1, whiteSpace: 'nowrap' }, text: short[i] }));
+  const subL = h('div', { style: { ...pos(px, 884, 830), position: 'absolute', fontSize: '24px', lineHeight: '1.3', color: C.text2 }, text: subTxt });
   const vals = m.cols.map((_: string, j: number) => m.rows.map((r: any, i: number) => {
     const [l, im] = parse(r.v[j]);
-    return h('div', { style: { ...pos(px + lw + j * colW, 606 + i * 70, colW - 12, 52), position: 'absolute', fontFamily: 'Plex Mono', fontSize: '24px', lineHeight: '52px', paddingLeft: '8px', whiteSpace: 'nowrap', color: C.text1, borderLeft: `6px solid ${heat(l, im)}`, background: C.layer1 }, text: r.v[j] });
+    return h('div', { style: { ...pos(px + lw + j * colW, 664 + i * 70, colW - 10, 52), position: 'absolute', fontFamily: 'Plex Mono', fontSize: '24px', lineHeight: '52px', paddingLeft: '8px', whiteSpace: 'nowrap', color: C.text1, borderLeft: `6px solid ${heat(l, im)}`, background: C.layer1 }, text: r.v[j] });
   }));
-  const more = h('div', { class: 'caption', style: { ...pos(px, 846, 792), whiteSpace: 'normal', fontSize: '24px', color: C.text3 }, text: 'All ten risks with measures and COBIT 2019 objectives: backups B6 and B7' });
-  root.append(cap, ...head, ...lab, ...vals.flat(), more);
-  gsap.set([cap, ...head, ...lab, ...vals.flat(), more], { autoAlpha: 0 });
+  const more = h('div', { style: { ...pos(px, 956, 830), position: 'absolute', whiteSpace: 'nowrap', fontSize: '24px', color: C.text1 }, text: 'Lowered by the 2027 baseline: monitoring, OT-DMZ, jump host, XP isolation' });
+  root.append(cap, what, subL, ...head, ...lab, ...vals.flat(), more);
+  gsap.set([cap, what, subL, ...head, ...lab, ...vals.flat(), more], { autoAlpha: 0 });
   // build 1 legend: the name of every numbered risk (replaced by the risk-1 panel in build 2)
   const legend = R.map((r, i) => {
     const e = h('div', { style: { ...pos(px, 446 + i * 45, 792, 42), position: 'absolute', display: 'grid', gridTemplateColumns: '52px 1fr', alignItems: 'center', fontSize: '25px', color: C.text1, whiteSpace: 'nowrap' } },
@@ -243,9 +247,9 @@ function s6(root: HTMLElement): Built {
     tl.fromTo(p.rect, { attr: { stroke: heat(l0, im0) } }, { attr: { stroke: heat(l, im) }, duration: 0.6, immediateRender: false }, t + 0.5 + i * 0.12);
   });
   st.step(t => { const e = opening(tl, fr, t); fade(tl, cells, t + 0.5, 0.4, 0.03, 0); fade(tl, ax, t + 0.7, 0.4, 0, 0); tl.fromTo(dots, { autoAlpha: 0, scale: 0, transformOrigin: '50% 50%' }, { autoAlpha: 1, scale: 1, duration: 0.5, ease: 'back.out(2)', stagger: 0.07 }, t + 1.0); fade(tl, legend, t + 1.0, 0.4, 0.07, 6); return Math.max(e, t + 1.0 + 0.5 + 0.63); });
-  st.step(t => { tl.to(legend, { autoAlpha: 0, duration: 0.3 }, t); tl.to(others, { autoAlpha: 0.15, duration: 0.5 }, t); tl.to(r1, { autoAlpha: 0, duration: 0.4 }, t + 0.3); tl.fromTo(pills.map((p: any) => p.g), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4, stagger: 0.1 }, t + 0.4); fade(tl, [cap, ...lab], t + 0.2, 0.4, 0.06, 6); fade(tl, [head[0], ...vals[0]], t + 0.8, 0.4, 0.08, 6); return t + 1.6; });
-  st.step(t => { move(1, t); fade(tl, [head[1], ...vals[1]], t + 0.6, 0.4, 0.12, 6); return t + 1.6; });
-  st.step(t => { move(2, t); fade(tl, [head[2], ...vals[2], more], t + 0.6, 0.4, 0.12, 6); return t + 1.6; });
+  st.step(t => { tl.to(legend, { autoAlpha: 0, duration: 0.3 }, t); tl.to(others, { autoAlpha: 0.15, duration: 0.5 }, t); tl.to(r1, { autoAlpha: 0, duration: 0.4 }, t + 0.3); tl.fromTo(pills.map((p: any) => p.g), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4, stagger: 0.1 }, t + 0.4); fade(tl, [cap, what, ...lab, subL, more], t + 0.2, 0.4, 0.06, 6); fade(tl, [head[1], ...vals[0]], t + 0.8, 0.4, 0.08, 6); return t + 1.6; });
+  st.step(t => { move(1, t); fade(tl, [head[2], ...vals[1]], t + 0.6, 0.4, 0.12, 6); return t + 1.6; });
+  st.step(t => { move(2, t); fade(tl, [head[3], ...vals[2]], t + 0.6, 0.4, 0.12, 6); return t + 1.6; });
   return st.done(T(c.notes));
 }
 

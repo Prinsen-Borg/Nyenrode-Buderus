@@ -64,3 +64,4 @@ Both reviewers also flagged the payback count-up in the film headline ("Payback 
 - 15 Dec, slide 9: a last build with the programme governance: Executive Board, Steering Group, who can stop (CISO, Architecture & Security Board, Finance), the release train and the plants, with rhythm and escalation line.
 - The keynote PDF now also has the earlier views of slides 6, 7 and 9 (14 pages).
 - 15 Dec, film condensed to 60 s with faster transitions: every shot kept, each replayed 1.3–2.4× faster (`src/film.ts`, condensed playback).
+- 15 Dec, slide 6 risk-1 panel made self-explanatory: what the risk means, "each cell shows likelihood / impact", what Batch 1, Next 7 and XP lines are, and what lowers the risk.
