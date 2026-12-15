@@ -144,9 +144,10 @@ function s4(root: HTMLElement): Built {
   const base = s('line', { x1: X0, x2: X0 + Wd, y1: Y0, y2: Y0, stroke: C.text3, 'stroke-width': 2 });
   const note = h('div', { class: 'caption', style: pos(128, 452) }); note.append(withLabel('Benefits per year at full rollout', 'assumption')); root.append(note); gsap.set(note, { autoAlpha: 0 });
   fr.svg.append(base, tot, totV);
+  const ox = h('div', { style: { ...pos(128, 368, 1664), position: 'absolute', fontSize: '26px', lineHeight: '1.3', color: C.text2 } }); ox.textContent = c.oee_explain; root.append(ox); gsap.set(ox, { autoAlpha: 0 });
   const tH = h('div', { class: 'caption', style: pos(1360, 470), text: 'Gartner trends 2026 · our top 3' }); root.append(tH); gsap.set(tH, { autoAlpha: 0 });
   const trends = c.trends.map((t: string, i: number) => { const e = h('div', { class: 'item', style: { ...pos(1360, 540 + i * 130, 432), position: 'absolute' } }, h('div', { class: 'k', text: String(i + 1) }), h('div', { class: 't', text: t })); root.append(e); gsap.set(e, { autoAlpha: 0 }); return e; });
-  st.step(t => { const e = opening(tl, fr, t); fade(tl, [base, note], t + 0.5, 0.4, 0, 0); return e; });
+  st.step(t => { const e = opening(tl, fr, t); fade(tl, [base, note, ox], t + 0.5, 0.4, 0.1, 0); return e; });
   st.step(t => {
     segs.forEach((g, i) => { const at = t + i * 0.45; springBar(tl, g.r, at, '50% 100%', 0, 0.8); countUp(tl, g.v, g.value, v => v.toFixed(1), at + 0.1, 0.9); fade(tl, g.lab, at, 0.4, 0, 6); });
     const at = t + segs.length * 0.45 + 0.2; springBar(tl, tot, at, '50% 100%', 0, 0.9); fade(tl, totL, at, 0.4, 0, 6);

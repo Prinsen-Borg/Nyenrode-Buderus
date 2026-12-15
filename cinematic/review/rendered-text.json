@@ -774,7 +774,7 @@
     "The heat-pump market is turning; rivals add capacity and cut prices",
     "scenario · fiction",
     "What",
-    "Predictive maintenance, live OEE, AI quality inspection and AI energy optimisation"
+    "Predictive maintenance, live OEE (line efficiency in real time), AI quality inspection and AI energy optimisation"
    ],
    "headline": "Competitors are not waiting: four innovations cut our cost to serve, so Buderus can win the heat-pump upturn, scaled safely from one foundation"
   },
@@ -791,7 +791,7 @@
     "The heat-pump market is turning; rivals add capacity and cut prices",
     "scenario · fiction",
     "What",
-    "Predictive maintenance, live OEE, AI quality inspection and AI energy optimisation",
+    "Predictive maintenance, live OEE (line efficiency in real time), AI quality inspection and AI energy optimisation",
     "Why it matters",
     "Each unit costs less to build and serve, so we can price to win volume",
     "assumption"
@@ -811,7 +811,7 @@
     "The heat-pump market is turning; rivals add capacity and cut prices",
     "scenario · fiction",
     "What",
-    "Predictive maintenance, live OEE, AI quality inspection and AI energy optimisation",
+    "Predictive maintenance, live OEE (line efficiency in real time), AI quality inspection and AI energy optimisation",
     "Why it matters",
     "Each unit costs less to build and serve, so we can price to win volume",
     "assumption",
@@ -1006,7 +1006,8 @@
     "Buderus · CIO Point of View · Executive Board, 16 December 2026",
     "4 / 10",
     "Benefits per year at full rollout",
-    "assumption"
+    "assumption",
+    "Live OEE: a screen per line that shows, in real time, how much of the planned time becomes good product (availability × performance × quality) and why every stop happened"
    ],
    "headline": "Predictive maintenance (€27.8m) and live OEE (€19.6m) carry the case and go live first, in Q3 2027"
   },
@@ -1034,7 +1035,8 @@
     "less energy per unit",
     "Total, €m a year",
     "Benefits per year at full rollout",
-    "assumption"
+    "assumption",
+    "Live OEE: a screen per line that shows, in real time, how much of the planned time becomes good product (availability × performance × quality) and why every stop happened"
    ],
    "headline": "Predictive maintenance (€27.8m) and live OEE (€19.6m) carry the case and go live first, in Q3 2027"
   },
@@ -1063,6 +1065,7 @@
     "Total, €m a year",
     "Benefits per year at full rollout",
     "assumption",
+    "Live OEE: a screen per line that shows, in real time, how much of the planned time becomes good product (availability × performance × quality) and why every stop happened",
     "Gartner trends 2026 · our top 3",
     "1",
     "Physical AI",

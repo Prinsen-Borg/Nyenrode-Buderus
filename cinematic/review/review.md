@@ -65,3 +65,4 @@ Both reviewers also flagged the payback count-up in the film headline ("Payback 
 - The keynote PDF now also has the earlier views of slides 6, 7 and 9 (14 pages).
 - 15 Dec, film condensed to 60 s with faster transitions: every shot kept, each replayed 1.3–2.4× faster (`src/film.ts`, condensed playback).
 - 15 Dec, slide 6 risk-1 panel made self-explanatory: what the risk means, "each cell shows likelihood / impact", what Batch 1, Next 7 and XP lines are, and what lowers the risk.
+- 15 Dec (artifact comment), live OEE made clearer: slide 4 explains it in one sentence above the chart; slide 1 says "live OEE (line efficiency in real time)".

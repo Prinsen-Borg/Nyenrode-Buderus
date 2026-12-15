@@ -208,7 +208,7 @@
      },
      {
       "k": "What",
-      "t": "Predictive maintenance, live OEE, AI quality inspection and AI energy optimisation"
+      "t": "Predictive maintenance, live OEE (line efficiency in real time), AI quality inspection and AI energy optimisation"
      },
      {
       "k": "Why it matters",
@@ -277,7 +277,8 @@
      "more units per line",
      "fewer failures at the customer",
      "less energy per unit"
-    ]
+    ],
+    "oee_explain": "Live OEE: a screen per line that shows, in real time, how much of the planned time becomes good product (availability × performance × quality) and why every stop happened"
    },
    {
     "n": 5,
