@@ -20,7 +20,7 @@ Everything runs offline from one HTML file. No network, no fonts from a CDN.
 | Online, share copy for Claude users | Claude artifact: https://claude.ai/artifact/4BSSP2UuDKrxT8XyiwZCww (private until the owner shares it with **Share**). Every new build is published to both artifacts. |
 | Offline single file (use this on the day) | `buderus-cinematic.html`: download it and open it in Chrome or Edge; it is the same file as `dist-single/index.html` |
 | Normal build | `dist/` |
-| PDF fallback (slides 1–10 and the end card, final builds; slides 6, 7 and 9 also with their earlier view) | `fallback/keynote.pdf` |
+| PDF fallback (slides 1–10 and the end card, final builds; slides 6, 7, 8 and 9 also with their earlier views) | `fallback/keynote.pdf` |
 | Presenter cheat sheet (2 pages A4: management summary, the pilot in product terms, OEE, value, innovations; keys, running order, slide lines, Q&A) | `presenter/presenter-cheatsheet.pdf` (rebuild: `python3 scripts/cheatsheet.py` then `node scripts/cheatsheet-pdf.cjs`) |
 | Video fallback (the film, 1080p, 25 fps, H.264) | `fallback/film-1080p.mp4` |
 | Storyboard and build list | `STORYBOARD.md` |
