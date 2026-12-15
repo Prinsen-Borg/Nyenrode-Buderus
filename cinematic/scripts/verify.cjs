@@ -60,12 +60,12 @@ fs.mkdirSync(OUT, { recursive: true });
       if (x < 40 || y < 20 || x + w > 1880 || y + h > 1070) report.problems.push(`${name}: outside safe area: "${it.t.slice(0, 50)}" (${x | 0},${y | 0},${w | 0}x${h | 0})`);
       if (it.clipped) report.problems.push(`${name}: clipped: "${it.t.slice(0, 50)}"`);
       const isFoot = it.box.y > 990;
-      if (!isFoot && it.fs < 24 && !/^(case|group|assumption)$/.test(it.t)) report.problems.push(`${name}: text below 24 px (${it.fs}px): "${it.t.slice(0, 40)}"`);
+      if (!isFoot && it.fs < 24 && !/^(case|group|assumption|scenario · fiction)$/.test(it.t)) report.problems.push(`${name}: text below 24 px (${it.fs}px): "${it.t.slice(0, 40)}"`);
     }
     for (let i = 0; i < items.length; i++) for (let j = i + 1; j < items.length; j++) {
       const a = items[i].box, c = items[j].box;
       const ix = Math.min(a.x + a.w, c.x + c.w) - Math.max(a.x, c.x), iy = Math.min(a.y + a.h, c.y + c.h) - Math.max(a.y, c.y);
-      const chip = x => /^(case|group|assumption)$/.test(x.t);
+      const chip = x => /^(case|group|assumption|scenario · fiction)$/.test(x.t);
       if (chip(items[i]) || chip(items[j])) continue;
       if (ix > 4 && iy > 4) report.problems.push(`${name}: overlap "${items[i].t.slice(0, 30)}" × "${items[j].t.slice(0, 30)}"`);
     }

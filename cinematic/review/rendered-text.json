@@ -2759,12 +2759,8 @@
   }
  ],
  "problems": [
-  "film_t15: text below 24 px (20px): \"scenario · fiction\"",
-  "film_t15: overlap \"Rivals add capacity and cut pr\" × \"scenario · fiction\"",
-  "slide1_b2: overlap \"The heat-pump market is turnin\" × \"scenario · fiction\"",
-  "slide1_b3: overlap \"The heat-pump market is turnin\" × \"scenario · fiction\"",
-  "slide1_b4: overlap \"The heat-pump market is turnin\" × \"scenario · fiction\"",
-  "slide1_b5: overlap \"The heat-pump market is turnin\" × \"scenario · fiction\"",
+  "film_t15: outside safe area: \"Rivals add capacity and cut prices; demand goes to\" (128,968,1781x44)",
+  "film_t15: outside safe area: \"scenario · fiction\" (1640,974,257x31)",
   "b1_b3: text below 24 px (22px): \"Three of the criteria per gate; all crit\"",
   "b2_b1: text below 24 px (22px): \"Business case sensitivities; all inputs \"",
   "b2_b2: text below 24 px (22px): \"Business case sensitivities; all inputs \"",
@@ -2970,7 +2966,7 @@
    "num": 6,
    "step": 0,
    "steps": 4,
-   "t": 0.299,
+   "t": 0.3,
    "duration": 6.93,
    "busy": true
   }
