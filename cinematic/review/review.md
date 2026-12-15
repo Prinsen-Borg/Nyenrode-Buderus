@@ -63,3 +63,4 @@ Both reviewers also flagged the payback count-up in the film headline ("Payback 
 - 15 Dec, slide 7: the first build shows the five as-is limitations (flat networks, supplier tunnels, 18 XP lines, CSV transfers, the pilot sandbox), each with what resolves it; then the target levels.
 - 15 Dec, slide 9: a last build with the programme governance: Executive Board, Steering Group, who can stop (CISO, Architecture & Security Board, Finance), the release train and the plants, with rhythm and escalation line.
 - The keynote PDF now also has the earlier views of slides 6, 7 and 9 (14 pages).
+- 15 Dec, film condensed to 60 s with faster transitions: every shot kept, each replayed 1.3–2.4× faster (`src/film.ts`, condensed playback).

@@ -16,12 +16,12 @@
   "src": "D slide 0 (title); CASE §People"
  },
  "film": {
-  "seconds": 102,
+  "seconds": 60,
   "shots": [
    {
     "id": "signal",
     "start": 0,
-    "dur": 5,
+    "dur": 3,
     "text": "It began with one signal.",
     "caption": "Pilot plant · sensor data · online",
     "label": "case",
@@ -29,16 +29,16 @@
    },
    {
     "id": "title",
-    "start": 5,
-    "dur": 6,
+    "start": 3,
+    "dur": 3.5,
     "text": "One digital foundation, local control",
     "caption": "CIO Point of View · Executive Board, 16 December 2026",
     "src": "D slide 0"
    },
    {
     "id": "market",
-    "start": 11,
-    "dur": 5,
+    "start": 6.5,
+    "dur": 4,
     "text": "The heat-pump market is turning.",
     "text2": "Competitors are not waiting.",
     "caption": "Rivals add capacity and cut prices; demand goes to whoever is ready first",
@@ -47,8 +47,8 @@
    },
    {
     "id": "pitch",
-    "start": 16,
-    "dur": 7,
+    "start": 10.5,
+    "dur": 5,
     "text": "Every heat pump must cost less to build and to serve.",
     "parts": [
      [
@@ -74,8 +74,8 @@
    },
    {
     "id": "tension",
-    "start": 23,
-    "dur": 6,
+    "start": 15.5,
+    "dur": 3,
     "text": "Standardise for the group. Respect every plant.",
     "caption": "{{i:structure.plants}} plants · {{i:structure.lines}} lines",
     "label": "assumption",
@@ -83,8 +83,8 @@
    },
    {
     "id": "stake",
-    "start": 29,
-    "dur": 6,
+    "start": 18.5,
+    "dur": 4,
     "text": "The pilot showed what sensor data can do.",
     "caption": "Predictive maintenance · availability · quality",
     "steps": [
@@ -97,8 +97,8 @@
    },
    {
     "id": "complication",
-    "start": 35,
-    "dur": 5,
+    "start": 22.5,
+    "dur": 3.5,
     "text": "But it does not scale by itself.",
     "caption": "Flat networks · supplier tunnels · {{i:structure.legacy_lines}} lines on Windows XP",
     "label": "assumption",
@@ -106,8 +106,8 @@
    },
    {
     "id": "answer",
-    "start": 40,
-    "dur": 8,
+    "start": 26.0,
+    "dur": 4.5,
     "text": "Shared foundation. Local control.",
     "parts": [
      "Group data and AI platform",
@@ -118,8 +118,8 @@
    },
    {
     "id": "tranches",
-    "start": 48,
-    "dur": 9,
+    "start": 30.5,
+    "dur": 4.5,
     "text": "{{m:invest_total}}. Three tranches. Each behind a gate.",
     "bars": [
      "Today",
@@ -130,8 +130,8 @@
    },
    {
     "id": "payback",
-    "start": 57,
-    "dur": 11,
+    "start": 35.0,
+    "dur": 6,
     "text": "Payback in {{y:payback}}.",
     "caption": "Cumulative net cash flow, €m, incl. running costs",
     "deepest": "Deepest point {{m:peak_exposure}}",
@@ -146,8 +146,8 @@
    },
    {
     "id": "value",
-    "start": 68,
-    "dur": 5,
+    "start": 41.0,
+    "dur": 3.5,
     "text": "Only if Sales sells the extra volume.",
     "callout": "Base case: {{p:sellable}} of the extra output sold · NPV {{m:npv5}} at 8%",
     "label": "assumption",
@@ -155,16 +155,16 @@
    },
    {
     "id": "baseline",
-    "start": 73,
-    "dur": 6,
+    "start": 44.5,
+    "dur": 4,
     "text": "2027: a security baseline in all ten plants.",
     "caption": "Cyber risk: high / high today · low / medium by end 2029",
     "src": "D slide 6, slide 9"
    },
    {
     "id": "governance",
-    "start": 79,
-    "dur": 6,
+    "start": 48.5,
+    "dur": 3.5,
     "text": "Value, risk, readiness. The plant keeps a veto.",
     "parts": [
      "Value",
@@ -177,16 +177,16 @@
    },
    {
     "id": "people",
-    "start": 85,
-    "dur": 5,
+    "start": 52.0,
+    "dur": 3,
     "text": "What touches the machines, we build ourselves.",
     "caption": "A central team plus a champion in every plant",
     "src": "D slide 8"
    },
    {
     "id": "ask",
-    "start": 90,
-    "dur": 12,
+    "start": 55.0,
+    "dur": 5,
     "text": "Five decisions today.",
     "caption": "{{m:invest_year.0}} released today",
     "src": "sync/besluiten.json (title_en); D slide 2"

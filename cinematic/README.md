@@ -5,7 +5,7 @@ A presentation app for the board session on 16 December 2026. It has five states
 | State | What it is | Length |
 |---|---|---|
 | Lobby | Waiting screen with a slow, looping signal. Any key starts the film. | loop of 24 s |
-| Film | Silent film: signal → market (scenario) → cost-to-serve pitch → tension → answer → money → gates → people → the ask | 102 s |
+| Film | Silent film: signal → market (scenario) → cost-to-serve pitch → tension → answer → money → gates → people → the ask | 60 s |
 | Keynote | Ten slides, headlines identical to the round-4 board deck; the presenter talks | about 12 min |
 | End card | The five board decisions, word for word | stays up during Q&A |
 | Backups | B1 gate criteria · B2 sensitivity · B3 downside · B4 risk limits and decision 4 · B5 roadmap · B6 risk matrix · B7 risks with their COBIT 2019 objectives | on demand |
@@ -71,7 +71,7 @@ From the end card, **next** walks through the backups B1 → B7; **back** from a
 ### Running order on the day
 
 1. Open the file, press F, lobby on screen while the jury settles.
-2. Any key: the film plays 102 s by itself. Do not talk.
+2. Any key: the film plays 60 s by itself. Do not talk.
 3. Keynote: one key press per build; the builds are listed in `STORYBOARD.md`.
 4. End card stays up for Q&A. Backups are one press away.
 5. If the laptop fails: `fallback/film-1080p.mp4` and `fallback/keynote.pdf` from a USB stick.
@@ -98,7 +98,7 @@ Vite 5, TypeScript, GSAP 3.15 (SplitText, DrawSVG, CustomEase; all free under th
 | Decision | Why |
 |---|---|
 | English on screen, English number format (€55.3m), content in `content.en.json` | LANGUAGE = English |
-| Keynote paced for 12 minutes | KEYNOTE_MINUTES was left open; 15-minute slot minus the 102 s film and buffer |
+| Keynote paced for 12 minutes | KEYNOTE_MINUTES was left open; 15-minute slot minus the 60 s film and buffer |
 | REVIEW_STOP treated as "no" | Left unfilled; reviews ran and their must-fixes were applied |
 | Speaker notes written in English from the round-4 deck | The round-4 deck has no notes |
 | End card text at 30 px instead of 32 px | The five decisions word for word must fit on one screen |

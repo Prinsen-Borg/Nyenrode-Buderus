@@ -57,9 +57,9 @@ page1 = f"""
 <li>USB backup: <code>fallback/film-1080p.mp4</code> and <code>fallback/keynote.pdf</code>.</li>
 </ol>
 <h2>Running order · 15 minutes</h2>
-<table class=run><tr><td>0:00</td><td>Any key: the <b>film</b> plays 1:42 by itself. Stay silent.</td></tr>
-<tr><td>1:45</td><td>→ to slide 1. <b>Keynote</b>: about 70 s per slide, one click every ~20 s.</td></tr>
-<tr><td>13:45</td><td><b>End card</b>: the five decisions in full. Stays up during Q&amp;A.</td></tr>
+<table class=run><tr><td>0:00</td><td>Any key: the <b>film</b> plays 1:00 by itself. Stay silent.</td></tr>
+<tr><td>1:00</td><td>→ to slide 1. <b>Keynote</b>: about 70 s per slide, one click every ~20 s.</td></tr>
+<tr><td>13:00</td><td><b>End card</b>: the five decisions in full. Stays up during Q&amp;A.</td></tr>
 <tr><td>Q&amp;A</td><td>→ walks the backups B1 → B7; ← returns to the end card.</td></tr></table>
 </div>
 <div>

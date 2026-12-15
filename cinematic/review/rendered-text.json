@@ -20,92 +20,57 @@
   {
    "scene": "film",
    "step": 1,
-   "items": []
-  },
-  {
-   "scene": "film",
-   "step": 2,
    "items": [
     "It began with one signal."
    ]
   },
   {
    "scene": "film",
+   "step": 2,
+   "items": [
+    "It began with one signal.",
+    "Pilot plant · sensor data · online",
+    "case"
+   ]
+  },
+  {
+   "scene": "film",
    "step": 3,
-   "items": [
-    "It began with one signal.",
-    "Pilot plant · sensor data · online",
-    "case"
-   ]
-  },
-  {
-   "scene": "film",
-   "step": 4,
-   "items": [
-    "It began with one signal.",
-    "Pilot plant · sensor data · online",
-    "case"
-   ]
-  },
-  {
-   "scene": "film",
-   "step": 5,
    "items": []
   },
   {
    "scene": "film",
-   "step": 6,
+   "step": 4,
    "items": [
     "One digital foundation, local control"
    ]
   },
   {
    "scene": "film",
+   "step": 5,
+   "items": [
+    "One digital foundation, local control",
+    "CIO Point of View · Executive Board, 16 December 2026"
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 6,
+   "items": [
+    "One digital foundation, local control",
+    "CIO Point of View · Executive Board, 16 December 2026"
+   ]
+  },
+  {
+   "scene": "film",
    "step": 7,
-   "items": [
-    "One digital foundation, local control",
-    "CIO Point of View · Executive Board, 16 December 2026"
-   ]
-  },
-  {
-   "scene": "film",
-   "step": 8,
-   "items": [
-    "One digital foundation, local control",
-    "CIO Point of View · Executive Board, 16 December 2026"
-   ]
-  },
-  {
-   "scene": "film",
-   "step": 9,
-   "items": [
-    "One digital foundation, local control",
-    "CIO Point of View · Executive Board, 16 December 2026"
-   ]
-  },
-  {
-   "scene": "film",
-   "step": 10,
-   "items": [
-    "One digital foundation, local control",
-    "CIO Point of View · Executive Board, 16 December 2026"
-   ]
-  },
-  {
-   "scene": "film",
-   "step": 11,
-   "items": []
-  },
-  {
-   "scene": "film",
-   "step": 12,
    "items": [
     "The heat-pump market is turning."
    ]
   },
   {
    "scene": "film",
-   "step": 13,
+   "step": 8,
    "items": [
     "Now",
     "The heat-pump market is turning."
@@ -113,7 +78,7 @@
   },
   {
    "scene": "film",
-   "step": 14,
+   "step": 9,
    "items": [
     "Now",
     "Rivals",
@@ -122,9 +87,10 @@
   },
   {
    "scene": "film",
-   "step": 15,
+   "step": 10,
    "items": [
     "Now",
+    "Buderus",
     "Rivals",
     "Competitors are not waiting.",
     "Rivals add capacity and cut prices; demand goes to whoever is ready first",
@@ -133,19 +99,14 @@
   },
   {
    "scene": "film",
-   "step": 16,
-   "items": []
-  },
-  {
-   "scene": "film",
-   "step": 17,
+   "step": 11,
    "items": [
     "Every heat pump must cost less to build and to serve."
    ]
   },
   {
    "scene": "film",
-   "step": 18,
+   "step": 12,
    "items": [
     "Every heat pump must cost less to build and to serve.",
     "Predictive maintenance",
@@ -156,7 +117,7 @@
   },
   {
    "scene": "film",
-   "step": 19,
+   "step": 13,
    "items": [
     "Every heat pump must cost less to build and to serve.",
     "Predictive maintenance",
@@ -171,7 +132,7 @@
   },
   {
    "scene": "film",
-   "step": 20,
+   "step": 14,
    "items": [
     "Every heat pump must cost less to build and to serve.",
     "Predictive maintenance",
@@ -188,7 +149,7 @@
   },
   {
    "scene": "film",
-   "step": 21,
+   "step": 15,
    "items": [
     "Every heat pump must cost less to build and to serve.",
     "Predictive maintenance",
@@ -205,36 +166,14 @@
   },
   {
    "scene": "film",
-   "step": 22,
-   "items": [
-    "Every heat pump must cost less to build and to serve.",
-    "Predictive maintenance",
-    "fewer breakdowns",
-    "Live OEE per line",
-    "more units from every line",
-    "AI quality inspection",
-    "fewer failures at the customer",
-    "AI energy optimisation",
-    "less energy per unit",
-    "Lower cost to serve → a sharper price → more heat pumps sold",
-    "assumption"
-   ]
-  },
-  {
-   "scene": "film",
-   "step": 23,
-   "items": []
-  },
-  {
-   "scene": "film",
-   "step": 24,
+   "step": 16,
    "items": [
     "Standardise for the group. Respect every plant."
    ]
   },
   {
    "scene": "film",
-   "step": 25,
+   "step": 17,
    "items": [
     "Standardise for the group. Respect every plant.",
     "10 plants · 120 lines",
@@ -243,7 +182,7 @@
   },
   {
    "scene": "film",
-   "step": 26,
+   "step": 18,
    "items": [
     "Standardise for the group. Respect every plant.",
     "10 plants · 120 lines",
@@ -252,37 +191,14 @@
   },
   {
    "scene": "film",
-   "step": 27,
-   "items": [
-    "Standardise for the group. Respect every plant.",
-    "10 plants · 120 lines",
-    "assumption"
-   ]
-  },
-  {
-   "scene": "film",
-   "step": 28,
-   "items": [
-    "Standardise for the group. Respect every plant.",
-    "10 plants · 120 lines",
-    "assumption"
-   ]
-  },
-  {
-   "scene": "film",
-   "step": 29,
-   "items": []
-  },
-  {
-   "scene": "film",
-   "step": 30,
+   "step": 19,
    "items": [
     "The pilot showed what sensor data can do."
    ]
   },
   {
    "scene": "film",
-   "step": 31,
+   "step": 20,
    "items": [
     "The pilot showed what sensor data can do.",
     "Predictive maintenance · availability · quality",
@@ -291,16 +207,7 @@
   },
   {
    "scene": "film",
-   "step": 32,
-   "items": [
-    "The pilot showed what sensor data can do.",
-    "Predictive maintenance · availability · quality",
-    "case"
-   ]
-  },
-  {
-   "scene": "film",
-   "step": 33,
+   "step": 21,
    "items": [
     "The pilot showed what sensor data can do.",
     "Predictive maintenance · availability · quality",
@@ -311,7 +218,7 @@
   },
   {
    "scene": "film",
-   "step": 34,
+   "step": 22,
    "items": [
     "The pilot showed what sensor data can do.",
     "Predictive maintenance · availability · quality",
@@ -323,12 +230,14 @@
   },
   {
    "scene": "film",
-   "step": 35,
-   "items": []
+   "step": 23,
+   "items": [
+    "But it does not scale by itself."
+   ]
   },
   {
    "scene": "film",
-   "step": 36,
+   "step": 24,
    "items": [
     "But it does not scale by itself.",
     "Flat networks · supplier tunnels · 18 lines on Windows XP",
@@ -337,7 +246,7 @@
   },
   {
    "scene": "film",
-   "step": 37,
+   "step": 25,
    "items": [
     "But it does not scale by itself.",
     "Flat networks · supplier tunnels · 18 lines on Windows XP",
@@ -346,7 +255,7 @@
   },
   {
    "scene": "film",
-   "step": 38,
+   "step": 26,
    "items": [
     "But it does not scale by itself.",
     "Flat networks · supplier tunnels · 18 lines on Windows XP",
@@ -355,32 +264,7 @@
   },
   {
    "scene": "film",
-   "step": 39,
-   "items": [
-    "But it does not scale by itself.",
-    "Flat networks · supplier tunnels · 18 lines on Windows XP",
-    "assumption"
-   ]
-  },
-  {
-   "scene": "film",
-   "step": 40,
-   "items": [
-    "But it does not scale by itself.",
-    "Flat networks · supplier tunnels · 18 lines on Windows XP",
-    "assumption"
-   ]
-  },
-  {
-   "scene": "film",
-   "step": 41,
-   "items": [
-    "Shared foundation. Local control."
-   ]
-  },
-  {
-   "scene": "film",
-   "step": 42,
+   "step": 27,
    "items": [
     "Shared foundation. Local control.",
     "Group data and AI platform",
@@ -389,7 +273,7 @@
   },
   {
    "scene": "film",
-   "step": 43,
+   "step": 28,
    "items": [
     "Shared foundation. Local control.",
     "Group data and AI platform",
@@ -399,7 +283,7 @@
   },
   {
    "scene": "film",
-   "step": 44,
+   "step": 29,
    "items": [
     "Shared foundation. Local control.",
     "Group data and AI platform",
@@ -409,7 +293,7 @@
   },
   {
    "scene": "film",
-   "step": 45,
+   "step": 30,
    "items": [
     "Shared foundation. Local control.",
     "Group data and AI platform",
@@ -419,52 +303,14 @@
   },
   {
    "scene": "film",
-   "step": 46,
-   "items": [
-    "Shared foundation. Local control.",
-    "Group data and AI platform",
-    "OT-DMZ in every plant",
-    "Machine control stays local"
-   ]
-  },
-  {
-   "scene": "film",
-   "step": 47,
-   "items": [
-    "Shared foundation. Local control.",
-    "Group data and AI platform",
-    "OT-DMZ in every plant",
-    "Machine control stays local"
-   ]
-  },
-  {
-   "scene": "film",
-   "step": 48,
-   "items": []
-  },
-  {
-   "scene": "film",
-   "step": 49,
+   "step": 31,
    "items": [
     "0"
    ]
   },
   {
    "scene": "film",
-   "step": 50,
-   "items": [
-    "0",
-    "2027",
-    "2028",
-    "2029",
-    "2030",
-    "2031",
-    "€55.3m. Three tranches. Each behind a gate."
-   ]
-  },
-  {
-   "scene": "film",
-   "step": 51,
+   "step": 32,
    "items": [
     "0",
     "2027",
@@ -479,22 +325,7 @@
   },
   {
    "scene": "film",
-   "step": 52,
-   "items": [
-    "0",
-    "2027",
-    "2028",
-    "2029",
-    "2030",
-    "2031",
-    "€21.1m",
-    "Today",
-    "€55.3m. Three tranches. Each behind a gate."
-   ]
-  },
-  {
-   "scene": "film",
-   "step": 53,
+   "step": 33,
    "items": [
     "0",
     "2027",
@@ -511,25 +342,7 @@
   },
   {
    "scene": "film",
-   "step": 54,
-   "items": [
-    "0",
-    "2027",
-    "2028",
-    "2029",
-    "2030",
-    "2031",
-    "€21.1m",
-    "€24.4m",
-    "Today",
-    "Gate 1 · Dec 2027",
-    "Gate 2 · Dec 2028",
-    "€55.3m. Three tranches. Each behind a gate."
-   ]
-  },
-  {
-   "scene": "film",
-   "step": 55,
+   "step": 34,
    "items": [
     "0",
     "2027",
@@ -548,26 +361,7 @@
   },
   {
    "scene": "film",
-   "step": 56,
-   "items": [
-    "0",
-    "2027",
-    "2028",
-    "2029",
-    "2030",
-    "2031",
-    "€21.1m",
-    "€24.4m",
-    "€9.8m",
-    "Today",
-    "Gate 1 · Dec 2027",
-    "Gate 2 · Dec 2028",
-    "€55.3m. Three tranches. Each behind a gate."
-   ]
-  },
-  {
-   "scene": "film",
-   "step": 57,
+   "step": 35,
    "items": [
     "0",
     "2027",
@@ -579,7 +373,7 @@
   },
   {
    "scene": "film",
-   "step": 58,
+   "step": 36,
    "items": [
     "0",
     "2027",
@@ -587,625 +381,344 @@
     "2029",
     "2030",
     "2031",
+    "Batch 1 live",
     "Cumulative net cash flow, €m, incl. running costs",
     "assumption"
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 37,
+   "items": [
+    "0",
+    "2027",
+    "2028",
+    "2029",
+    "2030",
+    "2031",
+    "Batch 1 live",
+    "Next batches",
+    "Legacy batch",
+    "Deepest point −€30.6m",
+    "Cumulative net cash flow, €m, incl. running costs",
+    "assumption"
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 38,
+   "items": [
+    "0",
+    "2027",
+    "2028",
+    "2029",
+    "2030",
+    "2031",
+    "Batch 1 live",
+    "Next batches",
+    "Legacy batch",
+    "Deepest point −€30.6m",
+    "Payback",
+    "Payback in 2.9 years.",
+    "Cumulative net cash flow, €m, incl. running costs",
+    "assumption"
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 39,
+   "items": [
+    "0",
+    "2027",
+    "2028",
+    "2029",
+    "2030",
+    "2031",
+    "Batch 1 live",
+    "Next batches",
+    "Legacy batch",
+    "Deepest point −€30.6m",
+    "Payback",
+    "€98.8m by 2031",
+    "Payback in 2.9 years.",
+    "Cumulative net cash flow, €m, incl. running costs",
+    "assumption"
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 40,
+   "items": [
+    "0",
+    "2027",
+    "2028",
+    "2029",
+    "2030",
+    "2031",
+    "Batch 1 live",
+    "Next batches",
+    "Legacy batch",
+    "Deepest point −€30.6m",
+    "Payback",
+    "€98.8m by 2031",
+    "Payback in 2.9 years.",
+    "Cumulative net cash flow, €m, incl. running costs",
+    "assumption"
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 41,
+   "items": [
+    "0",
+    "2027",
+    "2028",
+    "2029",
+    "2030",
+    "2031",
+    "Batch 1 live",
+    "Next batches",
+    "Legacy batch",
+    "Deepest point −€30.6m",
+    "Payback",
+    "€98.8m by 2031",
+    "Cumulative net cash flow, €m, incl. running costs",
+    "assumption"
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 42,
+   "items": [
+    "0",
+    "2027",
+    "2028",
+    "2029",
+    "2030",
+    "2031",
+    "Batch 1 live",
+    "Next batches",
+    "Legacy batch",
+    "Deepest point −€30.6m",
+    "Payback",
+    "€98.8m by 2031",
+    "Cumulative net cash flow, €m, incl. running costs",
+    "assumption",
+    "Only if Sales sells the extra volume.",
+    "Base case: 60% of the extra output sold · NPV €66.6m at 8%",
+    "assumption"
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 43,
+   "items": [
+    "0",
+    "2027",
+    "2028",
+    "2029",
+    "2030",
+    "2031",
+    "Batch 1 live",
+    "Next batches",
+    "Legacy batch",
+    "Deepest point −€30.6m",
+    "Payback",
+    "€98.8m by 2031",
+    "Cumulative net cash flow, €m, incl. running costs",
+    "assumption",
+    "Only if Sales sells the extra volume.",
+    "Base case: 60% of the extra output sold · NPV €66.6m at 8%",
+    "assumption"
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 44,
+   "items": [
+    "0",
+    "2027",
+    "2028",
+    "2029",
+    "2030",
+    "2031",
+    "Batch 1 live",
+    "Next batches",
+    "Legacy batch",
+    "Deepest point −€30.6m",
+    "Payback",
+    "€98.8m by 2031",
+    "Cumulative net cash flow, €m, incl. running costs",
+    "assumption",
+    "Only if Sales sells the extra volume.",
+    "Base case: 60% of the extra output sold · NPV €66.6m at 8%",
+    "assumption"
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 45,
+   "items": [
+    "2027: a security baseline in all ten plants."
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 46,
+   "items": [
+    "Impact ↑",
+    "Likelihood →",
+    "1",
+    "2027: a security baseline in all ten plants."
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 47,
+   "items": [
+    "Impact ↑",
+    "Likelihood →",
+    "1",
+    "2027: a security baseline in all ten plants.",
+    "Cyber risk: high / high today · low / medium by end 2029"
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 48,
+   "items": [
+    "Impact ↑",
+    "Likelihood →",
+    "1",
+    "2027: a security baseline in all ten plants.",
+    "Cyber risk: high / high today · low / medium by end 2029"
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 49,
+   "items": [
+    "Value, risk, readiness. The plant keeps a veto.",
+    "Value"
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 50,
+   "items": [
+    "Gate",
+    "Value, risk, readiness. The plant keeps a veto.",
+    "Value",
+    "Risk",
+    "Readiness"
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 51,
+   "items": [
+    "Gate",
+    "Value, risk, readiness. The plant keeps a veto.",
+    "Value",
+    "Risk",
+    "Readiness",
+    "Plant manager: go/no-go"
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 52,
+   "items": []
+  },
+  {
+   "scene": "film",
+   "step": 53,
+   "items": [
+    "Central team",
+    "What touches the machines, we build ourselves."
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 54,
+   "items": [
+    "Central team",
+    "What touches the machines, we build ourselves.",
+    "A central team plus a champion in every plant"
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 55,
+   "items": []
+  },
+  {
+   "scene": "film",
+   "step": 56,
+   "items": [
+    "Five decisions today.",
+    "1",
+    "Architecture",
+    "2",
+    "Governance"
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 57,
+   "items": [
+    "Five decisions today.",
+    "1",
+    "Architecture",
+    "2",
+    "Governance",
+    "3",
+    "Funding",
+    "4",
+    "Risk limits",
+    "5",
+    "People"
+   ]
+  },
+  {
+   "scene": "film",
+   "step": 58,
+   "items": [
+    "Five decisions today.",
+    "1",
+    "Architecture",
+    "2",
+    "Governance",
+    "3",
+    "Funding",
+    "4",
+    "Risk limits",
+    "5",
+    "People",
+    "€21.1m released today"
    ]
   },
   {
    "scene": "film",
    "step": 59,
    "items": [
-    "0",
-    "2027",
-    "2028",
-    "2029",
-    "2030",
-    "2031",
-    "Batch 1 live",
-    "Cumulative net cash flow, €m, incl. running costs",
-    "assumption"
+    "Five decisions today.",
+    "1",
+    "Architecture",
+    "2",
+    "Governance",
+    "3",
+    "Funding",
+    "4",
+    "Risk limits",
+    "5",
+    "People",
+    "€21.1m released today"
    ]
   },
   {
    "scene": "film",
    "step": 60,
-   "items": [
-    "0",
-    "2027",
-    "2028",
-    "2029",
-    "2030",
-    "2031",
-    "Batch 1 live",
-    "Next batches",
-    "Deepest point −€30.6m",
-    "Cumulative net cash flow, €m, incl. running costs",
-    "assumption"
-   ]
-  },
-  {
-   "scene": "film",
-   "step": 61,
-   "items": [
-    "0",
-    "2027",
-    "2028",
-    "2029",
-    "2030",
-    "2031",
-    "Batch 1 live",
-    "Next batches",
-    "Legacy batch",
-    "Deepest point −€30.6m",
-    "Cumulative net cash flow, €m, incl. running costs",
-    "assumption"
-   ]
-  },
-  {
-   "scene": "film",
-   "step": 62,
-   "items": [
-    "0",
-    "2027",
-    "2028",
-    "2029",
-    "2030",
-    "2031",
-    "Batch 1 live",
-    "Next batches",
-    "Legacy batch",
-    "Deepest point −€30.6m",
-    "Payback",
-    "Payback in 2.9 years.",
-    "Cumulative net cash flow, €m, incl. running costs",
-    "assumption"
-   ]
-  },
-  {
-   "scene": "film",
-   "step": 63,
-   "items": [
-    "0",
-    "2027",
-    "2028",
-    "2029",
-    "2030",
-    "2031",
-    "Batch 1 live",
-    "Next batches",
-    "Legacy batch",
-    "Deepest point −€30.6m",
-    "Payback",
-    "Payback in 2.9 years.",
-    "Cumulative net cash flow, €m, incl. running costs",
-    "assumption"
-   ]
-  },
-  {
-   "scene": "film",
-   "step": 64,
-   "items": [
-    "0",
-    "2027",
-    "2028",
-    "2029",
-    "2030",
-    "2031",
-    "Batch 1 live",
-    "Next batches",
-    "Legacy batch",
-    "Deepest point −€30.6m",
-    "Payback",
-    "€98.8m by 2031",
-    "Payback in 2.9 years.",
-    "Cumulative net cash flow, €m, incl. running costs",
-    "assumption"
-   ]
-  },
-  {
-   "scene": "film",
-   "step": 65,
-   "items": [
-    "0",
-    "2027",
-    "2028",
-    "2029",
-    "2030",
-    "2031",
-    "Batch 1 live",
-    "Next batches",
-    "Legacy batch",
-    "Deepest point −€30.6m",
-    "Payback",
-    "€98.8m by 2031",
-    "Payback in 2.9 years.",
-    "Cumulative net cash flow, €m, incl. running costs",
-    "assumption"
-   ]
-  },
-  {
-   "scene": "film",
-   "step": 66,
-   "items": [
-    "0",
-    "2027",
-    "2028",
-    "2029",
-    "2030",
-    "2031",
-    "Batch 1 live",
-    "Next batches",
-    "Legacy batch",
-    "Deepest point −€30.6m",
-    "Payback",
-    "€98.8m by 2031",
-    "Payback in 2.9 years.",
-    "Cumulative net cash flow, €m, incl. running costs",
-    "assumption"
-   ]
-  },
-  {
-   "scene": "film",
-   "step": 67,
-   "items": [
-    "0",
-    "2027",
-    "2028",
-    "2029",
-    "2030",
-    "2031",
-    "Batch 1 live",
-    "Next batches",
-    "Legacy batch",
-    "Deepest point −€30.6m",
-    "Payback",
-    "€98.8m by 2031",
-    "Payback in 2.9 years.",
-    "Cumulative net cash flow, €m, incl. running costs",
-    "assumption"
-   ]
-  },
-  {
-   "scene": "film",
-   "step": 68,
-   "items": [
-    "0",
-    "2027",
-    "2028",
-    "2029",
-    "2030",
-    "2031",
-    "Batch 1 live",
-    "Next batches",
-    "Legacy batch",
-    "Deepest point −€30.6m",
-    "Payback",
-    "€98.8m by 2031",
-    "Cumulative net cash flow, €m, incl. running costs",
-    "assumption"
-   ]
-  },
-  {
-   "scene": "film",
-   "step": 69,
-   "items": [
-    "0",
-    "2027",
-    "2028",
-    "2029",
-    "2030",
-    "2031",
-    "Batch 1 live",
-    "Next batches",
-    "Legacy batch",
-    "Deepest point −€30.6m",
-    "Payback",
-    "€98.8m by 2031",
-    "Cumulative net cash flow, €m, incl. running costs",
-    "assumption",
-    "Only if Sales sells the extra volume."
-   ]
-  },
-  {
-   "scene": "film",
-   "step": 70,
-   "items": [
-    "0",
-    "2027",
-    "2028",
-    "2029",
-    "2030",
-    "2031",
-    "Batch 1 live",
-    "Next batches",
-    "Legacy batch",
-    "Deepest point −€30.6m",
-    "Payback",
-    "€98.8m by 2031",
-    "Cumulative net cash flow, €m, incl. running costs",
-    "assumption",
-    "Only if Sales sells the extra volume.",
-    "Base case: 60% of the extra output sold · NPV €66.6m at 8%",
-    "assumption"
-   ]
-  },
-  {
-   "scene": "film",
-   "step": 71,
-   "items": [
-    "0",
-    "2027",
-    "2028",
-    "2029",
-    "2030",
-    "2031",
-    "Batch 1 live",
-    "Next batches",
-    "Legacy batch",
-    "Deepest point −€30.6m",
-    "Payback",
-    "€98.8m by 2031",
-    "Cumulative net cash flow, €m, incl. running costs",
-    "assumption",
-    "Only if Sales sells the extra volume.",
-    "Base case: 60% of the extra output sold · NPV €66.6m at 8%",
-    "assumption"
-   ]
-  },
-  {
-   "scene": "film",
-   "step": 72,
-   "items": [
-    "0",
-    "2027",
-    "2028",
-    "2029",
-    "2030",
-    "2031",
-    "Batch 1 live",
-    "Next batches",
-    "Legacy batch",
-    "Deepest point −€30.6m",
-    "Payback",
-    "€98.8m by 2031",
-    "Cumulative net cash flow, €m, incl. running costs",
-    "assumption",
-    "Only if Sales sells the extra volume.",
-    "Base case: 60% of the extra output sold · NPV €66.6m at 8%",
-    "assumption"
-   ]
-  },
-  {
-   "scene": "film",
-   "step": 73,
-   "items": []
-  },
-  {
-   "scene": "film",
-   "step": 74,
-   "items": [
-    "2027: a security baseline in all ten plants."
-   ]
-  },
-  {
-   "scene": "film",
-   "step": 75,
-   "items": [
-    "Impact ↑",
-    "Likelihood →",
-    "2027: a security baseline in all ten plants."
-   ]
-  },
-  {
-   "scene": "film",
-   "step": 76,
-   "items": [
-    "Impact ↑",
-    "Likelihood →",
-    "1",
-    "2027: a security baseline in all ten plants.",
-    "Cyber risk: high / high today · low / medium by end 2029"
-   ]
-  },
-  {
-   "scene": "film",
-   "step": 77,
-   "items": [
-    "Impact ↑",
-    "Likelihood →",
-    "1",
-    "2027: a security baseline in all ten plants.",
-    "Cyber risk: high / high today · low / medium by end 2029"
-   ]
-  },
-  {
-   "scene": "film",
-   "step": 78,
-   "items": [
-    "Impact ↑",
-    "Likelihood →",
-    "1",
-    "2027: a security baseline in all ten plants.",
-    "Cyber risk: high / high today · low / medium by end 2029"
-   ]
-  },
-  {
-   "scene": "film",
-   "step": 79,
-   "items": []
-  },
-  {
-   "scene": "film",
-   "step": 80,
-   "items": [
-    "Value, risk, readiness. The plant keeps a veto.",
-    "Value",
-    "Risk"
-   ]
-  },
-  {
-   "scene": "film",
-   "step": 81,
-   "items": [
-    "Gate",
-    "Value, risk, readiness. The plant keeps a veto.",
-    "Value",
-    "Risk",
-    "Readiness"
-   ]
-  },
-  {
-   "scene": "film",
-   "step": 82,
-   "items": [
-    "Gate",
-    "Value, risk, readiness. The plant keeps a veto.",
-    "Value",
-    "Risk",
-    "Readiness"
-   ]
-  },
-  {
-   "scene": "film",
-   "step": 83,
-   "items": [
-    "Gate",
-    "Value, risk, readiness. The plant keeps a veto.",
-    "Value",
-    "Risk",
-    "Readiness",
-    "Plant manager: go/no-go"
-   ]
-  },
-  {
-   "scene": "film",
-   "step": 84,
-   "items": [
-    "Gate",
-    "Value, risk, readiness. The plant keeps a veto.",
-    "Value",
-    "Risk",
-    "Readiness",
-    "Plant manager: go/no-go"
-   ]
-  },
-  {
-   "scene": "film",
-   "step": 85,
-   "items": []
-  },
-  {
-   "scene": "film",
-   "step": 86,
-   "items": [
-    "What touches the machines, we build ourselves."
-   ]
-  },
-  {
-   "scene": "film",
-   "step": 87,
-   "items": [
-    "Central team",
-    "What touches the machines, we build ourselves."
-   ]
-  },
-  {
-   "scene": "film",
-   "step": 88,
-   "items": [
-    "Central team",
-    "What touches the machines, we build ourselves.",
-    "A central team plus a champion in every plant"
-   ]
-  },
-  {
-   "scene": "film",
-   "step": 89,
-   "items": [
-    "Central team",
-    "What touches the machines, we build ourselves.",
-    "A central team plus a champion in every plant"
-   ]
-  },
-  {
-   "scene": "film",
-   "step": 90,
-   "items": []
-  },
-  {
-   "scene": "film",
-   "step": 91,
-   "items": [
-    "Five decisions today."
-   ]
-  },
-  {
-   "scene": "film",
-   "step": 92,
-   "items": [
-    "Five decisions today.",
-    "1",
-    "Architecture"
-   ]
-  },
-  {
-   "scene": "film",
-   "step": 93,
-   "items": [
-    "Five decisions today.",
-    "1",
-    "Architecture",
-    "2",
-    "Governance",
-    "3",
-    "Funding"
-   ]
-  },
-  {
-   "scene": "film",
-   "step": 94,
-   "items": [
-    "Five decisions today.",
-    "1",
-    "Architecture",
-    "2",
-    "Governance",
-    "3",
-    "Funding",
-    "4",
-    "Risk limits",
-    "5",
-    "People"
-   ]
-  },
-  {
-   "scene": "film",
-   "step": 95,
-   "items": [
-    "Five decisions today.",
-    "1",
-    "Architecture",
-    "2",
-    "Governance",
-    "3",
-    "Funding",
-    "4",
-    "Risk limits",
-    "5",
-    "People"
-   ]
-  },
-  {
-   "scene": "film",
-   "step": 96,
-   "items": [
-    "Five decisions today.",
-    "1",
-    "Architecture",
-    "2",
-    "Governance",
-    "3",
-    "Funding",
-    "4",
-    "Risk limits",
-    "5",
-    "People",
-    "€21.1m released today"
-   ]
-  },
-  {
-   "scene": "film",
-   "step": 97,
-   "items": [
-    "Five decisions today.",
-    "1",
-    "Architecture",
-    "2",
-    "Governance",
-    "3",
-    "Funding",
-    "4",
-    "Risk limits",
-    "5",
-    "People",
-    "€21.1m released today"
-   ]
-  },
-  {
-   "scene": "film",
-   "step": 98,
-   "items": [
-    "Five decisions today.",
-    "1",
-    "Architecture",
-    "2",
-    "Governance",
-    "3",
-    "Funding",
-    "4",
-    "Risk limits",
-    "5",
-    "People",
-    "€21.1m released today"
-   ]
-  },
-  {
-   "scene": "film",
-   "step": 99,
-   "items": [
-    "Five decisions today.",
-    "1",
-    "Architecture",
-    "2",
-    "Governance",
-    "3",
-    "Funding",
-    "4",
-    "Risk limits",
-    "5",
-    "People",
-    "€21.1m released today"
-   ]
-  },
-  {
-   "scene": "film",
-   "step": 100,
-   "items": [
-    "Five decisions today.",
-    "1",
-    "Architecture",
-    "2",
-    "Governance",
-    "3",
-    "Funding",
-    "4",
-    "Risk limits",
-    "5",
-    "People",
-    "€21.1m released today"
-   ]
-  },
-  {
-   "scene": "film",
-   "step": 101,
-   "items": [
-    "Five decisions today.",
-    "1",
-    "Architecture",
-    "2",
-    "Governance",
-    "3",
-    "Funding",
-    "4",
-    "Risk limits",
-    "5",
-    "People",
-    "€21.1m released today"
-   ]
-  },
-  {
-   "scene": "film",
-   "step": 102,
    "items": [
     "Five decisions today.",
     "1",
@@ -2759,8 +2272,6 @@
   }
  ],
  "problems": [
-  "film_t15: outside safe area: \"Rivals add capacity and cut prices; demand goes to\" (128,968,1781x44)",
-  "film_t15: outside safe area: \"scenario · fiction\" (1640,974,257x31)",
   "b1_b3: text below 24 px (22px): \"Three of the criteria per gate; all crit\"",
   "b2_b1: text below 24 px (22px): \"Business case sensitivities; all inputs \"",
   "b2_b2: text below 24 px (22px): \"Business case sensitivities; all inputs \"",

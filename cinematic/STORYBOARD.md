@@ -4,7 +4,9 @@ Concept: **one line.** The case starts with sensor data from the pilot plant, so
 
 All on-screen text is in `src/content.en.json` and every figure in `src/data/buca.json` (model V7). Source keys used below: D = board deck round 4 (`exports/buderus-board-deck.html`), CASE = `CASE.md`, CF = `sync/canonical-facts.md`.
 
-## Film: 102 seconds, no sound
+## Film: 60 seconds, no sound
+
+On 15 December the film was condensed to 60 s: it is still authored on the 102 s clock below, and each shot is replayed faster in its new duration (signal 3 · title 3.5 · market 4 · pitch 5 · tension 3 · stake 4 · complication 3.5 · answer 4.5 · tranches 4.5 · payback 6 · value 3.5 · baseline 4 · governance 3.5 · people 3 · ask 5 seconds). New shot times are in `src/content.en.json`.
 
 On 15 December two shots were added after the title (11–23 s); every later shot moved 12 s later than the times in the table below.
 

@@ -1,4 +1,4 @@
-// The film: 102 seconds, silent, one line from sensor signal to payback.
+// The film: 60 seconds (authored on a 102 s clock, then replayed faster per shot), silent, one line from sensor signal to payback.
 import { gsap, h, s, D, K, DEC, T, C, pos, withLabel, reveal, unreveal, countUp, draw, spring, springBar, fade, out, sweep, rng, fm } from './lib';
 import { cashChart, gateGlyph, plantRow } from './charts';
 import type { Built } from './engine';
@@ -335,7 +335,7 @@ export function buildFilm(root: HTMLElement): Built {
   const sm = shot('market');
   SP({ dim: 0 }, 10.6, 0.6, 'prod');
   const tmA = txt(sm.text, 128, 112), tmB = txt(sm.text2, 128, 112);
-  const cm = cap(sm.caption, 128, 968, sm.label); cm.style.fontSize = '34px';
+  const cm = cap(sm.caption, 128, 968, sm.label); cm.style.fontSize = '30px';
   const curve = (x0: number, x1: number, yTop: number, yLow: number, xLow: number, yEnd: number) =>
     `M${x0},${yTop} C${x0 + (xLow - x0) * 0.5},${yTop} ${xLow - (xLow - x0) * 0.35},${yLow} ${xLow},${yLow} S${x1 - (x1 - xLow) * 0.4},${yEnd} ${x1},${yEnd}`;
   const ours = s('path', { d: curve(200, 1720, 600, 820, 1000, 560), fill: 'none', stroke: C.accentLight, 'stroke-width': 4 });
@@ -373,7 +373,12 @@ export function buildFilm(root: HTMLElement): Built {
   fade(tl, cq, 19.4);
   unreveal(tl, tq, 22.4); out(tl, [cq, ...qcards], 22.4);
 
-  const starts = K.film.shots.map((x: any) => x.start), ends = K.film.shots.map((x: any) => x.start + x.dur);
-  render2();
-  return { tl, starts, ends, auto: true, notes: 'The film runs by itself for ' + K.film.seconds + ' seconds. Press → after the five decisions to start the keynote.' };
+  // ---------- condensed playback: each shot's authored span is replayed in its new, shorter duration ----------
+  const AUTH = [0, 5, 11, 16, 23, 29, 35, 40, 48, 57, 68, 73, 79, 85, 90, 102];   // authoring clock, shot boundaries
+  const shots = K.film.shots as any[];
+  const outer = gsap.timeline({ paused: true });
+  shots.forEach((x, i) => outer.fromTo(tl, { time: AUTH[i] }, { time: AUTH[i + 1], duration: x.dur, ease: 'none', immediateRender: i === 0 }, x.start));
+  const starts = shots.map(x => x.start), ends = shots.map(x => x.start + x.dur);
+  tl.time(0); render2();
+  return { tl: outer, starts, ends, auto: true, notes: 'The film runs by itself for ' + K.film.seconds + ' seconds. Press → after the five decisions to start the keynote.' };
 }
