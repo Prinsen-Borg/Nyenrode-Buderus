@@ -27,6 +27,7 @@ Everything runs offline from one HTML file. No network, no fonts from a CDN.
 | PowerPoint fallback (25 slides: the film as a video, the 17 slide views of the PDF, the end card, backups B1–B7; full-screen images with speaker notes, no animation) | `fallback/keynote.pptx` (rebuild: `node scripts/pptx_fallback.cjs`) · small version under 5 MB, without the film: `fallback/keynote-small.pptx` (`node scripts/pptx_fallback.cjs small`) |
 | Mobile presenter cheat sheet (follows `keynote-small.pptx` slide by slide: picture, one line to say, full notes, likely questions) | `presenter/presenter-cheatsheet-mobile.html` (rebuild: `python3 scripts/cheatsheet_mobile.py`) · Claude artifact (private): https://claude.ai/artifact/NQAypEN1xUY96tKT9D18nm |
 | After-movie for the group (36 s, vertical 1080×1920, H.264 + AAC, 6 MB, for WhatsApp; the soundtrack is synthesised by `aftermovie/music.py`) | `fallback/aftermovie-group3.mp4` (rebuild: `node aftermovie/render.cjs`) |
+| Ebook for a general reader (20 pages A4: the case, the proposed programme and why it matters, how the presentation was built and how AI agent reviews were used) | `ebook/buderus-ebook.pdf` (rebuild: `node ebook/shots.cjs <dir>`, `python3 ebook/build.py <dir>`, `node ebook/pdf.cjs`) |
 | Video fallback (the film, 1080p, 25 fps, H.264) | `fallback/film-1080p.mp4` |
 | Storyboard and build list | `STORYBOARD.md` |
 | Every on-screen sentence, with its source | `src/content.en.json` |
