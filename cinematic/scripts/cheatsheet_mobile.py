@@ -29,6 +29,79 @@ PLAN = [
 ] + [(f"B{i}", "Backup", "") for i in range(1, 8)]
 assert len(PLAN) == len(prs.slides)
 
+
+# Extra lines per PowerPoint slide for an audience that starts from zero. Every figure here also stands in the speaker notes (checked below).
+EXTRA = {
+ 1: ["Play film-1080p.mp4 first (1:00, stay silent), or skip it and start here.",
+     "Buderus is a fictional maker of heat pumps and boilers with ten plants. We speak as the CIO to the Executive Board.",
+     "One pilot in one plant showed that sensor data can predict breakdowns. The question today: how do we scale that safely to every plant?",
+     "Two words you will hear: IT is the office systems; OT is the technology that runs the machines on the factory floor."],
+ 2: ["Why now: the heat-pump market is turning after the dip since 2023 and competitors add capacity and cut prices. This is a dramatised scenario; the case is fictional.",
+     "What: four innovations from the pilot. Predictive maintenance, live OEE (how efficiently a line runs, in real time), AI quality inspection and AI energy optimisation.",
+     "Why it matters: a heat pump only gets cheaper to buy if it is cheaper to build and to serve. Fewer breakdowns, more units per line, less scrap, less energy.",
+     "How: one digital foundation for the whole group; each plant applies it within its own safety limits; we scale only after proof."],
+ 3: ["We ask for €55.3m in three tranches. Only the first, €21.1m, is released today.",
+     "In return: €57.8m of benefits a year from 2030. These are our assumptions, not pilot results.",
+     "The money comes back in 2.9 years. By end 2029, 120 production lines in 10 plants are connected.",
+     "The bottleneck is not the AI model. It is the boundary between office IT and the machines. That is what the five decisions are about."],
+ 4: ["Read the curve left to right: we invest first, so cash goes down to −€30.6m in 2028, then turns positive in 2029.",
+     "Where the benefit comes from: lines run better (OEE from 65% to 70%), which gives 7.7% more capacity.",
+     "We assume 60% of that extra output is actually sold. That is €43.4m of the €57.8m; the rest is lower maintenance, scrap and energy cost.",
+     "So Sales decides the case: if only 25% is sold, payback is 4.5 years instead of 2.9."],
+ 5: ["Each bar is one innovation and what it brings per year at full rollout.",
+     "Predictive maintenance: sensors warn before a machine fails, so fewer unplanned stops. Live OEE: a screen per line that shows where time is lost.",
+     "These two carry the case and go live first, in Q3 2027. Quality inspection follows in 2028, energy optimisation in 2029.",
+     "On the right, the three Gartner 2026 trends we use, and only these three. AI advises; it never controls a machine."],
+ 6: ["A gate is a checkpoint: the next tranche of money is released only if the previous step is proven.",
+     "Three tests at each gate. Value: Finance and Sales confirm the benefit. Risk: the CISO and OT confirm nothing was broken. Readiness: the plant manager confirms the plant is ready.",
+     "The Steering Group advises and the Board decides: continue, adjust, scale up or stop.",
+     "Two people can always say no: the plant manager for the own plant, and the CISO (head of security) for risk."],
+ 7: ["This is a risk matrix: further right is more likely, higher up is more damage. Each dot is one of our ten programme risks.",
+     "The legend names them. Five sit in the top row: high impact if they happen.",
+     "Risk 1 is the one to watch: a cyber attack that crosses from the office network to the machines."],
+ 8: ["We follow risk 1 through time, for three groups of plants: batch 1, the next seven plants, and the 18 old lines that still run Windows XP.",
+     "Today all three are high likelihood and high impact.",
+     "In 2027 every plant gets the security baseline: monitoring, a guarded zone between office and machines (the OT-DMZ) and one controlled entry for suppliers.",
+     "By end 2029 the risk is low likelihood and medium impact everywhere."],
+ 9: ["The risks tell us what the next two slides must solve.",
+     "Architecture, on the left: separate office IT from the machines, one door for suppliers, isolate the XP lines, always a tested way back.",
+     "Organisation, on the right: skills in every plant, enough OT engineers in 2027, a named owner for every euro of benefit.",
+     "The red numbers point back to the risks in the matrix. NIS2 is the EU cyber law that makes the board accountable."],
+ 10: ["Before the target, the starting point: five things that block scaling today.",
+      "Office and machines share one flat network. Suppliers come in through their own remote tunnels. 18 lines run on Windows XP and cannot be patched.",
+      "Data moves by manual CSV exports, and the pilot runs in its own stand-alone sandbox.",
+      "On the right of each row is the fix. That is the architecture on the next picture."],
+ 11: ["Read it bottom up. At the bottom the machines and their control systems: they stay local, so production keeps running if the link fails.",
+      "In the middle the OT-DMZ: a guarded zone in every plant, the only bridge between machines and the rest.",
+      "At the top one data and AI platform for the whole group. Only data goes up; nothing reaches the machines without being signed, tested and reversible.",
+      "This is the hybrid choice. Cloud-only fails on continuity; every plant on its own fails on scale."],
+ 12: ["How we get the skills. Build ourselves what touches the machines: IT/OT integration, OT security, data engineering.",
+      "Buy what is standard: the platform, cloud and edge hardware, sensors. Borrow scarce AI specialists, with mandatory knowledge transfer.",
+      "A central team serves all plants, and every plant gets a digital champion who carries adoption on the floor.",
+      "Training runs per year: 2027 OT engineers on the baseline, 2028 per batch, 2029 embedded in HR."],
+ 13: ["The org chart, top half central, bottom half in each plant.",
+      "Central: the CIO leads the delivery organisation (the release train), the data and AI team, the platform teams and the Architecture & Security Board.",
+      "The CISO stands apart in red: independent, and able to block.",
+      "Local: the plant manager keeps the go/no-go. The champion and the OT engineer work daily with the central teams; the dotted lines show that."],
+ 14: ["The roadmap, 2027 to 2029. First the security baseline in all ten plants in 2027.",
+      "Batch 1 is the pilot plant plus two more, live in Q3 2027.",
+      "Gate 1, December 2027, releases €24.4m for the next seven plants. Gate 2, December 2028, releases €9.8m for the 18 legacy lines.",
+      "At each gate the Board can continue, adjust, scale up or stop."],
+ 15: ["Who decides what, in five layers.",
+      "The Executive Board funds and releases each tranche at a gate. The Steering Group, chaired by the COO, meets monthly and advises.",
+      "The CISO, the Architecture & Security Board and Finance can stop or correct. The release train delivers.",
+      "The plant manager gives a go/no-go before every change. Escalation runs plant, Steering Group, Board."],
+ 16: ["Management chose SAFe, a standard way to run large agile programmes. This is the same governance in those terms.",
+      "Portfolio: the Board and Steering Group fund the tranches. Release train: one delivery organisation, Digital Operations. Teams: one per use case, plus platform teams.",
+      "The rhythm: planning with all teams every quarter. That rhythm is our assumption."],
+ 17: ["The ask. Five decisions: architecture, governance, funding, risk limits and people.",
+      "Today the Board releases tranche 1, €21.1m.",
+      "January: the Steering Group starts, with Sales in it. February: the platform choice and the central supplier entry go live.",
+      "March: the first planning round and the go/no-go for batch 1."],
+ 18: ["Read the five decisions out once, slowly; this is what the Board votes on.",
+      "Then open for questions. The slides after this one are backups; jump to them only when asked."],
+}
+
 def img(slide):
     pic = [sh for sh in slide.shapes if hasattr(sh, "image")][0]
     im = Image.open(io.BytesIO(pic.image.blob)).convert("RGB").resize((800, 450), Image.LANCZOS)
@@ -53,11 +126,15 @@ for i, (slide, (key, lab, say)) in enumerate(zip(prs.slides, PLAN), 1):
         name, anchor = key, ("bk" if key == "B1" else "")
         say = notes.split(". ")[0].rstrip(".") + "." if len(notes) < 260 else "Use the picture; the detail per risk is in the notes below."
         tags = f"<span class=tag>Backup {key}</span>"
+    ex = EXTRA.get(i, [])
+    if ex: say = ex[0]; ex = ex[1:]
+    lines = "".join(f"<li>{html.escape(x)}</li>" for x in ex)
+    lines = f"<ul class=lines>{lines}</ul>" if lines else ""
     more = f"<details><summary>Full notes</summary><p>{html.escape(notes)}</p></details>" if notes and notes.strip() != say.strip() else ""
     cards.append(f"""<article class=card{f' id={anchor}' if anchor else ''}>
 <div class=meta><span class=ppt>PPT {i}</span>{tags}</div>
 <img src="{img(slide)}" alt="{html.escape(name)}" loading=lazy>
-<p class=say>{html.escape(say)}</p>{more}</article>""")
+<p class=say>{html.escape(say)}</p>{lines}{more}</article>""")
 
 qa = "".join(f"<details class=q><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>" for q, a in C["qa"])
 m = C["m"]
@@ -94,6 +171,8 @@ h2 {{ font-size:13px; letter-spacing:.06em; text-transform:uppercase; color:var(
 .time {{ margin-left:auto; color:var(--mut); font-variant-numeric:tabular-nums; }}
 img {{ display:block; width:100%; height:auto; aspect-ratio:16/9; border-radius:6px; background:#000; }}
 .say {{ font-size:18px; line-height:1.4; margin:10px 2px 4px; }}
+.lines {{ margin:6px 2px 4px; padding-left:20px; font-size:16px; line-height:1.45; }}
+.lines li {{ margin:0 0 7px; }}
 details {{ margin-top:6px; border-top:1px solid var(--line); }}
 summary {{ cursor:pointer; padding:10px 2px; min-height:44px; color:var(--acc); font-size:15px; font-weight:600; }}
 details p {{ margin:0 2px 8px; font-size:15px; color:var(--ink); white-space:pre-line; }}
@@ -114,6 +193,11 @@ details p {{ margin:0 2px 8px; font-size:15px; color:var(--ink); white-space:pre
 <h2>Backups for Q&amp;A</h2>
 {"".join(cards[18:])}
 </main></body></html>"""
+import re
+ALLNOTES = " ".join(sl.notes_slide.notes_text_frame.text for sl in prs.slides if sl.has_notes_slide) + " " + " ".join(x[3] for x in C["slides"])
+for k, ls in EXTRA.items():
+    for f in re.findall(r"−?€[\d.]+m|\d+(?:\.\d+)?%|\d\.\d years", " ".join(ls)):
+        assert f in ALLNOTES, (k, f)
 out = APP / "presenter/presenter-cheatsheet-mobile.html"
 out.write_text(page)
 print("written", out, round(len(page) / 1024), "kB")
