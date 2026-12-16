@@ -1,0 +1,120 @@
+<!doctype html><html><head><meta charset=utf-8><title>Group 3 · after-movie</title>
+<style>
+@font-face{font-family:Plex;font-weight:300;src:url(../node_modules/@ibm/plex-sans/fonts/complete/woff2/IBMPlexSans-Light.woff2)}
+@font-face{font-family:Plex;font-weight:600;src:url(../node_modules/@ibm/plex-sans/fonts/complete/woff2/IBMPlexSans-SemiBold.woff2)}
+@font-face{font-family:Mono;src:url(../node_modules/@ibm/plex-mono/fonts/complete/woff2/IBMPlexMono-Regular.woff2)}
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1920px;overflow:hidden;background:#050505;color:#f4f4f4;font-family:Plex,sans-serif;font-weight:300}
+#st{position:absolute;inset:0;overflow:hidden}
+.sc{position:absolute;inset:0;opacity:0}
+.c{position:absolute;left:90px;right:90px}
+.mono{font-family:Mono;letter-spacing:.12em;text-transform:uppercase;color:#78a9ff;font-size:34px}
+.big{font-size:150px;line-height:1.02;letter-spacing:-.02em}
+.h{font-size:92px;line-height:1.08;letter-spacing:-.01em}
+.mut{color:#a8a8a8}
+.grid{position:absolute;inset:-80px;background-image:linear-gradient(#ffffff0a 1px,transparent 1px),linear-gradient(90deg,#ffffff0a 1px,transparent 1px);background-size:120px 120px}
+.glow{position:absolute;width:1400px;height:1400px;left:-160px;top:260px;border-radius:50%;background:radial-gradient(circle,#0f62fe55,transparent 62%)}
+.vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 45%,#000 100%)}
+.flash{position:absolute;inset:0;background:#fff;opacity:0}
+.card{position:absolute;left:60px;width:960px;height:540px;top:560px;border-radius:18px;overflow:hidden;box-shadow:0 0 0 2px #ffffff22;opacity:0}
+.card img{width:100%;height:100%;display:block}
+.cnt{position:absolute;left:90px;right:90px;top:1210px;opacity:0}
+.cnt b{display:block;font-weight:600;font-size:230px;line-height:1;font-variant-numeric:tabular-nums}
+.cnt span{font-size:60px;color:#c6c6c6}
+.num{position:absolute;left:90px;right:90px;opacity:0;border-top:1px solid #ffffff33;padding-top:26px}
+.num b{font-weight:600;font-size:170px;line-height:1;display:block;font-variant-numeric:tabular-nums}
+.num span{font-size:46px;color:#c6c6c6}
+.bar{position:absolute;left:0;bottom:0;height:10px;background:#0f62fe;width:0}
+.ch{display:inline-block}
+svg{position:absolute;left:0;top:0}
+</style></head><body><div id=st>
+<div class=grid id=grid></div><div class=glow id=glow></div>
+<svg width=1080 height=1920><path id=sig fill=none stroke=#78a9ff stroke-width=4 stroke-linecap=round /></svg>
+
+<div class=sc id=s1><div class="c mono" style="top:700px">16 December 2026</div>
+ <div class="c h" style="top:780px">Nyenrode<br>Advanced IT<br><span class=mut>no. 15</span></div></div>
+
+<div class=sc id=s2><div class="c mono" style="top:640px">The after-movie</div>
+ <div class="c big" id=g3 style="top:720px;font-weight:600;font-size:205px;white-space:nowrap">GROUP&nbsp;3</div>
+ <div class="c h mut" style="top:1040px;font-size:64px">One case. One Point of View.</div></div>
+
+<div class=sc id=s3><div class="c mono" style="top:560px">The question</div>
+ <div class="c h" id=q style="top:650px">How do you scale one pilot to ten plants,<br><span style="color:#78a9ff;font-weight:600">safely?</span></div>
+ <div class="c mut" style="top:1330px;font-size:44px">Buderus · a fictional case</div></div>
+
+<div class=sc id=s4><div class="c mono" style="top:400px">What we built</div><div id=cards></div><div id=cnts></div></div>
+
+<div class=sc id=s5><div class="c mono" style="top:300px">Our answer, in numbers</div><div id=nums></div>
+ <div class="c mut" style="top:1640px;font-size:36px">All figures are our assumptions · fictional case</div></div>
+
+<div class=sc id=s6><div class="c mono" style="top:520px">Behind the scenes</div><div id=facts class=c style="top:620px"></div></div>
+
+<div class=sc id=s7><div class="c big" id=wrap style="top:640px;font-weight:600">That's<br>a wrap.</div>
+ <div class="c h" style="top:1040px;font-size:70px">Thank you, Group 3.</div>
+ <div class="c mono" style="top:1260px;font-size:30px;color:#a8a8a8">One digital foundation, local control</div></div>
+
+<div class=vig></div><div class=flash id=flash></div><div class=bar id=bar></div></div>
+<script src="../node_modules/gsap/dist/gsap.min.js"></script>
+<script>
+const B = 0.6, DUR = 60 * B;            // 100 bpm, 60 beats = 36 s
+const P = new URLSearchParams(location.search), SH = P.get('shots') || 'shots', COMMITS = P.get('commits') || '86';
+const $ = s => document.querySelector(s), tl = gsap.timeline({ paused: true });
+const sc = (id, a, b) => { tl.to(id, { opacity: 1, duration: .25 }, a); tl.to(id, { opacity: 0, duration: .25 }, b - .25); };
+const up = (els, at, st = .08) => tl.from(els, { y: 70, opacity: 0, duration: .7, ease: 'power3.out', stagger: st }, at);
+const hit = at => tl.fromTo('#flash', { opacity: .5 }, { opacity: 0, duration: .45, ease: 'power2.out', immediateRender: false }, at);
+// signal line (the film's opening motif)
+let d = 'M0,1500'; for (let x = 0; x <= 1080; x += 12) d += ` L${x},${1500 + Math.sin(x / 38) * 26 * Math.sin(x / 190) + Math.sin(x / 9) * 6}`;
+$('#sig').setAttribute('d', d); const L = $('#sig').getTotalLength();
+gsap.set('#sig', { strokeDasharray: L, strokeDashoffset: L });
+tl.to('#sig', { strokeDashoffset: 0, duration: 3.2, ease: 'power1.inOut' }, 0).to('#sig', { opacity: 0, duration: .5 }, 6 * B);
+tl.fromTo('#grid', { x: 0, y: 0 }, { x: -60, y: -90, duration: DUR, ease: 'none' }, 0);
+tl.fromTo('#glow', { y: 200, scale: .8, opacity: .5 }, { y: -200, scale: 1.2, opacity: 1, duration: DUR, ease: 'sine.inOut' }, 0);
+tl.fromTo('#bar', { width: 0 }, { width: 1080, duration: DUR, ease: 'none' }, 0);
+// 1 · date
+sc('#s1', 0, 6 * B); up('#s1 .c', .3, .25);
+// 2 · group 3
+$('#g3').innerHTML = [...'GROUP 3'].map(c => `<span class=ch>${c === ' ' ? '&nbsp;' : c}</span>`).join('');
+sc('#s2', 6 * B, 12 * B); hit(6 * B);
+tl.from('#g3 .ch', { y: 220, opacity: 0, rotate: 8, duration: .6, ease: 'back.out(1.6)', stagger: .06 }, 6 * B);
+up('#s2 .mono, #s2 .h', 6 * B + .5, .2);
+tl.fromTo('#s2', { scale: 1 }, { scale: 1.06, duration: 6 * B, ease: 'none' }, 6 * B);
+// 3 · question
+sc('#s3', 12 * B, 19 * B); up('#s3 .c', 12 * B + .1, .3);
+// 4 · montage, a cut every 2 beats
+const M = [['slide1', '1', 'case'], ['slide4', '4', 'innovations'], ['slide6', '10', 'risks on one page'], ['slide7', '1', 'architecture'], ['slide8', '10', 'plants, one team'], ['slide9', '2', 'gates'], ['slide10', '5', 'board decisions']];
+const t4 = 19 * B; sc('#s4', t4, t4 + 14 * B + .25);
+M.forEach(([k, n, l], i) => {
+  const c = document.createElement('div'); c.className = 'card'; c.innerHTML = `<img src="${SH}/${k}.jpg">`; $('#cards').append(c);
+  const x = document.createElement('div'); x.className = 'cnt'; x.innerHTML = `<b>${n}</b><span>${l}</span>`; $('#cnts').append(x);
+  const a = t4 + i * 2 * B, r = i % 2 ? 3 : -3;
+  tl.fromTo(c, { opacity: 0, x: 700, rotate: r * 3, scale: .9 }, { opacity: 1, x: 0, rotate: r, scale: 1, duration: .38, ease: 'power3.out' }, a);
+  tl.to(c, { scale: 1.07, duration: 2 * B - .38, ease: 'none' }, a + .38);
+  tl.to(c, { opacity: 0, x: -700, rotate: -r * 3, duration: .3, ease: 'power2.in' }, a + 2 * B - .12);
+  tl.fromTo(x, { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: .3, ease: 'power3.out' }, a + .08);
+  tl.to(x, { opacity: 0, duration: .15 }, a + 2 * B - .15);
+  hit(a);
+});
+// 5 · numbers
+const N = [[55.3, v => '€' + v.toFixed(1) + 'm', 'in three tranches'], [2.9, v => v.toFixed(1) + ' years', 'payback'], [120, v => Math.round(v) + ' lines', 'in 10 plants by 2029'], [5, v => Math.round(v) + ' decisions', 'for the Board']];
+const t5 = 33 * B; sc('#s5', t5, t5 + 11 * B); hit(t5);
+N.forEach(([v, f, l], i) => {
+  const e = document.createElement('div'); e.className = 'num'; e.style.top = 400 + i * 300 + 'px'; e.innerHTML = `<b>${f(0)}</b><span>${l}</span>`; $('#nums').append(e);
+  const a = t5 + .15 + i * 2 * B, o = { v: 0 };
+  tl.fromTo(e, { opacity: 0, x: -80 }, { opacity: 1, x: 0, duration: .45, ease: 'power3.out' }, a);
+  tl.to(o, { v, duration: 1.0, ease: 'power2.out', onUpdate: () => { e.firstChild.textContent = f(o.v); } }, a);
+});
+// 6 · behind the scenes
+const F = [[COMMITS, 'commits since 5 November'], ['1', 'minute of film'], ['3', 'ways to click through it'], ['0', 'invented pilot figures']];
+$('#facts').innerHTML = F.map(([n, l]) => `<div style="display:flex;align-items:baseline;gap:36px;margin-bottom:44px"><b style="font-weight:600;font-size:150px;min-width:260px;text-align:right;color:#78a9ff;font-variant-numeric:tabular-nums">${n}</b><span style="font-size:56px;line-height:1.15">${l}</span></div>`).join('');
+const t6 = 44 * B; sc('#s6', t6, t6 + 8 * B); hit(t6);
+tl.from('#facts > div', { x: 120, opacity: 0, duration: .5, ease: 'power3.out', stagger: B }, t6 + .1); up('#s6 .mono', t6);
+// 7 · wrap
+const t7 = 52 * B; tl.to('#s7', { opacity: 1, duration: .25 }, t7); hit(t7);
+tl.from('#wrap', { scale: 1.5, opacity: 0, duration: .7, ease: 'power4.out' }, t7);
+up('#s7 .h, #s7 .mono', t7 + .9, .5);
+tl.fromTo('#s7', { scale: 1 }, { scale: 1.05, duration: 8 * B, ease: 'none' }, t7);
+tl.to('#st', { opacity: 0, duration: .8 }, DUR - .8);
+tl.set({}, {}, DUR);
+window.seek = t => { tl.time(t, false); }; window.DUR = DUR;
+document.fonts.ready.then(() => Promise.all([...document.images].map(i => i.decode().catch(() => 0)))).then(() => { window.ready = true; if (P.has('play')) tl.play(0); });
+</script></body></html>
