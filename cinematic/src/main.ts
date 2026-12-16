@@ -56,12 +56,20 @@ const seq = ['lobby', 'film', ...SLIDES.map((_, i) => 'slide' + (i + 1)), 'end']
 document.fonts.ready.then(() => {
   const P = new Player(stage, scenes, seq);
   (document.getElementById('grain') as HTMLElement).style.backgroundImage = `url(${grainTile()})`;
+  // Few-clicks mode (?clicks=few, or the few-clicks file): one click shows a whole picture.
+  // A slide whose later builds replace the picture keeps one click per picture.
+  P.few = q.get('clicks') === 'few' || !!(window as any).__FEW;
+  if (q.get('clicks') === 'all') P.few = false;
+  P.groups = { slide3: [0, 3], slide6: [0, 3, 4], slide7: [1, 4], slide8: [2, 3], slide9: [3, 4, 5] };
+  if (P.few) document.body.classList.add('few');
   P.buildOverview();
   const NAV = buildNav(P);
   (window as any).stage = {
     go: (scene: string | number, step = 0, t?: number) => P.go(scene, step, t),
     goTime: (scene: string | number, t: number) => P.goTime(scene, t),
     state: () => P.state(),
+    few: (on?: boolean) => { if (on !== undefined) P.few = on; return P.few; },
+    stops: () => P.stops(),
     scenes: () => scenes.map(d => ({ key: d.key, num: d.num, kind: d.kind, title: d.title, steps: P.ensure(scenes.indexOf(d)).b.starts.length, duration: P.ensure(scenes.indexOf(d)).b.tl.duration() })),
     play: () => { const b = P.built.get(scenes[P.cur].key)!.b; P.playTo(b.tl, b.ends[b.ends.length - 1]); },
     next: () => P.next(), prev: () => P.prev(),
@@ -93,6 +101,7 @@ document.fonts.ready.then(() => {
     if (k === 'g' || k === 'G' || (k === 'Escape' && ovOn)) { P.toggleOverview(); return; }
     if (k === 'n' || k === 'N') { P.notes.classList.toggle('on'); return; }
     if (k === 's' || k === 'S') { document.body.classList.toggle('safe'); if (document.body.classList.contains('safe')) drift.pause(0); else drift.play(); return; }
+    if (k === 'c' || k === 'C') { P.few = !P.few; document.body.classList.toggle('few', P.few); P.flashHud(); P.hud.classList.add('on'); clearTimeout(P.hudTimer); P.hudTimer = setTimeout(() => P.hud.classList.remove('on'), 1500); return; }
     if (k === 'h' || k === 'H') { document.body.classList.toggle('rehearse'); return; }
     if (ovOn) {
       if (k === 'ArrowRight') P.ovSel = Math.min(scenes.length - 1, P.ovSel + 1);

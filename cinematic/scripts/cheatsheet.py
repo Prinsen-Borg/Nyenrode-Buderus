@@ -27,7 +27,8 @@ slides = [
     (9, "6", "Grid · baseline · batch 1 · gates · governance · SAFe", f"Baseline in all ten plants in 2027; 7 plants and {D['structure']['legacy_lines']} legacy lines only after gates 1 and 2. Last click: who steers."),
     (10, "3", "Five decisions · January / February / March", "Ask for the five decisions; January starts the baseline, March is go/no-go for batch 1."),
 ]
-rows = "".join(f"<tr><td class=n>{n}</td><td class=b>{b}</td><td>{html.escape(w)}</td><td>{html.escape(s)}</td></tr>" for n, b, w, s in slides)
+FEW = {1: 1, 2: 1, 3: 2, 4: 1, 5: 1, 6: 3, 7: 2, 8: 2, 9: 3, 10: 1}  # few-clicks version: clicks per slide
+rows = "".join(f"<tr><td class=n>{n}</td><td class=b>{b}/{FEW[n]}</td><td>{html.escape(w)}</td><td>{html.escape(s)}</td></tr>" for n, b, w, s in slides)
 decs = "".join(f"<li><b>{html.escape(d['title'])}</b></li>" for d in DEC)
 
 qa = [
@@ -58,7 +59,7 @@ page1 = f"""
 </ol>
 <h2>Running order · 15 minutes</h2>
 <table class=run><tr><td>0:00</td><td>Any key: the <b>film</b> plays 1:00 by itself. Stay silent.</td></tr>
-<tr><td>1:00</td><td>→ to slide 1. <b>Keynote</b>: about 70 s per slide, one click every ~20 s.</td></tr>
+<tr><td>1:00</td><td>→ to slide 1. <b>Keynote</b>: about 70 s per slide, one click every ~20 s. Few clicks: key C.</td></tr>
 <tr><td>13:00</td><td><b>End card</b>: the five decisions in full. Stays up during Q&amp;A.</td></tr>
 <tr><td>Q&amp;A</td><td>→ walks the backups B1 → B7; ← returns to the end card.</td></tr></table>
 </div>
@@ -76,7 +77,7 @@ page1 = f"""
 <p class=small>B1 gate criteria · B2 sensitivity · B3 downside and stop at gate 1 · B4 risk limits (decision 4) · B5 roadmap · <b>B6 risk matrix</b> · <b>B7 risks with their COBIT 2019 objectives</b></p>
 </div></div>
 <h2>Slide by slide</h2>
-<table class=slides><tr><th>#</th><th>Clicks</th><th>What appears</th><th>Say this</th></tr>{rows}</table>
+<table class=slides><tr><th>#</th><th>Clicks/few</th><th>What appears</th><th>Say this</th></tr>{rows}</table>
 <h2>Likely questions</h2><dl class=qa>{qas}</dl>
 </section>"""
 

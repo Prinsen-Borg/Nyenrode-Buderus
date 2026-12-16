@@ -27,6 +27,8 @@ export class Player {
   cur = -1; step = 0; drive: gsap.core.Tween | null = null; busy = false;
   wipe!: HTMLElement; black!: HTMLElement; notes!: HTMLElement; overview!: HTMLElement; hud!: HTMLElement; layer!: HTMLElement;
   typed = ''; ovSel = 0;
+  /** Few-clicks mode: one click plays a whole group of builds. groups[key] = the last build of each group (0-based). */
+  few = false; groups: Record<string, number[]> = {};
   onShow: (() => void) | null = null;
 
   constructor(stage: HTMLElement, scenes: SceneDef[], seq: string[]) {
@@ -67,12 +69,19 @@ export class Player {
     this.onShow?.();
     return e;
   }
+  /** The builds where a click stops: every build, or in few-clicks mode only the end of each group. */
+  stops(i = this.cur) {
+    const d = this.scenes[i], n = this.ensure(i).b.starts.length;
+    if (!this.few || d.kind === 'film' || d.kind === 'lobby') return [...Array(n).keys()];
+    const g = (this.groups[d.key] ?? [n - 1]).filter(x => x < n);
+    return g[g.length - 1] === n - 1 ? g : [...g, n - 1];
+  }
   kill() { if (this.drive) { this.drive.kill(); this.drive = null; } }
-  playTo(tl: TL, end: number) {
+  playTo(tl: TL, end: number, speed = 1) {
     this.kill();
     const d = Math.max(0, end - tl.time());
     if (d === 0) { tl.time(end, false); return; }
-    this.drive = gsap.to(tl, { time: end, duration: d, ease: 'none', onComplete: () => { this.drive = null; } });
+    this.drive = gsap.to(tl, { time: end, duration: d / speed, ease: 'none', onComplete: () => { this.drive = null; } });
   }
   /** Deterministic jump: scene, step, seconds into the step (default: the step's end state). */
   go(key: string | number, step = 0, t?: number) {
@@ -103,6 +112,7 @@ export class Player {
     this.step = 0;
     b.tl.pause(); b.tl.time(0, false);
     if (b.loop) { b.tl.play(0); return; }
+    if (!b.auto && this.few) { this.step = this.stops(i)[0]; this.playTo(b.tl, b.ends[this.step], this.step > 0 ? 1.25 : 1); return; }
     this.playTo(b.tl, b.auto ? b.ends[b.ends.length - 1] : b.ends[0]);
   }
   transition(to: number, from: 'fwd' | 'back') {
@@ -139,7 +149,8 @@ export class Player {
     }
     const t = b.tl.time();
     if (t < b.ends[this.step] - 0.01) { this.kill(); b.tl.time(b.ends[this.step], false); return; } // finish the running build first
-    if (this.step < b.starts.length - 1) { this.step++; this.playTo(b.tl, b.ends[this.step]); this.flashHud(); return; }
+    const nx = this.stops().find(x => x > this.step);
+    if (nx !== undefined) { const multi = nx - this.step > 1; this.step = nx; this.playTo(b.tl, b.ends[this.step], multi ? 1.25 : 1); this.flashHud(); return; }
     this.goSeq(1);
   }
   prev() {
@@ -153,7 +164,8 @@ export class Player {
       const target = b.starts[b.starts.length - 1 - k];
       b.tl.time(target, false); this.playTo(b.tl, b.ends[b.ends.length - 1]); return;
     }
-    if (this.step > 0) { this.step--; b.tl.time(b.ends[this.step], false); this.flashHud(); return; }
+    const pv = this.stops().filter(x => x < this.step).pop();
+    if (pv !== undefined) { this.step = pv; b.tl.time(b.ends[this.step], false); this.flashHud(); return; }
     this.goSeq(-1);
   }
   goSeq(dir: 1 | -1) {
@@ -192,7 +204,10 @@ export class Player {
   hudTimer: any = 0;
   flashHud() {
     const st = this.state();
-    this.hud.textContent = `${st.num ?? st.scene} · build ${st.step + 1}/${st.steps}`;
+    const sp = this.stops();
+    this.hud.textContent = this.few && sp.length !== st.steps
+      ? `${st.num ?? st.scene} · click ${sp.indexOf(st.step) + 1 || '–'}/${sp.length} · few clicks`
+      : `${st.num ?? st.scene} · build ${st.step + 1}/${st.steps}${this.few ? ' · few clicks' : ''}`;
     this.hud.classList.add('on'); clearTimeout(this.hudTimer);
     this.hudTimer = setTimeout(() => this.hud.classList.remove('on'), 1200);
     if (!document.body.classList.contains('rehearse')) this.hud.classList.remove('on');
