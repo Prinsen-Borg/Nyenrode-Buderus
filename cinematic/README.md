@@ -24,7 +24,7 @@ Everything runs offline from one HTML file. No network, no fonts from a CDN.
 | Normal build | `dist/` |
 | PDF fallback (slides 1–10 and the end card, final builds; slides 6, 7, 8 and 9 also with their earlier views) | `fallback/keynote.pdf` |
 | Presenter cheat sheet (2 pages A4: management summary, the pilot in product terms, OEE, value, innovations; keys, running order, slide lines, Q&A) | `presenter/presenter-cheatsheet.pdf` (rebuild: `python3 scripts/cheatsheet.py` then `node scripts/cheatsheet-pdf.cjs`) |
-| PowerPoint fallback (25 slides: the film as a video, the 17 slide views of the PDF, the end card, backups B1–B7; full-screen images with speaker notes, no animation) | `fallback/keynote.pptx` (rebuild: `node scripts/pptx_fallback.cjs`) |
+| PowerPoint fallback (25 slides: the film as a video, the 17 slide views of the PDF, the end card, backups B1–B7; full-screen images with speaker notes, no animation) | `fallback/keynote.pptx` (rebuild: `node scripts/pptx_fallback.cjs`) · small version under 5 MB, without the film: `fallback/keynote-small.pptx` (`node scripts/pptx_fallback.cjs small`) |
 | Video fallback (the film, 1080p, 25 fps, H.264) | `fallback/film-1080p.mp4` |
 | Storyboard and build list | `STORYBOARD.md` |
 | Every on-screen sentence, with its source | `src/content.en.json` |
